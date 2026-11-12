@@ -1,19 +1,20 @@
 # Plan de tesis: estructura y fuentes
 
-Este directorio contiene el plan de tesis en LaTeX para evaluar el efecto de adaptar mediante QLoRA un modelo de lenguaje compacto en la generación de respuestas breves a preguntas cotidianas en quechua sureño, con atención a las variedades chanka y collao. La propuesta no implementa RAG ni presenta resultados experimentales. La introducción es el Capítulo I y organiza sus seis bloques con el esquema mostrado por el usuario.
+Este directorio contiene el plan de tesis en LaTeX para evaluar el efecto de adaptar mediante QLoRA un modelo de lenguaje compacto en la generación de respuestas breves a preguntas cotidianas en quechua sureño, con atención a las variedades chanka y collao. La propuesta no implementa RAG ni presenta resultados experimentales. La introducción es el Capítulo I y se organiza en planteamiento del problema, formulación, propuesta, objetivos, hipótesis, justificación y alcances.
 
 ## Archivos principales
 
 - `PlanTesis_Plantilla.tex`: archivo maestro que integra las partes del documento.
-- `PlanTesis.pdf`: PDF generado desde el archivo maestro; el número de páginas depende de la compilación.
+- `PlanTesis_Plantilla.pdf` y `PlanTesis.pdf`: PDF generado desde el archivo maestro (`PlanTesis.pdf` es su copia para la entrega); el número de páginas depende de la compilación.
 - `partes/00preambulo.tex`: formato tipográfico y de párrafo, folios, niveles de títulos, tablas, figuras y citas según APA 7, armonizado con la estructura institucional numerada.
 - `partes/01caratula.tex`: portada institucional y título seleccionado.
 - `partes/02resumen.tex`: resumen y abstract.
 - `partes/03indices.tex`: índice general, índices de tablas, figuras, algoritmos, abreviaturas, símbolos, ecuaciones y apéndices/anexos, además del glosario.
-- `partes/04Introduccion.tex`: Capítulo I, organizado con el esquema de las imágenes: contexto, tecnología o método, vacío, problema, propuesta, objetivos, hipótesis, justificación, alcances y organización de la tesis.
-- `partes/04AspectosGenerales.tex` y `partes/04Hipotesis.tex`: fragmentos del Capítulo I para problema, propuesta, objetivos, hipótesis, justificación y alcances.
+- `partes/04Introduccion.tex`: Capítulo I, con planteamiento del problema (antecedentes, descripción, método propuesto y vacío) y organización de la tesis.
+- `partes/04AspectosGenerales.tex` y `partes/04Hipotesis.tex`: fragmentos del Capítulo I: formulación del problema, propuesta, objetivos, hipótesis, justificación y alcances.
 - `partes/05EstadoDelArte.tex` y `partes/05MarcoTeorico.tex`: Capítulo II, revisión de antecedentes y fundamentos teóricos.
 - `partes/05bMetodologia.tex`: Capítulo III, con enfoque, tipo y diseño; unidades de análisis, muestra, recursos, instrumentos, procedimiento, análisis y consideraciones éticas.
+- `partes/paginas_terminos.tex`: páginas de uso de abreviaturas, símbolos y términos del glosario; se genera a partir del PDF compilado y alimenta la columna "Páginas" de `03indices.tex`.
 - `partes/05VariablesOperacionalizacion.tex`: variables, operacionalización, criterio de aceptabilidad y matriz de consistencia integrados en Metodología.
 - `partes/05cFactibilidad.tex`: estructura del capítulo IV, conservada como esquema para desarrollar después de metodología.
 - `partes/06AspectosAdministrativos.tex`: fuente administrativa conservada en la carpeta del repositorio para revisión posterior; no se integra ni se incluye en el ZIP de este avance.

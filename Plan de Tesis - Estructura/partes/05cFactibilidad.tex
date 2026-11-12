@@ -1,6 +1,7 @@
 % =========================================================================
-% CAPÍTULO V: ESTRUCTURA DEL ESTUDIO DE FACTIBILIDAD
-% El desarrollo del contenido se reserva para una revisión posterior.
+% CAPÍTULO IV: ESTUDIO DE FACTIBILIDAD
+% Los montos y las especificaciones de hardware quedan por determinar:
+% no se ha especificado presupuesto ni remuneración institucional.
 % =========================================================================
 \clearpage
 \chapter{Estudio de factibilidad}
@@ -8,13 +9,60 @@
 
 \section{Enfoque adoptado}
 
+El estudio de factibilidad examina si el diseño del Capítulo~III puede ejecutarse con los recursos disponibles y qué condiciones deben cumplirse para continuar. Se adopta un enfoque condicional: ninguna capacidad se da por supuesta antes de medirla en el piloto (Sección~\ref{prueba-piloto-de-factibilidad}), y no se consignan montos mientras no exista un presupuesto ni una remuneración institucional definidos.
+
 \section{Factibilidad técnica}
+
 \subsection{Hardware e inferencia local}
+
+Se requiere una GPU compatible con CUDA capaz de cargar y entrenar un modelo de 0,5 a 0,6 miles de millones de parámetros con QLoRA. Existe evidencia de 2026 sobre el reajuste de NLLB-200 para quechua chanka y collao en hardware de consumo \parencite{QuispeCallanaupa2026} y sobre adaptación eficiente de modelos de cientos de millones de parámetros \parencite{Stackhouse2026}; ello hace plausible el entrenamiento en equipos de consumo, pero no demuestra que una GPU concreta, por ejemplo de 4 GB, sea suficiente para la configuración de este estudio. Por eso esa capacidad queda condicionada a la medición de la memoria pico en el piloto.
+
+Como medidas de mitigación ante falta de memoria se prevén \emph{gradient checkpointing}, micro-lote de 1 y reducción de la longitud de secuencia. La inferencia de ambas condiciones se realizará en el mismo entorno.
+
 \subsection{Estrategia de datos}
+
+Los datos serán un corpus de preguntas y respuestas elaborado y validado para el estudio, con procedencia documentada, no un corpus descargado. Se requieren al menos 400 pares de entrenamiento según el presupuesto preliminar de la Tabla~\ref{tab:tamano-corpus}, y el tamaño de la prueba se determinará por simulación agrupada. Si el corpus resulta insuficiente, se ampliarán los ejemplos antes de abrir el conjunto de prueba. Las fuentes externas se auditarán por licencia y procedencia antes de usarse (Sección~\ref{recursos-linguxfcuxedsticos-y-procedencia-de-datos}).
+
 \subsection{Herramientas y software}
+
+Se emplearán herramientas de código abierto: PyTorch, Transformers, PEFT y \texttt{bitsandbytes}. Se congelará el entorno y el \emph{commit} del código, y se registrarán las versiones de cada componente, el modelo y el tokenizador, para evitar cambios accidentales de configuración entre las condiciones A y B.
 
 \section{Factibilidad económica}
 
+La Tabla~\ref{tab:recursos-factibilidad} resume los recursos necesarios, su riesgo y su mitigación. El software es de código abierto y no genera costo de licencia.
+
+Los gastos que todavía no están cuantificados, porque dependen de recursos y acuerdos aún no definidos, son el equipo con GPU (si no se dispone de uno propio), la remuneración de los evaluadores y del adjudicador, y los trámites de revisión ética; no se consignan montos sin una base real y se estimarán con el asesor antes de la versión final.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Recursos, riesgos y mitigación del estudio}
+\label{tab:recursos-factibilidad}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}P{2.4cm}P{4.4cm}P{2.8cm}L@{}}
+\toprule
+\textbf{Recurso} & \textbf{Necesidad mínima} & \textbf{Riesgo} & \textbf{Mitigación} \\
+\midrule
+GPU & GPU CUDA capaz de cargar y entrenar 0,5 a 0,6 mil millones de parámetros con QLoRA & Falta de memoria & \emph{Gradient checkpointing}, micro-lote de 1, menor longitud \\
+Almacenamiento & Modelos, corpus, \emph{checkpoints} y registros & Pérdida o falta de versionado & Copias de seguridad, sumas de verificación y repositorio \\
+Evaluadores de chanka & Tres por respuesta, idealmente & Baja disponibilidad & Panel rotativo y calendario anticipado \\
+Evaluadores de collao & Tres por respuesta, idealmente & Sesgo de variedad & Selección específica por variedad \\
+Adjudicador & Uno por variedad como mínimo & Sobrecarga & Uso solo en casos excepcionales \\
+Corpus & Al menos 400 pares de entrenamiento; prueba según potencia & Insuficiencia & Ampliar ejemplos antes de abrir la prueba \\
+Software & PyTorch, Transformers, PEFT y \texttt{bitsandbytes} & Cambios de versión & Congelar entorno y \emph{commit} \\
+Ética y consentimiento & Consentimiento y, si corresponde, autorización institucional & Retraso administrativo & Solicitar la validación con anticipación \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Elaboración propia. Los costos no se estiman en esta tabla; véase el texto de la sección.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
 \section{Factibilidad operativa}
 
+La principal restricción operativa es la disponibilidad de hablantes competentes de cada variedad. Se requieren, idealmente, tres evaluadores por variedad y un adjudicador, con tiempo para la revisión de la rúbrica, la calificación ciega y la validación del corpus; esa disponibilidad se confirmará antes de abrir el conjunto de prueba y su ausencia es un criterio de interrupción (Sección~\ref{criterios-de-continuidad}). Los riesgos de recursos y su mitigación se resumen en la Tabla~\ref{tab:recursos-factibilidad}; el cronograma se fijará cuando exista una fecha límite institucional.
+
 \section{Viabilidad y sostenibilidad}
+
+El estudio es viable si se cumplen los criterios de continuidad de la Sección~\ref{criterios-de-continuidad}; si alguno falla, se revisa la factibilidad antes de usar el conjunto de prueba. En cuanto a la sostenibilidad, el código, la configuración y los registros de versiones permiten repetir el experimento, y solo se publicarán el corpus y los materiales cuya licencia lo permita.

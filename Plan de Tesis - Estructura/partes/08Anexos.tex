@@ -22,13 +22,13 @@ La Tabla~\ref{tab:anexo-matriz-consistencia} integra el problema, los objetivos,
 \rowcolor{tcAzul!12}
 \textbf{Componente} & \textbf{Problema} & \textbf{Objetivo} & \textbf{Hipótesis, indicador y método} \\
 \midrule
-General & ¿Qué efecto tiene adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño? & Evaluar el efecto de adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño. & $H_1$: existe diferencia en la proporción de respuestas aceptables; $H_0$: no existe diferencia. Indicador principal: aceptabilidad adjudicada. Comparación pareada con las mismas preguntas. \\
+General & ¿En qué medida la adaptación mediante QLoRA modifica la calidad de las respuestas breves a preguntas cotidianas de un modelo de lenguaje compacto en quechua sureño? & Determinar en qué medida la adaptación mediante QLoRA modifica la calidad de las respuestas breves a preguntas cotidianas de un modelo de lenguaje compacto en quechua sureño. & $H_1$: existe diferencia en la proporción de respuestas aceptables; $H_0$: no existe diferencia. Indicador principal: aceptabilidad (mayoría de tres evaluadores). Comparación pareada con las mismas preguntas. \\
 \addlinespace
-Específico 1 & ¿Cómo construir y validar un conjunto de preguntas y respuestas cotidianas que permita evaluar las variedades chanka y collao sin confundir datos de traducción con datos de generación de respuestas? & Construir y validar un corpus de preguntas y respuestas breves de uso cotidiano en quechua sureño, con identificación de las variedades chanka y collao y separación de datos para entrenamiento, validación y prueba. & Método: auditoría de fuentes, revisión lingüística y separación por grupos semánticos. Producto previsto: corpus documentado y particiones. \\
+Específico 1 & ¿Cómo construir un corpus de preguntas y respuestas breves cotidianas en quechua sureño, validado por hablantes competentes, con las variedades chanka y collao identificadas y con particiones de entrenamiento, validación y prueba separadas? & Construir un corpus de preguntas y respuestas breves cotidianas en quechua sureño, validado por hablantes competentes, con las variedades chanka y collao identificadas y con particiones de entrenamiento, validación y prueba separadas. & Método: auditoría de fuentes, revisión lingüística y separación por grupos semánticos. Producto previsto: corpus documentado y particiones. \\
 \addlinespace
-Específico 2 & ¿Cómo adaptar un único modelo de lenguaje compacto mediante QLoRA para la generación de respuestas breves en quechua sureño, considerando las restricciones computacionales disponibles? & Evaluar la factibilidad computacional y, si resulta viable, adaptar un único modelo de lenguaje compacto mediante QLoRA y documentar su configuración. & Método: prueba piloto y ajuste supervisado con QLoRA solo si el entrenamiento es viable. Producto previsto: registro del piloto y configuración. \\
+Específico 2 & ¿Cómo adaptar mediante QLoRA un único modelo de lenguaje compacto para generar respuestas breves a preguntas cotidianas en quechua sureño, dentro de las restricciones computacionales disponibles? & Adaptar mediante QLoRA un único modelo de lenguaje compacto para generar respuestas breves a preguntas cotidianas en quechua sureño, dentro de las restricciones computacionales disponibles. & Método: prueba piloto y ajuste supervisado con QLoRA solo si el entrenamiento es viable. Producto previsto: registro del piloto y configuración. \\
 \addlinespace
-Específico 3 & ¿Qué diferencias se observan en la aceptabilidad, pertinencia, corrección lingüística y adecuación a la variedad de las respuestas del modelo antes y después de la adaptación? & Comparar, mediante evaluación humana y análisis estadístico pareado, la calidad de las respuestas generadas por el mismo modelo antes y después de su adaptación, presentando resultados generales y diferenciados por variedad. & Indicador principal: aceptabilidad; dimensiones secundarias: pertinencia, corrección lingüística y adecuación a la variedad. Método: evaluación ciega y análisis pareado. \\
+Específico 3 & ¿En qué medida difiere la aceptabilidad de las respuestas del mismo modelo antes y después de la adaptación mediante QLoRA, según la evaluación humana, en las variedades chanka y collao? & Evaluar en qué medida difiere la aceptabilidad de las respuestas del mismo modelo antes y después de la adaptación mediante QLoRA, según la evaluación humana, en las variedades chanka y collao. & Indicador principal: aceptabilidad; dimensiones secundarias: pertinencia, corrección lingüística y adecuación a la variedad. Método: evaluación ciega y análisis pareado. \\
 \bottomrule
 \end{tabularx}
 \begin{tablenotes}
@@ -55,11 +55,12 @@ La Tabla~\ref{tab:ficha-tecnica} ofrece campos en blanco para documentar cada co
 \midrule
 Identificador de corrida & \rule{0pt}{2.4ex} \hfill \\
 Fecha y responsable & \rule{0pt}{2.4ex} \hfill \\
-Condición & Modelo original / modelo QLoRA \\
+Condición & A (cuantizado sin adaptador) / B (con adaptador QLoRA) / secundaria BF16--FP16 \\
 Modelo y revisión exacta & \rule{0pt}{2.4ex} \hfill \\
+Cuantización (tipo, doble cuantización, \emph{compute dtype}) y versiones de software & \rule{0pt}{2.4ex} \hfill \\
 Variedad y pregunta de prueba & Chanka / collao; identificador de pregunta: \rule{2.4cm}{0.4pt} \\
 Instrucción y parámetros de generación & \rule{0pt}{2.4ex} \hfill \\
-Versión del adaptador y parámetros de entrenamiento & Completar solo en la condición adaptada \\
+Versión del adaptador y parámetros de entrenamiento (módulos, $r$, $\alpha$, dropout, semilla) & Completar solo en la condición adaptada \\
 Respuesta generada & \rule{0pt}{2.4ex} \hfill \\
 Latencia y memoria máxima & Registrar valores observados y unidad \\
 Puntuaciones por criterio y evaluador seudónimo & Pertinencia / corrección / variedad; conservar cada valoración \\
@@ -88,15 +89,15 @@ La Tabla~\ref{tab:rubrica-respuestas} presenta los descriptores propuestos para 
 \toprule
 \textbf{Dimensión} & \textbf{0: insuficiente} & \textbf{1: parcialmente adecuada} & \textbf{2: adecuada} \\
 \midrule
-Pertinencia & No responde a la pregunta o altera su intención. & Responde solo una parte o añade información que dificulta identificar la contestación. & Responde de forma directa a la intención de la pregunta. \\
+Pertinencia & No responde a la pregunta o contradice su intención. & Responde parcialmente o incluye información irrelevante importante que dificulta identificar la contestación. & Responde directamente a la intención de la pregunta. \\
 \addlinespace
-Corrección lingüística & La formulación impide comprender la respuesta en la variedad indicada. & El sentido general se comprende, aunque requiere correcciones lingüísticas. & La respuesta es comprensible y lingüísticamente aceptable según el criterio acordado con hablantes. \\
+Corrección lingüística & Los errores impiden comprender la respuesta en la variedad indicada. & Es comprensible, pero con errores perceptibles que requieren corrección. & Es natural y comprensible, sin errores importantes según el criterio acordado con hablantes. \\
 \addlinespace
-Adecuación a la variedad & La respuesta no corresponde a la variedad solicitada o contiene formas que alteran su interpretación. & La variedad puede identificarse, pero hay mezcla o formas que requieren revisión. & La respuesta es adecuada para la variedad solicitada, admitiendo variantes documentadas. \\
+Adecuación a la variedad & Presenta rasgos incompatibles con la variedad solicitada o una mezcla que afecta su identidad. & La forma es aceptable, pero con rasgos dudosos o mixtos que requieren revisión. & Es compatible claramente con la variedad solicitada, admitiendo variantes documentadas. \\
 \bottomrule
 \end{tabularx}
 \begin{tablenotes}
-\item \textit{Nota.} Se clasifica como aceptable una respuesta con pertinencia = 2, corrección lingüística $\geq 1$ y adecuación a la variedad $\geq 1$. Una respuesta que no contesta la pregunta no es aceptable. La rúbrica se validará durante el piloto y se congelará antes de la evaluación final.
+\item \textit{Nota.} Se clasifica como aceptable una respuesta con pertinencia = 2, corrección lingüística $\geq 1$ y adecuación a la variedad $\geq 1$. Una respuesta que no contesta la pregunta no es aceptable. Los descriptores se revisarán con los evaluadores chanka y collao durante el piloto y se congelarán, junto con la rúbrica, antes de la evaluación final \parencite{Elangovan2024}.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}
@@ -129,6 +130,42 @@ Grupo semántico y partición & Entrenamiento / validación / prueba / piloto & 
 \end{tabularx}
 \begin{tablenotes}
 \item \textit{Nota.} Plantilla vacía. Los ejemplos se incorporarán solo después de validar su variedad, respuesta, procedencia y permiso de uso.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\clearpage
+\chapter{Registro de búsqueda bibliográfica}
+\label{anexo:registro_busqueda}
+
+La Tabla~\ref{tab:registro-busqueda} registra las consultas efectivamente realizadas el 10-11-2026 para sustentar el estado del arte y la brecha de investigación, con su resultado.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Registro de búsquedas bibliográficas}
+\label{tab:registro-busqueda}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}P{3.6cm}P{1.9cm}P{1.8cm}L@{}}
+\toprule
+\textbf{Fuente o base} & \textbf{Cadena de búsqueda} & \textbf{Fecha de consulta} & \textbf{Resultados} & \textbf{Criterios de inclusión y exclusión aplicados} \\
+\midrule
+arXiv (API pública) & \texttt{all:Quechua} & 10-11-2026 & 27 & Se revisaron los 27 títulos. Ninguno trata respuestas monolingües con adaptación QLoRA. Se incorporó QueEn (traducción con LoRA) y se confirmaron los trabajos ya citados; el resto es de reconocimiento de habla, síntesis de voz, grafos de conocimiento u otros temas. \\
+arXiv & \texttt{abs:Quechua AND abs:QLoRA} & 10-11-2026 & 0 & Sin resultados. \\
+arXiv & \texttt{abs:\textquotedbl{}Southern Quechua\textquotedbl{}} & 10-11-2026 & 2 & Revisados; ninguno es generación de respuestas con QLoRA. \\
+arXiv & \texttt{abs:Quechua AND (abs:chatbot OR abs:\textquotedbl{}question answering\textquotedbl{} OR abs:\textquotedbl{}instruction tuning\textquotedbl{} OR abs:\textquotedbl{}language model\textquotedbl{})} & 10-11-2026 & 6 & Revisados; Kumar y Dušek (ya citado), QueEn (incorporado), segmentación multilingüe, traducción con recuperación, expresividad cultural y moderación. Ninguno coincide con la combinación completa. \\
+arXiv & \texttt{abs:Quechua AND (abs:Chanka OR abs:Ayacucho OR abs:Collao OR abs:Cusco)} & 10-11-2026 & 1 & Revisado; no cumple los criterios. \\
+arXiv & \texttt{abs:Quechua AND abs:\textquotedbl{}human evaluation\textquotedbl{}} & 10-11-2026 & 1 & Revisado; no cumple los criterios. \\
+arXiv & \texttt{abs:\textquotedbl{}parameter-efficient\textquotedbl{} AND abs:\textquotedbl{}indigenous languages\textquotedbl{}} & 10-11-2026 & 2 & Revisados; sin estudio de generación monolingüe en quechua. \\
+ACL Anthology (volúmenes de AmericasNLP) & Revisión por títulos de los volúmenes 2024, 2025 y 2026 (el buscador del sitio requiere JavaScript y no pudo consultarse) & 10-11-2026 & 28 (2024); 16 (2025); 27 (2026) & Coinciden con quechua, diálogo, instrucciones o LoRA: 2026, tres (clasificación de variedades, transformación morfosintáctica y recursos comunitarios); 2025, uno sin relación con quechua; 2024, ninguno por título y dos por resumen (BSC, ya citado). \\
+Repositorios de modelos (Hugging Face) & Fichas de Qwen2.5-0.5B-Instruct y Qwen3-0.6B & 10-11-2026 & 2 & Ambos con licencia Apache-2.0; 24 y 28 capas; Qwen3 declara más de 100 lenguas y modo de razonamiento activado por defecto. \\
+Semantic Scholar & Consultas sobre quechua, QLoRA y respuestas & 10-11-2026 & No disponible & La API respondió con límite de tasa (HTTP 429); no se obtuvieron resultados y no se usa como fuente. \\
+OpenReview & No se realizó una búsqueda & --- & --- & Los métodos de adaptación eficiente se localizaron por referencia directa desde los trabajos citados. \\
+Scopus / Web of Science & No ejecutada & --- & --- & No se afirma una búsqueda exhaustiva en estas bases. \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Búsqueda no exhaustiva ni sistemática registrada. Los conteos son los devueltos por cada fuente en la fecha indicada; la búsqueda se repetirá antes de la versión final.
 \end{tablenotes}
 \end{threeparttable}
 \end{table}

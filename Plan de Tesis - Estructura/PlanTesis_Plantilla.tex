@@ -3,10 +3,11 @@
 
 \providecommand\phantomsection{} % Prepara el documento para marcas de hipertexto en PDF
 \begin{document}
-	\pagenumbering{roman}
+	% La portada no muestra folio; desde el Resumen hasta antes de la Introducción
+	% la numeración es romana mayúscula (I, II, III...) y la Introducción reinicia en 1.
+	\pagenumbering{alph}
 	\input{partes/01caratula}
-	% El entorno titlepage reinicia el contador al terminar; la portada ya mostró i.
-	\setcounter{page}{2}
+	\pagenumbering{Roman}
 
 	\input{partes/02resumen}
 	\input{partes/03indices}

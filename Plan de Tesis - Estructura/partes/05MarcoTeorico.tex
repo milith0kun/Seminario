@@ -27,13 +27,11 @@ Esta definición es operacional y se utilizará únicamente para delimitar el es
 
 El tamaño reducido puede favorecer su utilización en hardware limitado, pero no garantiza competencia en una lengua de pocos recursos.
 
-\subsection{Qwen2.5-0.5B-Instruct}\label{qwen25-05b-instruct}
+\subsection{Selección del modelo compacto}\label{seleccion-del-modelo-compacto}
 
-Qwen2.5-0.5B-Instruct es un modelo autorregresivo ajustado para seguir instrucciones, con aproximadamente 490 millones de parámetros \parencite{QwenCard2024}.
+La elección definitiva se realizará antes de la evaluación final mediante un piloto técnico con modelos abiertos de menos de mil millones de parámetros que permitan una adaptación reproducible. Como candidatos iniciales se considerarán Qwen2.5-0.5B-Instruct, con aproximadamente 490 millones de parámetros \parencite{Qwen25Report2024,QwenCard2024}, y Qwen3-0.6B \parencite{Yang2025Qwen3,Qwen3Card2025}. La selección utilizará criterios predefinidos de licencia, compatibilidad con QLoRA, memoria, tokenización de chanka y collao y funcionamiento básico en generación. El conjunto de prueba final no se utilizará en esta selección.
 
-Se utilizará como candidato inicial por su tamaño, disponibilidad pública y licencia Apache 2.0.
-
-Su documentación no demuestra específicamente un rendimiento adecuado en quechua sureño. Por tanto, será necesaria una prueba preliminar de tokenización, generación y compatibilidad técnica.
+Según sus fichas, ambos tienen licencia Apache-2.0 (24 y 28 capas, respectivamente), y Qwen3-0.6B es una alternativa posterior a Qwen2.5 con un modelo postentrenado compacto, soporte multilingüe general y un modo de razonamiento activado por defecto. Sin embargo, la documentación de ambos modelos no demuestra competencia específica en quechua sureño, por lo que ninguno se presupone superior para chanka o collao.
 
 \subsection{Ajuste fino supervisado}\label{ajuste-fino-supervisado}
 
@@ -45,13 +43,11 @@ Durante el entrenamiento se procurará que la función de pérdida se aplique pr
 
 \subsection{QLoRA}\label{qlora}
 
-QLoRA es una técnica de adaptación eficiente que permite entrenar adaptadores de bajo rango sobre un modelo base cuantizado \parencite{Dettmers2023}. Sea $W_0$ la matriz de pesos preentrenada y congelada durante el ajuste; la actualización se parametriza como:
+QLoRA es una técnica de adaptación eficiente que permite entrenar adaptadores de bajo rango sobre un modelo base cuantizado a 4 bits y congelado \parencite{Dettmers2023}. La cuantización reduce el espacio necesario para almacenar los pesos, mientras que los adaptadores concentran los parámetros entrenables. Su aplicación estará condicionada a la compatibilidad del hardware y del software disponible.
 
-La cuantización reduce el espacio necesario para almacenar determinados pesos, mientras que los adaptadores concentran los parámetros entrenables.
+QLoRA no es solamente LoRA: el modelo base cuantizado $Q(W_0)$ forma parte de lo que se evalúa. Por ello, la comparación principal se define como $A=Q(W_0)$ y $B=Q(W_0)+\Delta W$, de modo que $Q(W_0)$ es común a ambas condiciones. Comparar $W_0$ en BF16/FP16 frente a $Q(W_0)+\Delta W$ mezclaría el efecto de la cuantización con el del adaptador, y trabajos como LoftQ documentan que la cuantización introduce discrepancias que pueden modificar el rendimiento \parencite{Li2024LoftQ}.
 
-Su aplicación estará condicionada a la compatibilidad del hardware y del software disponible.
-
-En LoRA, la actualización de una matriz de pesos congelada se representa mediante dos matrices entrenables de rango reducido:
+Sea $W_0$ la matriz de pesos preentrenada y congelada durante el ajuste. En LoRA, su actualización se representa mediante dos matrices entrenables de rango reducido:
 \begin{equation}
 \Delta W=\frac{\alpha}{r}BA,
 \label{eq:descomposicion_lora}
@@ -102,28 +98,17 @@ Se establecerá un criterio binario de aceptabilidad global a partir de estas di
 
 \section{Síntesis del estado del arte y brecha de investigación}\label{suxedntesis-del-estado-del-arte-y-brecha-de-investigaciuxf3n}
 
-La revisión presentada identifica cuatro líneas de investigación relacionadas:
+La literatura revisada muestra una progresión clara. Los estudios sobre quechua se concentraron primero en traducción automática, corpus y modelos de tipo codificador \parencite{Zevallos2022,GarciaGilabert2024,AsilloCongora2025}; desde 2024 aparecen además trabajos sobre adaptación eficiente, instrucciones en lenguas de pocos recursos, clasificación dialectal, transformación morfosintáctica, evaluación de modelos en lenguas indígenas y adaptación monolingüe \parencite{Stackhouse2026,PostPalmer2026,PoccoOncevay2026,Mainzinger2026,KumarDusek2026}. De esa progresión se desprenden cuatro ideas que orientan el diseño: las tareas de traducción no equivalen a la generación conversacional monolingüe; los datos nativos deben distinguirse de los traducidos o sintéticos \parencite{Chen2024,Koksal2025}; la competencia declarada como multilingüe no demuestra competencia en quechua \parencite{Kew2024}; y la evaluación por hablantes sigue siendo preferible a un modelo de lenguaje como juez en lenguas de bajos recursos \parencite{Hada2024,FuLiu2025,Dogruoz2026}.
 
-\begin{enumerate}
-\def\labelenumi{\arabic{enumi}.}
-\tightlist
-\item
-  Traducción automática quechua--español.
-\item
-  Construcción y preparación de recursos lingüísticos.
-\item
-  Adaptación eficiente de modelos.
-\item
-  Evaluación multilingüe y generación textual.
-\end{enumerate}
+Por ello, no se planteará como novedad la utilización de QLoRA, de un modelo compacto, del quechua ni de la evaluación humana por separado. La brecha específica de este estudio se formula de la siguiente manera:
 
-Los antecedentes demuestran que estas líneas cuentan con investigaciones previas. Por ello, no se planteará como novedad la utilización de QLoRA, la construcción de un modelo de traducción ni la generación de texto en quechua considerada de manera general.
+\textbf{En la búsqueda estructurada realizada no se identificó evidencia experimental directamente comparable sobre el efecto de QLoRA en la aceptabilidad de respuestas monolingües breves a preguntas cotidianas, bajo un diseño pareado con el mismo modelo cuantizado, con evaluación humana ciega y diferenciada para chanka y collao.}
 
-La brecha específica de este estudio se formula de la siguiente manera:
+La brecha se define por la combinación de seis elementos (modelo compacto de menos de mil millones de parámetros, QLoRA, pregunta y respuesta monolingüe, chanka y collao, comparación pareada del mismo modelo cuantizado con y sin adaptador, y evaluación humana ciega) y no por ninguno de ellos por separado. Es una afirmación acotada a la búsqueda realizada, no una declaración de inexistencia absoluta de estudios similares.
 
-\textbf{Falta establecer, para las condiciones delimitadas de esta investigación, qué efecto produce adaptar mediante QLoRA un único modelo compacto sobre la aceptabilidad de respuestas breves a preguntas cotidianas en quechua sureño, utilizando un corpus validado y una evaluación humana diferenciada para las variedades chanka y collao.}
+La afirmación se apoya en una búsqueda estructurada del período 2020 a noviembre de 2026 (actualizada hasta el 10 de noviembre de 2026), no en una revisión sistemática registrada con exportación completa de bases bibliográficas. Se consultaron principalmente ACL Anthology (incluidos AmericasNLP, IWSLT, LoResMT, GlobalNLP, ACL, EACL y NAACL), OpenReview, TACL, arXiv y los repositorios oficiales de los modelos, con ejes sobre adaptación eficiente y cuantización, generación multilingüe y de pocos recursos, recursos y procesamiento del quechua, variedades chanka y collao, datos nativos y traducidos, evaluación humana y acuerdo entre evaluadores.
 
-Esta brecha es una hipótesis de trabajo fundamentada en los antecedentes examinados, no una declaración de inexistencia absoluta de estudios similares.
+Las cadenas de búsqueda, las fechas de consulta y los criterios de inclusión se registrarán en el Apéndice~\ref{anexo:registro_busqueda}, y la búsqueda se repetirá antes de la versión final de la tesis.
 
 La contribución esperada será un resultado experimental reproducible, acompañado de un conjunto de evaluación documentado y un análisis de las limitaciones del modelo.
 

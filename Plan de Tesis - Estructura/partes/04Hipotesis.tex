@@ -1,7 +1,7 @@
-\subsection{Hipótesis}\label{hipuxf3tesis}
+\section{Hipótesis}\label{hipuxf3tesis}
 
-\textbf{H1:} Existe una diferencia en la proporción de respuestas aceptables a preguntas cotidianas en quechua sureño entre un modelo de lenguaje compacto original y el mismo modelo adaptado mediante QLoRA.
+\textbf{H1:} Existe una diferencia en la proporción de respuestas aceptables a preguntas cotidianas en quechua sureño entre el modelo de lenguaje compacto cuantizado sin adaptador activo (condición A) y el mismo modelo con el adaptador entrenado mediante QLoRA (condición B).
 
-\textbf{H0:} No existe diferencia en la proporción de respuestas aceptables entre el modelo original y el mismo modelo adaptado mediante QLoRA.
+\textbf{H0:} No existe diferencia en la proporción de respuestas aceptables entre las condiciones A y B.
 
-Se utilizará un contraste bilateral, puesto que la adaptación podría mejorar, empeorar o no modificar el desempeño. La dirección y magnitud de la diferencia se determinarán a partir de los datos.
+Se utilizará un contraste bilateral, puesto que la adaptación podría mejorar, empeorar o no modificar el desempeño. La dirección y magnitud de la diferencia, $\Delta p=P(\text{aceptable}\mid\text{QLoRA})-P(\text{aceptable}\mid\text{original})$, se estimarán a partir de los datos y se informarán con su intervalo de confianza. La variedad se preespecificará como estrato; las estimaciones para chanka y collao se presentarán por separado, pero la diferencia del efecto entre variedades (interacción) no constituye una hipótesis primaria, pues requeriría una muestra mayor.

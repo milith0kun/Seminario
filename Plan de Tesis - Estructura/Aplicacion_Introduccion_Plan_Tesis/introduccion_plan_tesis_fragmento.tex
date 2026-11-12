@@ -1,19 +1,51 @@
-% Fragmento de trabajo: propuesta de introducción para el plan de tesis.
-% Mantiene la cita autor-año usada por el proyecto. Es un borrador independiente;
-% no reemplaza automáticamente partes/04AspectosGenerales.tex.
+% Esquema y fragmento de referencia. La fuente académica canónica es
+% ../Plan de Tesis - Estructura/partes/04Introduccion.tex y sus fragmentos.
 
-\subsection{Introducción}
+\chapter{Introducción}\label{introduccion}
 
-El procesamiento del lenguaje natural (PLN) permite analizar y generar textos mediante modelos computacionales, pero la utilidad de estas tecnologías depende también de la disponibilidad de datos y recursos lingüísticos adecuados. Esta condición es relevante para el Quechua Collao, cuya presencia en herramientas digitales requiere corpus y recursos que representen la variedad. Entre los antecedentes incluidos en este plan figura la construcción de un corpus paralelo Collao quechua--español a partir de textos de la Academia Mayor de la Lengua Quechua; también se han desarrollado recursos léxicos y morfológicos para quechua \citep{Orcotoma2025,Duran2026}. Estos aportes fortalecen la base de recursos, aunque no equivalen por sí solos a un sistema de generación contextualizada que funcione localmente.
+\section{Contexto y problema general}
+El procesamiento del lenguaje natural ha avanzado mediante modelos basados en Transformers. Sin embargo, las lenguas con menor presencia en los recursos digitales afrontan limitaciones en la cantidad, diversidad, procedencia y calidad de sus datos. En quechua, una parte de la investigación reciente se ha concentrado en traducción automática; esta tarea no equivale a generar respuestas a preguntas formuladas directamente en la lengua \parencite{GarciaGilabert2024,AsilloCongora2025,QuispeCallanaupa2026}.
 
-Entre los enfoques posibles se encuentran los modelos de lenguaje que reciben contexto lingüístico recuperado, los modelos compactos ejecutados en dispositivos locales y los sistemas de generación aumentada por recuperación (RAG), que incorporan documentos externos durante la respuesta. En traducción de Quechua sureño al español, Court y Elsner \citeyearpar{Court2024} muestran que el uso del contexto depende del tipo y la pertinencia de la información proporcionada. En otro dominio, una evaluación de RAG offline con modelos pequeños reporta dificultades cuando el contexto es extenso o contiene fragmentos irrelevantes \citep{Hevia2025}. Estos resultados corresponden a tareas y datos diferentes de la generación en Quechua Collao; por tanto, motivan una evaluación específica en lugar de asumir que el RAG siempre mejora o siempre perjudica la respuesta. Para ejecutar el sistema sin conexión se plantea un modelo compacto de la familia Qwen2.5 y una base documental local \citep{qwen2024,Xu2024}. La adaptación eficiente mediante QLoRA se considera una alternativa de diseño cuya contribución debe medirse experimentalmente \citep{Dettmers2023}.
+\section{Tecnología o método}
+Se estudiará un modelo de lenguaje compacto y se propone adaptarlo con QLoRA, sujeto a una prueba de factibilidad computacional \parencite{QwenCard2024,Dettmers2023}. La evaluación comparará el mismo modelo original y adaptado con las mismas preguntas de prueba.
 
-Los antecedentes que actualmente recoge el plan cubren la creación de recursos para Quechua Collao, la consulta de información lingüística para tareas de traducción y el uso de modelos pequeños con RAG offline en otros contextos. Sin embargo, esos trabajos no constituyen por sí mismos una evaluación conjunta de un modelo compacto, recuperación documental local y adaptación QLoRA para generar respuestas contextualizadas en Quechua Collao bajo restricciones de ejecución offline. En consecuencia, el vacío se delimita provisionalmente a determinar el comportamiento de esa combinación. Antes de presentar una afirmación concluyente de novedad, esta delimitación debe contrastarse con una búsqueda bibliográfica actualizada y con las condiciones, métricas y limitaciones de los estudios relacionados.
+\section{Vacío de investigación}
+La brecha provisional es establecer qué efecto produce adaptar mediante QLoRA un modelo compacto sobre la aceptabilidad de respuestas breves a preguntas cotidianas en quechua sureño, con un corpus validado y evaluación diferenciada para chanka y collao. No se afirma que no existan estudios similares.
 
-A partir de este vacío, la investigación examinará cómo influye el diseño e implementación de una arquitectura SLM--RAG con QLoRA en la generación contextualizada en Quechua Collao. La comparación propuesta considera el modelo base, el sistema con RAG estándar y la configuración integrada con adaptación, bajo condiciones de inferencia offline documentadas. El interés está en observar la fidelidad lingüística, el anclaje de las respuestas en los documentos recuperados y el costo computacional, sin anticipar de antemano cuál configuración obtendrá mejores resultados. La pregunta general correspondiente se formula en el apartado de formulación del problema.
+\section{Problema específico}
+\subsection{Problema general}
+\textbf{¿Qué efecto tiene adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño?}
 
-La propuesta consiste en diseñar e implementar la arquitectura integrada con un modelo compacto cuantizado, recuperación local de documentos y adaptadores QLoRA. El objetivo general conserva la formulación del plan: diseñar e implementar una arquitectura SLM--RAG con QLoRA para la generación contextualizada en Quechua Collao dentro de un entorno computacional offline. Su valor científico será aportar evidencia sobre la interacción entre recuperación y adaptación para esta variedad; su valor metodológico, establecer una comparación reproducible entre configuraciones; y su valor tecnológico, determinar las condiciones y límites de funcionamiento local. El objetivo y la justificación se desarrollan en sus apartados respectivos para evitar repetirlos extensamente aquí.
+\subsection{Problemas específicos}
+\begin{enumerate}
+\item ¿Cómo construir y validar un corpus de preguntas y respuestas cotidianas para chanka y collao, sin confundir traducción con generación de respuestas?
+\item ¿Cómo adaptar un modelo compacto con QLoRA considerando las restricciones computacionales disponibles?
+\item ¿Qué diferencias se observan en la aceptabilidad, pertinencia, corrección lingüística y adecuación a la variedad antes y después de la adaptación?
+\end{enumerate}
 
-La evaluación se plantea como una comparación experimental entre el SLM base, el SLM con RAG estándar y la arquitectura con RAG y QLoRA. Se informarán las métricas de calidad lingüística y factualidad definidas en el plan, junto con latencia y uso de memoria. La introducción anticipa este enfoque; los conjuntos de datos, parámetros, equipos, procedimientos y análisis se detallan en la sección metodológica.
+\section{Propuesta, objetivo y justificación}
+\subsection{Propuesta}
+Construir y validar un corpus por variedad; comprobar la factibilidad computacional; adaptar el modelo solo si resulta viable; y comparar sus respuestas antes y después del ajuste.
 
-La memoria final se organiza tentativamente en seis capítulos, según la estructura consignada en el plan: el capítulo I presenta la introducción; el capítulo II reúne el marco teórico y el estado del arte; el capítulo III describe la metodología y el diseño de la arquitectura; el capítulo IV presenta la implementación computacional; el capítulo V expone los resultados y la evaluación experimental; y el capítulo VI desarrolla las conclusiones y los trabajos futuros.
+\subsection{Objetivo general}
+\textbf{Evaluar el efecto de adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño.}
+
+\subsection{Objetivos específicos}
+\begin{enumerate}
+\item Construir y validar un corpus de preguntas y respuestas cotidianas para las variedades chanka y collao, con particiones de entrenamiento, validación y prueba.
+\item Evaluar la factibilidad y, de ser viable, adaptar un modelo compacto mediante QLoRA y documentar su configuración.
+\item Comparar las respuestas originales y adaptadas mediante evaluación humana y análisis estadístico pareado.
+\end{enumerate}
+
+\subsection{Hipótesis}
+\textbf{H1:} existe una diferencia en la proporción de respuestas aceptables entre el modelo original y el mismo modelo adaptado mediante QLoRA.\par
+\textbf{H0:} no existe esa diferencia. Se empleará un contraste bilateral y no se presupone la dirección del efecto.
+
+\subsection{Justificación}
+La contribución prevista es científica, metodológica, tecnológica y lingüístico-social. La comparación será reproducible y la evaluación considerará la valoración de hablantes competentes, sin sustituirla por métricas automáticas.
+
+\subsection{Alcances y limitaciones}
+El estudio se limita a respuestas breves de un turno en quechua chanka y collao, a un modelo compacto y a QLoRA como única técnica, si el piloto lo permite. No comprende RAG, voz, consultas especializadas ni generalización a otras variedades.
+
+\section{Organización de la tesis}
+El capítulo I presenta la introducción; el II reúne el marco teórico y el estado del arte; el III desarrolla la metodología, variables y operacionalización; y el IV conserva únicamente el esquema de factibilidad. El plan incluye referencias y apéndices, y no presenta resultados experimentales.

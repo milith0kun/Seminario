@@ -1,6 +1,10 @@
 % =========================================================================
-% ÍNDICES PRELIMINARES, ABREVIATURAS, SÍMBOLOS Y GLOSARIO
+% ÍNDICES PRELIMINARES, LISTADOS Y GLOSARIO
+% Orden: índice general, tablas, figuras, ecuaciones, anexos, abreviaturas,
+% símbolos y glosario. Las páginas de uso de cada término las genera
+% automáticamente el script tmp/paginas_terminos.py (partes/paginas_terminos.tex).
 % =========================================================================
+\input{partes/paginas_terminos}
 
 % Índice general
 \clearpage
@@ -22,67 +26,6 @@
 \renewcommand{\listfigurename}{Índice de figuras}
 \listoffigures
 
-\clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{Índice de algoritmos}
-\listof{algoritmo}{Índice de algoritmos}
-
-% Abreviaturas empleadas en el plan
-\clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{Lista de abreviaturas}
-\chapter*{Lista de abreviaturas}
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}P{2.7cm}L@{}}
-\toprule
-\rowcolor{tcAzul!12}
-\textbf{Abreviatura} & \textbf{Significado} \\
-\midrule
-\textbf{GPU} & \textit{Graphics Processing Unit}; unidad de procesamiento gráfico. \\
-\textbf{LoRA} & \textit{Low-Rank Adaptation}; adaptación de bajo rango. \\
-\textbf{NF4} & \textit{4-bit NormalFloat}; formato de cuantización de cuatro bits utilizado en la configuración piloto propuesta. \\
-\textbf{PLN} & Procesamiento del lenguaje natural. \\
-\textbf{QLoRA} & \textit{Quantized Low-Rank Adaptation}; adaptación de bajo rango sobre un modelo base cuantizado. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-% Símbolos que aparecen en las ecuaciones y el análisis
-\clearpage
-\phantomsection
-\addcontentsline{toc}{chapter}{Lista de símbolos}
-\chapter*{Lista de símbolos}
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{@{}P{3.2cm}L@{}}
-\toprule
-\rowcolor{tcAzul!12}
-\textbf{Símbolo} & \textbf{Definición} \\
-\midrule
-$Q$, $K$, $V$ & Representaciones de consulta, clave y valor en el mecanismo de atención. \\
-$d_k$ & Dimensión de las representaciones de clave; factor de escala en la autoatención. \\
-$W_0$ & Matriz de pesos preentrenada que permanece congelada durante la adaptación LoRA. \\
-$\Delta W$ & Actualización de los pesos representada mediante matrices de bajo rango. \\
-$A$, $B$ & Matrices entrenables que parametrizan la actualización de bajo rango. \\
-$r$ & Rango de las matrices $A$ y $B$. \\
-$\alpha$ & Factor de escala de la actualización LoRA. \\
-$c$ & Condición evaluada: modelo original o modelo adaptado mediante QLoRA. \\
-$N_c$ & Número de preguntas de prueba evaluadas en la condición $c$ para una variedad. \\
-$n_{\mathrm{aceptables},c}$ & Número de respuestas aceptables en la condición $c$. \\
-$\widehat{p}_c$ & Proporción estimada de respuestas aceptables en la condición $c$. \\
-$\widehat{\Delta p}$ & Diferencia entre las proporciones de respuestas aceptables del modelo QLoRA y del modelo original. \\
-$q_i$ & Pregunta de prueba identificada con el índice $i$. \\
-$y_{i,A}$, $y_{i,B}$ & Respuestas a la pregunta $q_i$ del modelo original y del modelo QLoRA, respectivamente. \\
-$H_0$, $H_1$ & Hipótesis nula y alternativa de la comparación principal. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
 % Índice de ecuaciones con numeración y páginas obtenidas automáticamente
 \clearpage
 \phantomsection
@@ -101,6 +44,7 @@ Autoatención & Atención de producto escalar escalado en la arquitectura Transf
 LoRA & Descomposición de bajo rango de la actualización de pesos & (\ref{eq:descomposicion_lora}) & \pageref{eq:descomposicion_lora} \\
 Aceptabilidad & Proporción de respuestas aceptables por condición & (\ref{eq:proporcion_aceptabilidad}) & \pageref{eq:proporcion_aceptabilidad} \\
 Efecto & Diferencia pareada entre proporciones de aceptabilidad & (\ref{eq:efecto_adaptacion}) & \pageref{eq:efecto_adaptacion} \\
+Tamaño de muestra & Tamaño aproximado para la prueba de McNemar según pares discordantes & (\ref{eq:tamano-mcnemar}) & \pageref{eq:tamano-mcnemar} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -123,24 +67,87 @@ A & Matriz de consistencia alineada con problemas, objetivos, hipótesis y méto
 B & Ficha vacía para registrar condiciones y salidas de cada corrida & \pageref{anexo:ficha_tecnica} \\
 C & Rúbrica para valorar las respuestas breves en quechua sureño & \pageref{anexo:revision_linguistica} \\
 D & Plantilla de registro del corpus y de sus particiones & \pageref{anexo:banco_consultas} \\
+E & Plantilla de registro de búsqueda bibliográfica & \pageref{anexo:registro_busqueda} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-% Glosario
+% Abreviaturas empleadas en el plan, con las páginas donde se usan
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Listado de abreviaturas}
+\chapter*{Listado de abreviaturas}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}LP{3.0cm}@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Abreviatura} & \textbf{Significado} & \textbf{Páginas} \\
+\midrule
+\textbf{GPU} & \textit{Graphics Processing Unit}; unidad de procesamiento gráfico. & \pgGPU \\
+\textbf{LoRA} & \textit{Low-Rank Adaptation}; adaptación de bajo rango. & \pgLoRA \\
+\textbf{NF4} & \textit{4-bit NormalFloat}; formato de cuantización de cuatro bits utilizado en la configuración piloto propuesta. & \pgNFcuatro \\
+\textbf{PLN} & Procesamiento del lenguaje natural. & \pgPLN \\
+\textbf{QLoRA} & \textit{Quantized Low-Rank Adaptation}; adaptación de bajo rango sobre un modelo base cuantizado. & \pgQLoRA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Símbolos que aparecen en las ecuaciones y el análisis, con sus páginas de uso
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Listado de símbolos}
+\chapter*{Listado de símbolos}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}P{3.0cm}LP{2.4cm}@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Símbolo} & \textbf{Definición} & \textbf{Páginas} \\
+\midrule
+$Q$, $K$, $V$ & Representaciones de consulta, clave y valor en el mecanismo de atención. & \pgQKV \\
+$d_k$ & Dimensión de las representaciones de clave; factor de escala en la autoatención. & \pgDK \\
+$W_0$ & Matriz de pesos preentrenada que permanece congelada durante la adaptación LoRA. & \pgWcero \\
+$\Delta W$ & Actualización de los pesos representada mediante matrices de bajo rango. & \pgDW \\
+$A$, $B$ & Matrices entrenables que parametrizan la actualización de bajo rango. & \pgAB \\
+$r$ & Rango de las matrices $A$ y $B$. & \pgRango \\
+$\alpha$ & Factor de escala de la actualización LoRA. & \pgAlfa \\
+$c$ & Condición evaluada: A (modelo cuantizado sin adaptador) o B (con adaptador QLoRA). & \pgCond \\
+$N_c$ & Número de preguntas de prueba evaluadas en la condición $c$ para una variedad. & \pgNc \\
+$n_{\mathrm{aceptables},c}$ & Número de respuestas aceptables en la condición $c$. & \pgNacep \\
+$\widehat{p}_c$ & Proporción estimada de respuestas aceptables en la condición $c$. & \pgPhat \\
+$\widehat{\Delta p}$ & Diferencia entre las proporciones de respuestas aceptables de la condición B (QLoRA) y de la condición A (sin adaptador). & \pgDp \\
+$p_{01}$, $p_{10}$ & Probabilidades de pares discordantes: solo la condición B es aceptable ($p_{01}$) o solo la A ($p_{10}$). & \pgPdisc \\
+$n_{01}$, $n_{10}$ & Número observado de pares discordantes en cada sentido. & \pgNdisc \\
+$g$ & Grupo semántico de preguntas equivalentes, unidad de agrupamiento en el análisis inferencial. & \pgGrupoSim \\
+$H_0$, $H_1$ & Hipótesis nula y alternativa de la comparación principal. & \pgHip \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Glosario (solo términos técnicos que no figuran en las abreviaturas)
 \clearpage
 \phantomsection
 \addcontentsline{toc}{chapter}{Glosario de términos}
 \chapter*{Glosario de términos}
 
-\begin{description}[leftmargin=2.0em,itemsep=0.5em]
-\item[\textbf{Aceptabilidad global:}] Clasificación binaria de una respuesta derivada de los umbrales definidos para pertinencia, corrección lingüística y adecuación a la variedad.
-\item[\textbf{Adaptación eficiente:}] Ajuste de un modelo que reduce los parámetros entrenables o los recursos requeridos; en este estudio se operacionaliza mediante QLoRA.
-\item[\textbf{Corpus de preguntas y respuestas:}] Conjunto documentado de preguntas y respuestas con etiquetas lingüísticas, temáticas, de procedencia y de partición.
-\item[\textbf{Evaluación ciega:}] Procedimiento en que quienes califican no conocen si cada respuesta proviene del modelo original o del adaptado.
-\item[\textbf{Grupo semántico:}] Conjunto de preguntas equivalentes o estrechamente relacionadas que debe conservarse en una sola partición para reducir contaminación.
-\item[\textbf{Modelo de lenguaje compacto:}] Modelo definido operacionalmente para esta propuesta como uno con menos de mil millones de parámetros.
-\item[\textbf{QLoRA:}] Técnica de adaptación que combina cuantización del modelo base con adaptadores entrenables de bajo rango.
-\item[\textbf{Tokenizador:}] Componente que convierte el texto en unidades discretas procesables por el modelo; sus fragmentaciones se revisarán para ambas variedades.
-\item[\textbf{Variedad lingüística:}] Forma lingüística identificada y delimitada en los datos; esta propuesta distingue quechua chanka y quechua collao.
-\end{description}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}P{3.9cm}LP{2.8cm}@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Término} & \textbf{Definición} & \textbf{Páginas} \\
+\midrule
+\textbf{Aceptabilidad global} & Clasificación binaria de una respuesta derivada de los umbrales definidos para pertinencia, corrección lingüística y adecuación a la variedad. & \pgAcept \\
+\textbf{Evaluación ciega} & Procedimiento en que quienes califican no conocen si cada respuesta proviene de la condición A o de la B. & \pgCiega \\
+\textbf{Grupo semántico} & Conjunto de preguntas equivalentes o estrechamente relacionadas que debe conservarse en una sola partición para reducir contaminación. & \pgGrupo \\
+\textbf{Modelo de lenguaje compacto} & Modelo definido operacionalmente para esta propuesta como uno con menos de mil millones de parámetros. & \pgCompacto \\
+\textbf{Variedad lingüística} & Forma lingüística identificada y delimitada en los datos; esta propuesta distingue quechua chanka y quechua collao. & \pgVariedad \\
+\bottomrule
+\end{tabularx}
+\end{table}

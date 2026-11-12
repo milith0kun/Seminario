@@ -1,63 +1,63 @@
-\section{Problema específico}\label{planteamiento-del-problema}
+\section{Formulación del problema}\label{formulacion-del-problema}
 
 El problema central consiste en determinar si la adaptación mediante QLoRA produce una diferencia medible en la calidad de las respuestas del modelo y establecer los límites de esa diferencia para las variedades chanka y collao.
 
 \subsection{Problema general}\label{121-problema-general}
 
-\textbf{¿Qué efecto tiene adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño?}
+\textbf{¿En qué medida la adaptación mediante QLoRA modifica la calidad de las respuestas breves a preguntas cotidianas de un modelo de lenguaje compacto en quechua sureño?}
 
 \subsection{Problemas específicos}\label{122-problemas-especuxedficos}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  ¿Cómo construir y validar un conjunto de preguntas y respuestas cotidianas que permita evaluar las variedades chanka y collao sin confundir datos de traducción con datos de generación de respuestas?
+  ¿Cómo construir un corpus de preguntas y respuestas breves cotidianas en quechua sureño, validado por hablantes competentes, con las variedades chanka y collao identificadas y con particiones de entrenamiento, validación y prueba separadas?
 \item
-  ¿Cómo adaptar un único modelo de lenguaje compacto mediante QLoRA para la generación de respuestas breves en quechua sureño, considerando las restricciones computacionales disponibles?
+  ¿Cómo adaptar mediante QLoRA un único modelo de lenguaje compacto para generar respuestas breves a preguntas cotidianas en quechua sureño, dentro de las restricciones computacionales disponibles?
 \item
-  ¿Qué diferencias se observan en la aceptabilidad, pertinencia, corrección lingüística y adecuación a la variedad de las respuestas del modelo antes y después de la adaptación?
+  ¿En qué medida difiere la aceptabilidad de las respuestas del mismo modelo antes y después de la adaptación mediante QLoRA, según la evaluación humana, en las variedades chanka y collao?
 \end{enumerate}
 
-\section{Propuesta, objetivo y justificación}\label{propuesta-objetivo-justificacion}
+\section{Propuesta de investigación}\label{propuesta-de-investigacion}
 
-\subsection{Propuesta}\label{propuesta-de-investigacion}
+Se propone construir y validar un corpus de preguntas y respuestas cotidianas por variedad, comprobar la factibilidad computacional y, solo si resulta viable, adaptar el modelo mediante QLoRA y evaluar el efecto con las condiciones descritas en el capítulo III. El estudio busca aportar evidencia experimental reproducible; no anticipa que QLoRA mejorará las respuestas.
 
-Se propone construir y validar un corpus de preguntas y respuestas cotidianas por variedad, comprobar la factibilidad computacional y, solo si resulta viable, adaptar mediante QLoRA el modelo candidato. Después se compararán las respuestas del mismo modelo antes y después del ajuste, con las mismas preguntas de prueba y una evaluación humana. El estudio busca aportar evidencia experimental reproducible; no anticipa que QLoRA mejorará las respuestas.
+\section{Objetivos}\label{objetivos}
 
 \subsection{Objetivo general}\label{131-objetivo-general}
 
-\textbf{Evaluar el efecto de adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño.}
+\textbf{Determinar en qué medida la adaptación mediante QLoRA modifica la calidad de las respuestas breves a preguntas cotidianas de un modelo de lenguaje compacto en quechua sureño.}
 
 \subsection{Objetivos específicos}\label{132-objetivos-especuxedficos}
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \item
-  Construir y validar un corpus de preguntas y respuestas breves de uso cotidiano en quechua sureño, con identificación de las variedades chanka y collao y separación de datos para entrenamiento, validación y prueba.
+  Construir un corpus de preguntas y respuestas breves cotidianas en quechua sureño, validado por hablantes competentes, con las variedades chanka y collao identificadas y con particiones de entrenamiento, validación y prueba separadas.
 \item
-  Evaluar la factibilidad computacional y, si resulta viable, adaptar un único modelo de lenguaje compacto mediante QLoRA y documentar su configuración.
+  Adaptar mediante QLoRA un único modelo de lenguaje compacto para generar respuestas breves a preguntas cotidianas en quechua sureño, dentro de las restricciones computacionales disponibles.
 \item
-  Comparar, mediante evaluación humana y análisis estadístico pareado, la calidad de las respuestas generadas por el mismo modelo antes y después de su adaptación, presentando resultados generales y diferenciados por variedad.
+  Evaluar en qué medida difiere la aceptabilidad de las respuestas del mismo modelo antes y después de la adaptación mediante QLoRA, según la evaluación humana, en las variedades chanka y collao.
 \end{enumerate}
 
 \input{partes/04Hipotesis}
 
-\subsection{Justificación}\label{justificacion-de-la-investigacion}
+\section{Justificación}\label{justificacion-de-la-investigacion}
 
-\noindent\textbf{Científica.} La investigación abordará una tarea de generación textual distinta de la traducción automática: producir respuestas breves a preguntas formuladas directamente en quechua sureño. Su aporte será evidencia experimental sobre el efecto de adaptar mediante QLoRA un modelo compacto en una tarea y un ámbito lingüístico definidos. No se afirmará que QLoRA sea una técnica nueva ni que no existan estudios previos sobre generación de lenguaje en quechua. La comparación reproducible entre el mismo modelo antes y después de su adaptación se acompañará de un protocolo de evaluación lingüística.
+\noindent\textbf{Científica.} La investigación abordará una tarea de generación textual distinta de la traducción automática: producir respuestas breves a preguntas formuladas directamente en quechua sureño. Su aporte será evidencia experimental y evaluativa, no algorítmica, sobre el efecto de adaptar mediante QLoRA un modelo compacto en una tarea y un ámbito lingüístico definidos. LoRA y QLoRA son métodos ya establecidos \parencite{Hu2021LoRA,Dettmers2023}; no se afirmará que QLoRA sea una técnica nueva ni que no existan estudios previos sobre procesamiento o generación de lenguaje en quechua. La comparación reproducible entre el mismo modelo antes y después de su adaptación se acompañará de un protocolo de evaluación lingüística.
 
 \noindent\textbf{Metodológica.} Se establecerá un procedimiento que contemple procedencia de datos, identificación de variedades, separación de particiones, control de contaminación, evaluación ciega, acuerdo entre evaluadores y análisis estadístico. Este procedimiento permitirá interpretar los resultados con mayor rigor que una demostración funcional del modelo.
 
-\noindent\textbf{Tecnológica.} Se estudiará la utilización de un modelo compacto y una técnica de ajuste fino eficiente en un escenario de recursos computacionales limitados. Se registrarán las condiciones de entrenamiento e inferencia, sin asumir que QLoRA garantiza compatibilidad con cualquier GPU.
+\noindent\textbf{Tecnológica.} Se estudiará la utilización de un modelo compacto y una técnica de ajuste fino eficiente en un escenario de recursos computacionales limitados. Se registrarán las condiciones de entrenamiento e inferencia, incluida la representación cuantizada del modelo base, sin asumir que QLoRA garantiza compatibilidad con cualquier GPU.
 
 \noindent\textbf{Lingüística y social.} El trabajo buscará contribuir a la documentación y evaluación de tecnologías relacionadas con el quechua sureño. La participación de hablantes competentes permitirá reconocer diferencias entre las variedades estudiadas y evitar que la evaluación dependa exclusivamente de indicadores automáticos. Los resultados no se presentarán como sustitutos del conocimiento de los hablantes ni como una herramienta lingüística validada para cualquier situación comunicativa.
 
-\subsection{Alcances y limitaciones}\label{alcances-limitaciones}
+\section{Alcances y limitaciones}\label{alcances-limitaciones}
 
 \noindent\textbf{Temática.} La tarea consistirá en responder preguntas cotidianas de un solo turno mediante textos breves. Se priorizarán preguntas sobre situaciones sociales, actividades habituales, alimentos, familia y otros contextos sencillos que puedan ser evaluados por hablantes competentes. Se excluirán consultas médicas, jurídicas y financieras; preguntas de actualidad; información personal desconocida; y solicitudes que requieran búsquedas externas. Las preguntas deberán contener información suficiente para producir una respuesta razonable o pertenecer a situaciones comunicativas de conocimiento cotidiano. No se evaluará al modelo por inventar datos personales que no conoce.
 
 \noindent\textbf{Lingüística.} Se estudiarán el quechua chanka o ayacuchano, identificado habitualmente con \texttt{quy}, y el quechua collao o cusqueño, identificado habitualmente con \texttt{quz}. Los ejemplos deberán estar etiquetados y validados para la variedad correspondiente. Los datos de quechua de Puno (\texttt{qxp}) no se incorporarán automáticamente como equivalentes a los de chanka o collao. Las conclusiones se limitarán a las variedades, los temas y las condiciones efectivamente estudiados.
 
-\noindent\textbf{Tecnológica.} Se empleará un único modelo compacto, cuyo candidato inicial será Qwen2.5-0.5B-Instruct, y una única técnica de adaptación, QLoRA, siempre que supere la prueba de factibilidad. No se implementarán RAG, bases vectoriales, recuperación de documentos, reconocimiento de voz ni comparación entre arquitecturas.
+\noindent\textbf{Tecnológica.} Se empleará un único modelo compacto, elegido entre Qwen2.5-0.5B-Instruct y Qwen3-0.6B mediante un piloto técnico previo que no use el conjunto de prueba final, y una única técnica de adaptación, QLoRA, siempre que supere la prueba de factibilidad. No se compararán QLoRA con otras técnicas de adaptación eficiente. No se implementarán RAG, bases vectoriales, recuperación de documentos, reconocimiento de voz ni comparación entre arquitecturas.
 
-\noindent\textbf{Experimental.} Se compararán dos condiciones del mismo modelo: (A) modelo original y (B) modelo adaptado mediante QLoRA. Ambas utilizarán las mismas preguntas de prueba, instrucciones equivalentes y parámetros de generación. La interpretación se limitará a este modelo, el corpus validado, las variedades y el protocolo efectivamente evaluados.
+\noindent\textbf{Experimental.} Se compararán dos condiciones del mismo modelo y con la misma representación cuantizada del modelo base: (A) modelo cuantizado con el adaptador desactivado y (B) el mismo modelo con el adaptador QLoRA entrenado. Ambas utilizarán las mismas preguntas de prueba, instrucciones equivalentes y parámetros de generación. Si los recursos lo permiten, una condición adicional del modelo en BF16/FP16 sin adaptación se empleará solo como análisis secundario descriptivo del efecto de la cuantización. La interpretación se limitará a este modelo, el corpus validado, las variedades y el protocolo efectivamente evaluados.

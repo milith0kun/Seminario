@@ -7,14 +7,11 @@
 \renewcommand{\familydefault}{\sfdefault}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \usepackage{tikz}
-\usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc,fit,backgrounds}
+\usetikzlibrary{arrows.meta,positioning,calc}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
 \usepackage{amsmath,amssymb}
-\usepackage{colortbl}
-\usepackage{booktabs}
-\usepackage{tabularx}
-\usepackage{array}
+\usepackage{booktabs,tabularx,array}
 \usepackage{ragged2e}
 \usepackage{hyperref}
 
@@ -22,7 +19,7 @@
 \setbeamercolor{background canvas}{bg=white}
 \setbeamersize{text margin left=0.55cm,text margin right=0.55cm}
 
-% Paleta Blueprint utilizada en las presentaciones de Título y Objetivos.
+% Se conserva la paleta Blueprint de las presentaciones de título y objetivos.
 \definecolor{bpNavy}{RGB}{28,43,54}
 \definecolor{bpBlue}{RGB}{43,91,132}
 \definecolor{bpGold}{RGB}{200,157,66}
@@ -57,13 +54,12 @@
     \end{tikzpicture}
 }
 
-\newcommand{\fuente}[1]{\vspace{0.05cm}\hfill{\color{bpNavy!65}\tiny\textit{Seminario: diapositivas #1}}}
-\newcommand{\ok}{\textcolor{bpGreen}{\bfseries\checkmark}}
-\newcommand{\pendiente}{\textcolor{bpRust}{\bfseries\(\triangle\)}}
+\newcommand{\fuente}[1]{\vspace{0.04cm}\hfill{\color{bpNavy!65}\scriptsize\textit{Seminario: diapositivas #1}}}
+\newcommand{\aparef}[1]{\par\hangindent=1.27cm\hangafter=1 #1\par\vspace{0.10cm}}
 
 \begin{document}
 
-% 1. Portada con el mismo tratamiento Blueprint de las presentaciones anteriores.
+% 1. Portada.
 \begin{frame}[plain]
     \begin{tikzpicture}[remember picture,overlay]
         \draw[step=0.5cm,bpGridLine,line width=0.3pt]
@@ -74,439 +70,415 @@
         \fill[bpNavy]
             ([xshift=0.5cm,yshift=-1.6cm]current page.north west)
             rectangle ([xshift=-0.5cm,yshift=-0.5cm]current page.north east);
-        \node[anchor=center,text=white,font=\large\bfseries\sffamily,align=center,
-            text width=12.8cm] at ([yshift=-1.02cm]current page.north)
-            {INTRODUCCIÓN DEL PLAN DE TESIS};
+        \node[anchor=center,text=white,font=\large\bfseries\sffamily]
+            at ([yshift=-1.05cm]current page.north) {APLICACIÓN DEL PROCESO DE INTRODUCCIÓN};
+        \node[anchor=center,align=center,text width=13.2cm] at ([yshift=0.55cm]current page.center) {
+            {\color{bpNavy}\Large\bfseries Plan de tesis}\\[0.18cm]
+            {\color{bpGold!90!black}\large Evaluación del efecto de QLoRA en la calidad de respuestas breves}\\[0.12cm]
+            {\color{bpRust}\large de un modelo de lenguaje compacto en quechua sureño}
+        };
+        \node[anchor=south,align=center,font=\tiny\sffamily,text=bpDark]
+            at ([yshift=0.75cm]current page.south) {
+            \textbf{Tesista:} Br. Edmil Jampier Saire Bustamante $\mid$
+            \textbf{Cátedra:} Msc. Raúl Huillca Huallparimachi\\
+            UNSAAC -- Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica
+            $\mid$ Cusco, 2026};
     \end{tikzpicture}
-    \par\vspace*{1.35cm}
-    \centering
-    {\color{bpNavy}\Large\bfseries Aplicación de los seis bloques}\\[0.2cm]
-    {\color{bpDark}\normalsize Plan de tesis: arquitectura SLM--RAG con QLoRA para Quechua Collao}\\[0.45cm]
-    \begin{tcolorbox}[width=12.4cm,colback=bpLightGray,colframe=bpNavy!65!black,
-        arc=1.5mm,center]
-        \centering\small\sffamily
-        \textbf{Secuencia aplicada:}\\
-        contexto \(\rightarrow\) tecnología y método \(\rightarrow\) vacío
-        \(\rightarrow\) problema \(\rightarrow\) propuesta y justificación
-        \(\rightarrow\) organización
-    \end{tcolorbox}
-    \vfill
-    {\tiny\textbf{Tesista:} Br. Edmil Jampier Saire Bustamante
-    \quad$\mid$\quad\textbf{Cátedra:} Msc. Raúl Huillca Huallparimachi\\
-    UNSAAC -- Facultad de Ingeniería Eléctrica, Electrónica, Informática y Mecánica
-    \quad$\mid$\quad Cusco, 2026}
 \end{frame}
 
-% 2. Mapa del proceso con trazabilidad a las 37 diapositivas de la fuente.
-\begin{frame}{Ruta del seminario aplicada al plan de tesis}
+% 2. Mapa de los seis bloques y trazabilidad a la extracción completa.
+\begin{frame}{Los seis bloques de la introducción}
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.68cm,colback=bpRust!7,colframe=bpRust,arc=1.2mm,valign=center]
-                \scriptsize\textbf{\color{bpRust}01 \quad Contexto}\\[1mm]
-                \raggedright\tiny Campo, necesidad, dificultad y tema.\\[1mm]
-                \tiny Fuente: 05--07
+            \begin{tcolorbox}[height=1.58cm,colback=bpRust!7,colframe=bpRust,valign=center]
+                \small\textbf{1. Contexto y problema general}\\[-1mm]
+                \footnotesize Campo, necesidad, dificultad y delimitación.
+            \end{tcolorbox}
+            \begin{tcolorbox}[height=1.58cm,colback=bpGold!9,colframe=bpGold!90!black,valign=center]
+                \small\textbf{2. Tecnología o método}\\[-1mm]
+                \footnotesize Fundamento, evidencia previa y límites.
             \end{tcolorbox}
         \end{column}
         \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.68cm,colback=bpGold!9,colframe=bpGold!90!black,arc=1.2mm,valign=center]
-                \scriptsize\textbf{\color{bpGold!80!black}02 \quad Tecnología y método}\\[1mm]
-                \raggedright\tiny Métodos, fundamento, evidencia y límites.\\[1mm]
-                \tiny Fuente: 08--10
+            \begin{tcolorbox}[height=1.58cm,colback=bpBlue!7,colframe=bpBlue,valign=center]
+                \small\textbf{3. Vacío de investigación}\\[-1mm]
+                \footnotesize Síntesis crítica y pregunta abierta sustentada.
+            \end{tcolorbox}
+            \begin{tcolorbox}[height=1.58cm,colback=bpRust!7,colframe=bpRust,valign=center]
+                \small\textbf{4. Problema específico}\\[-1mm]
+                \footnotesize Objeto, condiciones, comparación y criterios.
             \end{tcolorbox}
         \end{column}
         \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.68cm,colback=bpBlue!7,colframe=bpBlue,arc=1.2mm,valign=center]
-                \scriptsize\textbf{\color{bpBlue}03 \quad Vacío}\\[1mm]
-                \raggedright\tiny Síntesis, contraste, limitación y delimitación.\\[1mm]
-                \tiny Fuente: 11--16
+            \begin{tcolorbox}[height=1.58cm,colback=bpBlue!7,colframe=bpBlue,valign=center]
+                \small\textbf{5. Propuesta, objetivo y justificación}\\[-1mm]
+                \footnotesize Qué se hará, qué se busca y por qué importa.
+            \end{tcolorbox}
+            \begin{tcolorbox}[height=1.58cm,colback=bpGreen!7,colframe=bpGreen,valign=center]
+                \small\textbf{6. Organización de la tesis}\\[-1mm]
+                \footnotesize Mapa de capítulos del plan real.
             \end{tcolorbox}
         \end{column}
     \end{columns}
     \vspace{0.12cm}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.68cm,colback=bpRust!7,colframe=bpRust,arc=1.2mm,valign=center]
-                \scriptsize\textbf{\color{bpRust}04 \quad Problema específico}\\[1mm]
-                \raggedright\tiny Objeto, condiciones, comparación y criterios.\\[1mm]
-                \tiny Fuente: 17--21
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.68cm,colback=bpBlue!7,colframe=bpBlue,arc=1.2mm,valign=center]
-                \scriptsize\textbf{\color{bpBlue}05 \quad Propuesta y valor}\\[1mm]
-                \raggedright\tiny Objetivo, justificación y evaluación.\\[1mm]
-                \tiny Fuente: 21--32
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.68cm,colback=bpGreen!7,colframe=bpGreen,arc=1.2mm,valign=center]
-                \scriptsize\textbf{\color{bpGreen}06 \quad Organización}\\[1mm]
-                \raggedright\tiny Estructura real del documento de tesis.\\[1mm]
-                \tiny Fuente: 33--34
-            \end{tcolorbox}
-        \end{column}
-    \end{columns}
-    \vspace{0.15cm}
-    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy,arc=1mm,top=1mm,bottom=1mm]
-        \centering\tiny\color{white}
-        \textbf{Cobertura de la fuente:} 01--02 portada e índice; 03--04 arquitectura de seis bloques;
-        05--34 desarrollo y ejemplos; 35--36 síntesis y lista de control; 37 encabezado de referencias
-        sin referencias legibles. Las 37 imágenes y su extracción permanecen en la carpeta del proyecto.
-    \end{tcolorbox}
+    \centering\footnotesize
+    La carpeta conserva las 37 imágenes y la extracción de texto. Estos seis bloques son el proceso de análisis; la introducción redactada se presenta con la jerarquía formal del plan.
     \fuente{03--04, 35--37}
 \end{frame}
 
-% 3. Bloque 1 aplicado.
-\begin{frame}{Bloque 1: del campo general al tema específico}
+% Estructura final: los bloques del seminario se convierten en secciones del capítulo I.
+\begin{frame}{Estructura aplicada: Capítulo I, Introducción}
+    \small
     \begin{columns}[T,onlytextwidth]
         \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=bpLightGray,colframe=bpRust,title=\textbf{A. Campo}]
-                \small El procesamiento del lenguaje natural permite analizar y generar textos mediante modelos computacionales.
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=white,colframe=bpGold!90!black,title=\textbf{B. Necesidad}]
-                \small La utilidad de estas herramientas depende también de corpus y recursos lingüísticos que representen la variedad estudiada.
+            \begin{tcolorbox}[colback=bpLightGray,colframe=bpRust,title=Contexto y problema]
+                \textbf{CAPÍTULO I. Introducción}\par\vspace{1mm}
+                \textbf{1.1} Contexto y problema general\par
+                \textbf{1.2} Tecnología o método\par
+                \textbf{1.3} Vacío de investigación\par
+                \textbf{1.4} Problema específico\par
+                \hspace{3mm}1.4.1 Problema general\par
+                \hspace{3mm}1.4.2 Problemas específicos
             \end{tcolorbox}
         \end{column}
         \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=white,colframe=bpRed,title=\textbf{C. Dificultad general}]
-                \small Los recursos disponibles y las condiciones de ejecución pueden limitar la generación contextualizada en lenguas con menos recursos digitales.
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpBlue!6,colframe=bpBlue,title=\textbf{D. Delimitación}]
-                \small El plan se centra en generar respuestas contextualizadas en Quechua Collao dentro de un entorno offline.
+            \begin{tcolorbox}[colback=white,colframe=bpBlue,title=Propuesta y cierre]
+                \textbf{1.5} Propuesta, objetivo y justificación\par
+                \hspace{3mm}1.5.1 Propuesta\par
+                \hspace{3mm}1.5.2 Objetivo general\par
+                \hspace{3mm}1.5.3 Objetivos específicos\par
+                \hspace{3mm}1.5.4 Hipótesis\par
+                \hspace{3mm}1.5.5 Justificación\par
+                \hspace{3mm}1.5.6 Alcances y limitaciones\par
+                \textbf{1.6} Organización de la tesis
             \end{tcolorbox}
         \end{column}
     \end{columns}
-    \vspace{0.05cm}
-    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy,arc=1mm]
-        \centering\scriptsize\color{white}
-        \textbf{Transición redactada:} de la función del PLN y los recursos lingüísticos se pasa a la necesidad
-        de evaluar generación contextualizada para Quechua Collao. Las afirmaciones sobre conectividad,
-        cobertura digital o escasez deben apoyarse con fuentes del plan.
+    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy]
+        \centering\small\color{white}
+        La introducción ya no queda como un texto preliminar sin capítulos: constituye el Capítulo I y sus apartados aparecen en el índice general.
     \end{tcolorbox}
+    \fuente{Esquema de introducción compartido y Plan de Tesis - Estructura}
 \end{frame}
 
-% 4. Bloque 2: cuatro componentes para describir la tecnología y revisar evidencia.
-\begin{frame}{Bloque 2: tecnología, fundamento y evidencia}
+% 3. Bloque 1: del campo al tema concreto.
+\begin{frame}{1. Contexto y problema general}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=bpLightGray,colframe=bpBlue,title=\textbf{A--B. Métodos y función},fonttitle=\small\bfseries]
-                \scriptsize
-                \begin{itemize}
-                    \item \textbf{SLM compacto:} produce la respuesta; el plan propone la familia Qwen2.5.
-                    \item \textbf{RAG local:} recupera fragmentos de la base documental para aportar contexto.
-                    \item \textbf{QLoRA:} adapta parámetros de manera eficiente; su aporte se debe medir.
-                \end{itemize}
-                \textbf{Aplicación:} integrar generación, recuperación local y adaptación para el dominio Quechua Collao.
+        \begin{column}{0.48\textwidth}
+            \begin{tcolorbox}[colback=bpLightGray,colframe=bpRust,title=Campo y necesidad]
+                \small El procesamiento del lenguaje natural analiza y genera textos mediante modelos computacionales.
+
+                \vspace{0.12cm}
+                Su desarrollo requiere recursos lingüísticos con datos suficientes, diversos y de calidad.
             \end{tcolorbox}
         \end{column}
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=white,colframe=bpGold!90!black,title=\textbf{C--D. Evidencia y límites},fonttitle=\small\bfseries]
-                \scriptsize
-                \begin{itemize}
-                    \item Orcotoma et al. (2025) y Duran y Silberztein (2026) aportan recursos lingüísticos.
-                    \item Court y Elsner (2024) analizan contexto en traducción de quechua sureño al español.
-                    \item Hevia et al. (2025) evalúan RAG offline en otro dominio y reportan dificultades con contexto irrelevante o extenso.
-                \end{itemize}
-                Esas tareas y condiciones no demuestran el comportamiento del sistema propuesto para Quechua Collao.
+        \begin{column}{0.48\textwidth}
+            \begin{tcolorbox}[colback=white,colframe=bpGold!90!black,title=Dificultad y delimitación]
+                \small Los trabajos sobre traducción y corpus no responden por sí solos preguntas cotidianas en quechua.
+
+                \vspace{0.12cm}
+                El plan estudia respuestas breves en quechua sureño y distingue chanka y collao.
             \end{tcolorbox}
         \end{column}
     \end{columns}
-    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy,arc=1mm,top=1.2mm,bottom=1.2mm]
+    \vspace{0.16cm}
+    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy]
         \centering\small\color{white}
-        \textbf{Arquitectura a evaluar:}\quad
-        SLM compacto \quad+\quad recuperación local (RAG) \quad+\quad adaptación (QLoRA)
+        \textbf{Transición:} de las limitaciones de recursos para quechua se pasa a evaluar una tarea concreta de generación y el efecto de adaptar un modelo.
+    \end{tcolorbox}
+    \centering\scriptsize Fuentes de contexto: Garcia Gilabert et al. (2024), Asillo Congora et al. (2025), Orcotoma Mormontoy et al. (2025) y Quispe Callañaupa et al. (2026).
+    \fuente{05--07}
+\end{frame}
+
+% 4. Bloque 2: método elegido, antecedentes y límites.
+\begin{frame}{2. Tecnología, método y evidencia previa}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \begin{tcolorbox}[colback=bpLightGray,colframe=bpBlue,title=Qué se estudiará]
+                \small
+                \begin{itemize}
+                    \item Un único modelo compacto para responder preguntas.
+                    \item QLoRA como método de adaptación, si supera la prueba de factibilidad.
+                    \item Comparación del mismo modelo antes y después del ajuste.
+                \end{itemize}
+            \end{tcolorbox}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \begin{tcolorbox}[colback=white,colframe=bpGold!90!black,title=Qué demuestra la evidencia]
+                \small
+                QLoRA combina cuantización y adaptadores de bajo rango (Dettmers et al., 2023). Estudios previos aplican LoRA a traducción de lenguas indígenas (Garcia Gilabert et al., 2024).
+
+                \vspace{0.1cm}
+                Son antecedentes pertinentes, pero no establecen el resultado de esta tarea de respuestas en quechua.
+            \end{tcolorbox}
+        \end{column}
+    \end{columns}
+    {\centering\scriptsize QFT y CKKS son ejemplos del seminario sobre otro tema; no forman parte de esta tesis.\par}
+    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy]
+        \centering\small\color{white}
+        La técnica es un método existente; su efecto sobre la calidad de las respuestas se debe medir, no presuponer.
     \end{tcolorbox}
     \fuente{08--10}
 \end{frame}
 
-% 5. Bloque 3: vacio delimitado a partir de antecedentes, no afirmado como hecho absoluto.
-\begin{frame}{Bloque 3: construcción del vacío con evidencia}
-    \vspace{-0.12cm}
+% 5. Bloque 3: vacío formulado con alcance limitado.
+\begin{frame}{3. Vacío de investigación}
+    \small
     \begin{center}
-    \scriptsize
-    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.55cm} X X}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.0cm}XX}
         \toprule
-        \textbf{\color{bpNavy}Antecedente revisado} &
-        \textbf{\color{bpNavy}Qué aporta} &
-        \textbf{\color{bpNavy}Qué deja abierto para este plan}\\
+        \textbf{Línea revisada} & \textbf{Aporte documentado} & \textbf{Límite para este estudio}\\
         \midrule
-        Corpus y recursos para Quechua Collao &
-        Mejoran la disponibilidad de datos y recursos léxicos. &
-        No evalúan por sí solos generación contextualizada mediante SLM--RAG--QLoRA.\\
-        \addlinespace[1.5mm]
-        Recuperación contextual en traducción &
-        Examina el uso del contexto en una tarea de traducción de quechua sureño. &
-        No equivale a generación de respuestas en Quechua Collao bajo inferencia offline.\\
-        \addlinespace[1.5mm]
-        RAG offline con modelos pequeños &
-        Muestra retos de contexto en una aplicación de otro dominio. &
-        Sus resultados no se trasladan automáticamente a datos ni tareas de esta tesis.\\
+        Traducción quechua--español & Adaptación de modelos y preparación de datos paralelos. & Traducir no equivale a generar respuestas breves a preguntas.\\[1.5mm]
+        Recursos lingüísticos & Digitalización y construcción de corpus para quechua. & Un corpus paralelo no es por sí mismo un conjunto validado de preguntas y respuestas.\\[1.5mm]
+        Transformación textual & Evaluación de transformaciones morfosintácticas en quechua collao. & No responde la pregunta sobre el efecto de QLoRA en la aceptabilidad de respuestas cotidianas.\\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+    \vspace{0.12cm}
+    \begin{tcolorbox}[colback=bpGold!12,colframe=bpGold!90!black]
+        \small
+        \textbf{Brecha provisional del plan:} establecer qué efecto produce adaptar mediante QLoRA un único modelo compacto sobre la aceptabilidad de respuestas breves en quechua sureño, con corpus validado y evaluación humana diferenciada para chanka y collao.
+    \end{tcolorbox}
+    \centering\footnotesize La revisión no afirma que no existan estudios similares; la brecha debe contrastarse con una búsqueda bibliográfica actualizada. (Dettmers et al., 2023; Pocco \& Oncevay, 2026)
+    \fuente{11--16}
+\end{frame}
+
+% 6. Bloque 4: pregunta investigable alineada con el plan.
+\begin{frame}{4. Problema específico y pregunta general}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.24\textwidth}
+            \centering\textbf{Objeto}\\[1mm]
+            Efecto de adaptar con QLoRA.
+        \end{column}
+        \begin{column}{0.24\textwidth}
+            \centering\textbf{Condiciones}\\[1mm]
+            Mismo modelo; condición original y adaptada.
+        \end{column}
+        \begin{column}{0.24\textwidth}
+            \centering\textbf{Tarea}\\[1mm]
+            Respuestas breves a preguntas cotidianas en chanka y collao.
+        \end{column}
+        \begin{column}{0.24\textwidth}
+            \centering\textbf{Criterios}\\[1mm]
+            Aceptabilidad, pertinencia, corrección y adecuación a la variedad.
+        \end{column}
+    \end{columns}
+    \vspace{0.32cm}
+    \begin{tcolorbox}[enhanced,colback=bpLightGray,colframe=bpNavy,title=Problema general del plan]
+        \centering\large
+        ¿Qué efecto tiene adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño?
+    \end{tcolorbox}
+    \centering\footnotesize La comparación es pareada y la evaluación se presenta globalmente y por variedad. La pregunta completa está en el apartado 1.4.1 del capítulo de Introducción.
+    \fuente{17--21}
+\end{frame}
+
+% Bloque 5: propuesta, objetivo y valor.
+\begin{frame}{5.1--5.3 Propuesta y objetivos}
+    \small
+    \begin{tcolorbox}[colback=bpLightGray,colframe=bpRust,title=1.5.1 Propuesta]
+        Construir y validar un corpus por variedad, comprobar la factibilidad y, solo si resulta viable, adaptar un modelo compacto con QLoRA. Comparar el mismo modelo original y adaptado con las mismas preguntas de prueba.
+    \end{tcolorbox}
+    \begin{tcolorbox}[colback=bpBlue!6,colframe=bpBlue,title=Objetivo general del plan]
+        \small
+        \textbf{Evaluar el efecto de adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño.}
+    \end{tcolorbox}
+    \begin{center}
+    \footnotesize
+    \begin{tabularx}{\textwidth}{>{\bfseries\color{bpRust}}p{1.25cm}X}
+        \toprule
+        OE1 & Construir y validar un corpus de preguntas y respuestas breves de uso cotidiano en quechua sureño, con identificación de las variedades chanka y collao y separación de datos para entrenamiento, validación y prueba.\\[1mm]
+        OE2 & Evaluar la factibilidad computacional y, si resulta viable, adaptar un único modelo de lenguaje compacto mediante QLoRA y documentar su configuración.\\[1mm]
+        OE3 & Comparar, mediante evaluación humana y análisis estadístico pareado, la calidad de las respuestas generadas por el mismo modelo antes y después de su adaptación, presentando resultados generales y diferenciados por variedad.\\
         \bottomrule
     \end{tabularx}
     \end{center}
     \vspace{0.08cm}
-    \begin{tcolorbox}[colback=bpGold!12,colframe=bpGold!90!black,arc=1.2mm]
-        \scriptsize
-        \textbf{Vacío provisional:} falta determinar, con una revisión bibliográfica actualizada,
-        cómo se comporta la combinación de modelo compacto, recuperación local y QLoRA al generar
-        respuestas contextualizadas en Quechua Collao bajo restricciones offline.
-        La novedad no se presenta como una afirmación universal.
-    \end{tcolorbox}
-    \fuente{11--16}
+    \centering\small
+    \textbf{Justificación:} científica (evidencia sobre esta tarea), metodológica (corpus y evaluación reproducibles), tecnológica (factibilidad de QLoRA) y lingüístico-social (atención a ambas variedades).
+    \fuente{21--32}
 \end{frame}
 
-% 6. Bloque 4: pregunta y anatomía.
-\begin{frame}{Bloque 4: delimitación del problema específico}
+% Se hacen visibles los componentes restantes del apartado 1.5.
+\begin{frame}{1.5.4--1.5.6 Hipótesis, justificación y alcances}
     \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.24\textwidth}
-            \begin{tcolorbox}[height=1.45cm,colback=bpBlue!7,colframe=bpBlue]
-                \centering\scriptsize\textbf{\color{bpBlue}Objeto}\\
-                Arquitectura SLM--RAG con QLoRA
+        \begin{column}{0.49\textwidth}
+            \begin{tcolorbox}[colback=bpBlue!6,colframe=bpBlue,title=1.5.4 Hipótesis]
+                \small
+                \textbf{H1:} existe una diferencia en la proporción de respuestas aceptables entre el modelo original y el mismo modelo adaptado mediante QLoRA.\par\vspace{2mm}
+                \textbf{H0:} no existe esa diferencia.\par\vspace{2mm}
+                Contraste bilateral: no se presupone la dirección del efecto.
+            \end{tcolorbox}
+            \begin{tcolorbox}[colback=bpGold!8,colframe=bpGold!90!black,title=1.5.5 Justificación]
+                \small Científica, metodológica, tecnológica y lingüístico-social; la valoración humana reconoce las variedades y no se sustituye por métricas automáticas.
             \end{tcolorbox}
         \end{column}
-        \begin{column}{0.24\textwidth}
-            \begin{tcolorbox}[height=1.45cm,colback=bpRust!7,colframe=bpRust]
-                \centering\scriptsize\textbf{\color{bpRust}Contexto}\\
-                Quechua Collao e inferencia offline
+        \begin{column}{0.49\textwidth}
+            \begin{tcolorbox}[colback=white,colframe=bpRust,title=1.5.6 Alcances y limitaciones]
+                \small
+                \begin{itemize}\setlength{\itemsep}{1.5mm}
+                    \item Una tarea: respuestas breves a preguntas cotidianas de un turno.
+                    \item Variedades: chanka y collao, evaluadas por separado.
+                    \item Un modelo compacto y QLoRA, sujeto al piloto de factibilidad.
+                    \item Sin RAG, voz, consultas especializadas ni generalización a otras variedades.
+                \end{itemize}
             \end{tcolorbox}
         \end{column}
-        \begin{column}{0.24\textwidth}
-            \begin{tcolorbox}[height=1.45cm,colback=bpGold!10,colframe=bpGold!90!black]
-                \centering\scriptsize\textbf{\color{bpGold!80!black}Comparadores}\\
-                SLM base y RAG estándar
+    \end{columns}
+    \fuente{Apartados 1.5.4--1.5.6 del plan}
+\end{frame}
+
+% Bloque 6: organización real del plan y numeración.
+\begin{frame}{1.6 Organización de la tesis}
+    \small
+    \begin{tabularx}{\textwidth}{>{\bfseries}p{3.25cm}X}
+        \toprule
+        Preliminares & Portada, resumen e índices, con paginación romana. La introducción empieza en página arábiga 1.\\
+        Capítulo I & \textbf{Introducción}: contexto, método, vacío, problema, propuesta, objetivos, hipótesis, justificación, alcances y organización.\\
+        Capítulo II & \textbf{Marco teórico y estado del arte}.\\
+        Capítulo III & \textbf{Metodología de la investigación}, con variables y operacionalización en la Sección 3.2.\\
+        Capítulo IV & \textbf{Estudio de factibilidad}: se conserva solo su estructura para una etapa posterior.\\
+        Cierre & Referencias y apéndices. El plan no presenta resultados experimentales.\\
+        \bottomrule
+    \end{tabularx}
+    \vspace{0.2cm}
+    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy]
+        \centering\small\color{white}
+        La introducción sí es el Capítulo I. El contenido desarrollado llega hasta Metodología; el capítulo de factibilidad es solo un esquema.
+    \end{tcolorbox}
+    \fuente{Organización actual del Plan de Tesis - Estructura}
+\end{frame}
+
+% Aplicación redactada, con títulos y citas del Capítulo I actualizado.
+\begin{frame}{1.1 Contexto y problema general}
+    \small\justifying
+    El procesamiento del lenguaje natural ha avanzado mediante modelos basados en Transformers. Sin embargo, las lenguas con menos recursos digitales afrontan limitaciones en la cantidad, diversidad, procedencia y calidad de sus datos. En quechua, varios trabajos recientes estudian traducción automática entre quechua y español (Asillo Congora et al., 2025; Garcia Gilabert et al., 2024; Quispe Callañaupa et al., 2026).
+
+    \vspace{0.16cm}
+    La traducción transforma contenido entre lenguas; la generación de respuestas interpreta una pregunta y produce una contestación pertinente. Por eso, los resultados de traducción no demuestran por sí mismos la calidad de respuestas generadas directamente en quechua. También existen estudios de transformación morfosintáctica en quechua collao (Pocco \& Oncevay, 2026), pero tratan una tarea distinta.
+
+    \vspace{0.12cm}
+    \textbf{Delimitación lingüística:} quechua sureño, con las variedades chanka y collao identificadas y evaluadas por separado. La escritura seguirá el manual oficial y la aceptabilidad requerirá hablantes competentes (Ministerio de Educación, 2021).
+    \fuente{Apartado 1.1 del plan; citas y referencias según APA 7}
+\end{frame}
+
+\begin{frame}{1.2 Tecnología o método · 1.3 Vacío}
+    \small\justifying
+    El plan propone estudiar un modelo de lenguaje compacto y utilizar QLoRA para adaptarlo, siempre que el piloto confirme la factibilidad computacional. QLoRA combina la cuantización del modelo base con adaptadores de bajo rango (Dettmers et al., 2023). Su uso no garantiza respuestas adecuadas; ese efecto debe evaluarse.
+
+    \vspace{0.14cm}
+    \begin{tcolorbox}[colback=bpGold!10,colframe=bpGold!90!black,title=Vacío provisional]
+        \small Establecer qué efecto tiene adaptar mediante QLoRA un modelo compacto sobre la aceptabilidad de respuestas breves a preguntas cotidianas en quechua sureño, con un corpus validado y evaluación humana diferenciada para chanka y collao.
+    \end{tcolorbox}
+
+    Esta brecha se considera provisional: la revisión bibliográfica debe completarse y no se afirma que no existan estudios similares (Pocco \& Oncevay, 2026).
+    \fuente{Apartados 1.2--1.3 del plan}
+\end{frame}
+
+\begin{frame}{1.4--1.6 Problema, propuesta y organización}
+    \small\justifying
+    \textbf{Problema general (1.4.1):} ¿Qué efecto tiene adaptar mediante QLoRA un modelo de lenguaje compacto sobre la calidad de sus respuestas breves a preguntas cotidianas en quechua sureño?
+
+    \vspace{0.12cm}
+    \textbf{Propuesta y objetivos (1.5.1--1.5.3):} validar un corpus por variedad; probar la factibilidad; adaptar el modelo solo si resulta viable; y comparar las mismas preguntas de prueba antes y después del ajuste.
+
+    \vspace{0.12cm}
+    \textbf{Evaluación:} rúbrica humana para aceptabilidad, pertinencia, corrección lingüística y adecuación a la variedad; presentación ciega y acuerdo entre evaluadores, conforme a recomendaciones de evaluación de texto generado (Amidei et al., 2019; van der Lee et al., 2019).
+
+    \vspace{0.12cm}
+    \begin{tcolorbox}[colback=bpLightGray,colframe=bpBlue]
+        \centering\small
+        \textbf{1.6 Organización:} I Introducción; II Marco teórico y estado del arte; III Metodología; IV Estudio de factibilidad (solo esquema); referencias y apéndices.
+    \end{tcolorbox}
+    \fuente{Apartados 1.4--1.6 del plan}
+\end{frame}
+
+% Trazabilidad de los seis bloques hacia los apartados numerados y capítulos.
+\begin{frame}{Trazabilidad: proceso, estructura y plan}
+    \footnotesize
+    \begin{center}
+    \begin{tabularx}{\textwidth}{>{\bfseries}p{2.35cm}p{4.35cm}X}
+        \toprule
+        Bloque del seminario & Apartado formal en la introducción & Desarrollo relacionado en el plan\\
+        \midrule
+        1. Contexto & 1.1 Contexto y problema general. & Delimitación temática y lingüística.\\
+        2. Tecnología o método & 1.2 Método y antecedentes pertinentes. & Capítulo II: marco teórico y estado del arte.\\
+        3. Vacío & 1.3 Brecha provisional y delimitada. & Síntesis del estado del arte (2.5).\\
+        4. Problema & 1.4 Problema general y problemas específicos. & Preguntas alineadas con objetivos y método.\\
+        5. Propuesta y valor & 1.5 Propuesta, objetivos, hipótesis, justificación y alcances. & Capítulo III: metodología; variables en 3.2.\\
+        6. Organización & 1.6 Mapa de capítulos. & I Introducción; II Marco teórico; III Metodología; IV Factibilidad (esquema).\\
+        \bottomrule
+    \end{tabularx}
+    \end{center}
+    \vspace{0.1cm}
+    \begin{tcolorbox}[colback=bpGold!10,colframe=bpGold!90!black]
+        \small\textbf{Pendiente de investigación:} completar la búsqueda bibliográfica que confirme los límites de la brecha y ejecutar el piloto para fijar decisiones de corpus, modelo y entrenamiento. La aplicación no presenta esos asuntos como resultados ya obtenidos.
+    \end{tcolorbox}
+    \fuente{Esquema de introducción y estructura actual del plan}
+\end{frame}
+
+% APA 7 es visible en citas, referencias y formato del manuscrito, sin confundirlo con el diseño de diapositivas.
+\begin{frame}{Criterios APA 7 aplicados al plan}
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \begin{tcolorbox}[colback=bpLightGray,colframe=bpBlue,title=Citas dentro del texto]
+                \small
+                \textbf{Cita narrativa:} Dettmers et al. (2023) describen QLoRA como un método de adaptación eficiente.\par\vspace{3mm}
+                \textbf{Cita parentética:} La adaptación no garantiza una mejora en esta tarea (Dettmers et al., 2023; Pocco \& Oncevay, 2026).\par\vspace{3mm}
+                Las citas respaldan afirmaciones concretas; las referencias corresponden a las fuentes citadas.
             \end{tcolorbox}
         \end{column}
-        \begin{column}{0.24\textwidth}
-            \begin{tcolorbox}[height=1.45cm,colback=bpGreen!7,colframe=bpGreen]
-                \centering\scriptsize\textbf{\color{bpGreen}Criterios}\\
-                Fidelidad, anclaje y costo
+        \begin{column}{0.49\textwidth}
+            \begin{tcolorbox}[colback=white,colframe=bpRust,title=Formato del manuscrito]
+                \small
+                \begin{itemize}\setlength{\itemsep}{1mm}
+                    \item Cuerpo del plan: letra de 12 pt y fuente serif equivalente.
+                    \item Márgenes de 2.54 cm, doble espacio y sangría de primera línea.
+                    \item Referencias en orden alfabético con sangría francesa.
+                    \item Citas y lista de referencias con estilo APA 7.
+                \end{itemize}
             \end{tcolorbox}
+        \end{column}
+    \end{columns}
+    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy]
+        \centering\small\color{white}
+        La presentación conserva formato de diapositivas; estos criterios describen el manuscrito del plan, no una página de tesis.
+    \end{tcolorbox}
+    \fuente{Preambulo y bibliografía del Plan de Tesis - Estructura}
+\end{frame}
+
+% Referencias APA 7 en orden alfabético.
+\begin{frame}{Referencias · A--G}
+    \fontsize{9}{11}\selectfont
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \aparef{Amidei, J., Piwek, P., \& Willis, A. (2019). The use of rating and Likert scales in natural language generation human evaluation tasks: A review and some recommendations. En \textit{Proceedings of the 12th International Conference on Natural Language Generation} (pp. 397--402). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/W19-8648}}
+            \aparef{Asillo Congora, J., Santisteban, J., \& Lazo Vasquez, R. (2025). UCSP submission to the AmericasNLP 2025 shared task. En \textit{Proceedings of the Fifth Workshop on NLP for Indigenous Languages of the Americas} (pp. 84--91). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/2025.americasnlp-1.9}}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \aparef{Dettmers, T., Pagnoni, A., Holtzman, A., \& Zettlemoyer, L. (2023). QLoRA: Efficient finetuning of quantized LLMs. En \textit{Advances in Neural Information Processing Systems} (Vol. 36, pp. 10088--10115). \url{https://proceedings.neurips.cc/paper_files/paper/2023/hash/1feb87871436031bdc0f2beaa62a049b-Abstract-Conference.html}}
+            \aparef{Garcia Gilabert, J., Sant, A., Escolano, C., De Luca Fornaciari, F., Mash, A., \& Melero, M. (2024). BSC submission to the AmericasNLP 2024 shared task. En \textit{Proceedings of the 4th Workshop on Natural Language Processing for Indigenous Languages of the Americas} (pp. 143--149). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/2024.americasnlp-1.17}}
+        \end{column}
+    \end{columns}
+    \fuente{Referencias citadas en orden alfabético, formato APA 7}
+\end{frame}
+
+\begin{frame}{Referencias · M--V}
+    \fontsize{9}{11}\selectfont
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \aparef{Ministerio de Educación. (2021). \textit{Urin Qichwa Qillqay Yachana Mayt'u: Manual de escritura quechua sureño}. \url{https://repositorio.minedu.gob.pe/handle/20.500.12799/7190}}
+            \aparef{Orcotoma Mormontoy, G. C., Leon Nuñez, L., \& Espetia Huamanga, H. (2025). Towards the creation of a Collao Quechua--Spanish parallel corpus using optical character recognition. En \textit{Proceedings of the Workshop on Beyond English: Natural Language Processing for All Languages in an Era of Large Language Models} (pp. 1--6). INCOMA Ltd. \url{https://doi.org/10.18653/v1/2025.globalnlp-1.1}}
+            \aparef{Pocco, P., \& Oncevay, A. (2026). On the robustness of morphosyntactic transformation with large language models: The case of Quechua Collao. En \textit{Proceedings of the Sixth Workshop on NLP for Indigenous Languages of the Americas} (pp. 128--146). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/2026.americasnlp-6.12}}
+        \end{column}
+        \begin{column}{0.49\textwidth}
+            \aparef{Quispe Callañaupa, M. D., Toledo Bernal, M. E., Torres Bautista, R. N., \& Pumaccahua Huallpa, P. M. (2026). Optimization of voice translation systems for indigenous languages: Retraining the NLLB-200 model for the Quechua--Spanish pair. En \textit{Proceedings of the 23rd International Conference on Spoken Language Translation} (pp. 316--317). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/2026.iwslt-1.35}}
+            \aparef{van der Lee, C., Gatt, A., van Miltenburg, E., Wubben, S., \& Krahmer, E. (2019). Best practices for the human evaluation of automatically generated text. En \textit{Proceedings of the 12th International Conference on Natural Language Generation} (pp. 355--368). Association for Computational Linguistics. \url{https://doi.org/10.18653/v1/W19-8643}}
         \end{column}
     \end{columns}
     \vspace{0.15cm}
-    \begin{tcolorbox}[enhanced,colback=white,colframe=bpNavy,title=\textbf{Pregunta de trabajo propuesta},arc=1.5mm]
-        \small\centering
-        \textquestiondown De qué manera el diseño e implementación de una arquitectura SLM--RAG con QLoRA
-        influye en la generación contextualizada en Quechua Collao frente al SLM base y al
-        RAG estándar, bajo inferencia offline, considerando la fidelidad lingüística,
-        el anclaje factual y el costo computacional?
-    \end{tcolorbox}
-    \begin{tcolorbox}[colback=bpLightGray,colframe=bpGridLine,arc=1mm,top=1mm,bottom=1mm]
-        \centering\tiny
-        La pregunta completa debe aparecer una sola vez en \textit{Formulación del problema}.
-        En la introducción se anticipa el problema sin duplicarla.
-    \end{tcolorbox}
-    \fuente{17--21}
-\end{frame}
-
-% 7. Bloque 5: propuesta, objetivo y justificacion.
-\begin{frame}{Bloque 5: propuesta, objetivo y justificación}
-    \begin{tcolorbox}[colback=bpBlue!6,colframe=bpBlue,title=\textbf{Propuesta aplicada},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-        \scriptsize Diseñar e implementar una arquitectura compacta que combine SLM,
-        recuperación documental local y adaptación QLoRA; evaluar su comportamiento
-        frente al modelo base y al RAG estándar.
-    \end{tcolorbox}
-    \begin{tcolorbox}[colback=bpLightGray,colframe=bpGold!90!black,title=\textbf{Objetivo general del plan, conservado},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-        \scriptsize\centering
-        Diseñar e implementar una arquitectura SLM--RAG con QLoRA para la generación
-        contextualizada en Quechua Collao dentro de un entorno computacional offline.
-    \end{tcolorbox}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[colback=white,colframe=bpBlue,title=\textbf{Ciencia},fonttitle=\scriptsize\bfseries,top=0.8mm,bottom=0.8mm]
-                \tiny Evidencia sobre recuperación y adaptación para Quechua Collao.
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[colback=white,colframe=bpGold!90!black,title=\textbf{Método},fonttitle=\scriptsize\bfseries,top=0.8mm,bottom=0.8mm]
-                \tiny Comparación reproducible entre configuraciones bajo condiciones definidas.
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[colback=white,colframe=bpRust,title=\textbf{Tecnología},fonttitle=\scriptsize\bfseries,top=0.8mm,bottom=0.8mm]
-                \tiny Capacidades y límites de ejecución local en el entorno planteado.
-            \end{tcolorbox}
-        \end{column}
-    \end{columns}
-    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy,arc=1mm,top=0.8mm,bottom=0.8mm]
-        \centering\tiny\color{white}
-        En la introducción se anticipan comparación y criterios; parámetros y procedimientos quedan en el capítulo metodológico.
-    \end{tcolorbox}
-\end{frame}
-
-% 8. Bloque 6: usar la estructura real del plan, no el ejemplo de cinco capitulos.
-\begin{frame}{Bloque 6: organización real de la tesis}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.65cm,colback=bpBlue!7,colframe=bpBlue]
-                \centering\small\textbf{\color{bpBlue}I. Introducción}\\[1mm]
-                \scriptsize Problema, objetivos, justificación y alcance.
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.65cm,colback=bpGold!9,colframe=bpGold!90!black]
-                \centering\small\textbf{\color{bpGold!80!black}II. Marco teórico}\\[1mm]
-                \scriptsize Fundamentos y estado del arte.
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.65cm,colback=bpRust!7,colframe=bpRust]
-                \centering\small\textbf{\color{bpRust}III. Metodología}\\[1mm]
-                \scriptsize Diseño de la arquitectura y evaluación.
-            \end{tcolorbox}
-        \end{column}
-    \end{columns}
-    \vspace{0.16cm}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.65cm,colback=bpBlue!7,colframe=bpBlue]
-                \centering\small\textbf{\color{bpBlue}IV. Implementación}\\[1mm]
-                \scriptsize Desarrollo computacional del sistema.
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.65cm,colback=bpGold!9,colframe=bpGold!90!black]
-                \centering\small\textbf{\color{bpGold!80!black}V. Resultados}\\[1mm]
-                \scriptsize Resultados y evaluación experimental.
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.32\textwidth}
-            \begin{tcolorbox}[height=1.65cm,colback=bpGreen!7,colframe=bpGreen]
-                \centering\small\textbf{\color{bpGreen}VI. Cierre}\\[1mm]
-                \scriptsize Conclusiones y trabajos futuros.
-            \end{tcolorbox}
-        \end{column}
-    \end{columns}
-    \vspace{0.16cm}
-    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy,arc=1mm,top=1mm,bottom=1mm]
-        \centering\tiny\color{white}
-        La secuencia se tomó de \texttt{partes/06cierre.tex}. El seminario ilustra cinco capítulos;
-        para esta aplicación se conserva la estructura de seis capítulos del plan.
-    \end{tcolorbox}
-    \fuente{33--34}
-\end{frame}
-
-% 9. Síntesis narrativa: la cadena argumental aplicada en la introducción.
-\begin{frame}{La introducción integrada: la cadena argumental aplicada}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=bpRust!5,colframe=bpRust,title=\textbf{1. Contexto},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-                \scriptsize El PLN procesa y genera texto; su aplicación depende de recursos que representen Quechua Collao.
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpGold!7,colframe=bpGold!90!black,title=\textbf{2. Tecnología y evidencia},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-                \scriptsize El plan combina un modelo compacto, RAG local y QLoRA; los antecedentes estudian contextos diferentes.
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpBlue!5,colframe=bpBlue,title=\textbf{3. Vacío provisional},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-                \scriptsize Se evaluará la combinación para generación en Collao y en entorno offline; la revisión bibliográfica debe confirmar el vacío.
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=bpRust!5,colframe=bpRust,title=\textbf{4. Problema},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-                \scriptsize Se comparan SLM base, RAG estándar y configuración integrada según fidelidad, anclaje y costo.
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpBlue!5,colframe=bpBlue,title=\textbf{5. Propuesta y valor},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-                \scriptsize Se diseñará e implementará la arquitectura para generar texto contextualizado en Quechua Collao offline.
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpGreen!5,colframe=bpGreen,title=\textbf{6. Organización},fonttitle=\small\bfseries,top=0.8mm,bottom=0.8mm]
-                \scriptsize La tesis sigue seis capítulos: introducción, teoría, metodología, implementación, resultados y conclusiones.
-            \end{tcolorbox}
-        \end{column}
-    \end{columns}
-\end{frame}
-
-% 10. Panel de revisión para la integración posterior.
-\begin{frame}{Panel de revisión antes de integrar el borrador}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[enhanced,colback=bpGreen!5,colframe=bpGreen,
-                title=\textbf{Aplicación realizada},arc=1.5mm]
-                \scriptsize
-                \begin{tabular}{@{}p{0.35cm}p{5.55cm}@{}}
-                    \ok & Se recorren los seis bloques del seminario y se aplican al tema del plan.\\[1mm]
-                    \ok & Se asigna trazabilidad a las diapositivas fuente 01--37.\\[1mm]
-                    \ok & Se usa la estructura real de seis capítulos del plan.\\[1mm]
-                    \ok & Los ejemplos QFT/CKKS se mantienen como ejemplos de clase, no como tema de tesis.\\[1mm]
-                    \ok & El plan original permanece intacto; el fragmento se entrega aparte para revisión.
-                \end{tabular}
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[enhanced,colback=bpGold!8,colframe=bpRust,
-                title=\textbf{Pendiente de validar en el plan},arc=1.5mm]
-                \scriptsize
-                \begin{tabular}{@{}p{0.35cm}p{5.55cm}@{}}
-                    \pendiente & Confirmar el vacío con una búsqueda bibliográfica actualizada.\\[1mm]
-                    \pendiente & Corregir o retirar \texttt{Chen2024}: su URL y su título local no corresponden.\\[1mm]
-                    \pendiente & Sustentar con fuente la cifra de fertilidad de tokens cercana a \(3.4\times\), o quitarla.\\[1mm]
-                    \pendiente & Revisar coherencia entre pregunta, objetivo general, objetivos específicos y métricas.
-                \end{tabular}
-            \end{tcolorbox}
-        \end{column}
-    \end{columns}
-    \vspace{0.12cm}
-    \begin{tcolorbox}[colback=bpNavy,colframe=bpNavy,arc=1mm,top=1mm,bottom=1mm]
-        \centering\tiny\color{white}
-        El borrador es una propuesta de redacción, no una afirmación de resultados ni una modificación automática del plan.
-    \end{tcolorbox}
-\end{frame}
-
-% 11. Referencias citadas en la aplicación.
-\begin{frame}{Fuentes citadas en la aplicación}
-    \begin{columns}[T,onlytextwidth]
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=bpLightGray,colframe=bpBlue,arc=1.2mm]
-                \scriptsize
-                \textbf{Orcotoma Mormontoy et al. (2025).}
-                \textit{Towards the Creation of a Collao Quechua--Spanish Parallel Corpus Using Optical Character Recognition.}
-                \href{https://aclanthology.org/2025.globalnlp-1.1/}{ACL Anthology}
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=white,colframe=bpGold!90!black,arc=1.2mm]
-                \scriptsize
-                \textbf{Duran y Silberztein (2026).}
-                \textit{Semi-Automatic Construction of a Quechua--Spanish Dictionary.}
-                \href{https://aclanthology.org/2026.loresmt-1.9/}{ACL Anthology}
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpLightGray,colframe=bpRust,arc=1.2mm]
-                \scriptsize
-                \textbf{Court y Elsner (2024).}
-                \textit{Shortcomings of LLMs for Low-Resource Translation: Retrieval and Understanding Are Both the Problem.}
-                \href{https://aclanthology.org/2024.wmt-1.125/}{ACL Anthology}
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=white,colframe=bpBlue,arc=1.2mm]
-                \scriptsize
-                \textbf{Hevia et al. (2025).}
-                \textit{Towards an Efficient, Customizable, and Accessible AI Tutor.}
-                \href{https://arxiv.org/abs/2510.06255}{arXiv:2510.06255}
-            \end{tcolorbox}
-        \end{column}
-        \begin{column}{0.49\textwidth}
-            \begin{tcolorbox}[colback=bpLightGray,colframe=bpGold!90!black,arc=1.2mm]
-                \scriptsize
-                \textbf{Yang et al. (2024).}
-                \textit{Qwen2.5 Technical Report.}
-                \href{https://arxiv.org/abs/2412.15115}{arXiv:2412.15115}
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=white,colframe=bpBlue,arc=1.2mm]
-                \scriptsize
-                \textbf{Dettmers et al. (2023).}
-                \textit{QLoRA: Efficient Finetuning of Quantized Language Models.}
-                \href{https://arxiv.org/abs/2305.14314}{arXiv:2305.14314}
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpLightGray,colframe=bpRust,arc=1.2mm]
-                \scriptsize
-                \textbf{Xu et al. (2024).}
-                \textit{On-Device Language Models: A Comprehensive Review.}
-                \href{https://arxiv.org/abs/2409.00088}{arXiv:2409.00088}
-            \end{tcolorbox}
-            \begin{tcolorbox}[colback=bpRed!5,colframe=bpRed,arc=1.2mm]
-                \tiny
-                La diapositiva 37 del seminario solo muestra el encabezado de referencias.
-                Estas fuentes proceden del borrador de aplicación y requieren revisión bibliográfica
-                antes de incorporarse al documento final.
-            \end{tcolorbox}
-        \end{column}
-    \end{columns}
-    \fuente{37 y referencias del borrador}
+    \centering\footnotesize Los DOI se presentan como enlaces y cada referencia usa sangría francesa.
+    \fuente{Bibliografía del plan, estilo APA 7}
 \end{frame}
 
 \end{document}
