@@ -50,9 +50,16 @@
 \definecolor{bpGold}{RGB}{200,157,66}
 \definecolor{bpRust}{RGB}{179,92,62}
 % Color por elemento en título, problemas, objetivos e hipótesis.
-\newcommand{\vind}[1]{\textcolor{bpBlue}{\hypersetup{linkcolor=bpBlue}#1}}          % variable independiente
-\newcommand{\vdep}[1]{\textcolor{bpGold!75!black}{\hypersetup{linkcolor=bpGold!75!black}#1}} % variable dependiente
-\newcommand{\vctx}[1]{\textcolor{bpRust}{\hypersetup{linkcolor=bpRust}#1}}          % objeto y contexto
+% Código de colores: azul = acción o proceso; rojo = tecnología o método; verde = contexto o aplicación
+\definecolor{cAzul}{HTML}{1F4E9A}
+\definecolor{cRojo}{HTML}{B02A2A}
+\definecolor{cVerde}{HTML}{2E7D32}
+\definecolor{cAmbar}{HTML}{8A6A00} % amarillo oscuro, legible al imprimir
+\newcommand{\caccion}[1]{\textcolor{cAzul}{\hypersetup{linkcolor=cAzul}#1}}
+\newcommand{\ctecno}[1]{\textcolor{cRojo}{\hypersetup{linkcolor=cRojo}#1}}
+\newcommand{\ccontexto}[1]{\textcolor{cVerde}{\hypersetup{linkcolor=cVerde}#1}}
+% Párrafo completo de la introducción en un color
+\newcommand{\bloque}[2]{{\color{#1}\hypersetup{linkcolor=#1,citecolor=#1,urlcolor=#1}#2\par}}
 
 \definecolor{tcAzul}{HTML}{2E5C8A}    % elementos centrales / cliente / orquestación
 \definecolor{tcTeal}{HTML}{15807A}    % procesos / recuperación / consulta
