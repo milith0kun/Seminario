@@ -1,0 +1,1776 @@
+{
+ "tokenizadores": {
+  "qwen25_05b": [
+   "Qwen/Qwen2.5-0.5B-Instruct",
+   "7ae557604adf67be50417f59c2c2f167def9a775"
+  ],
+  "qwen3_06b": [
+   "Qwen/Qwen3-0.6B",
+   "c1899de289a04d12100db370d81485cdf75e47ca"
+  ]
+ },
+ "tokenizacion_identica_qwen25_qwen3": true,
+ "perfiles": [
+  {
+   "fuente": "MURI-IT input",
+   "archivo": "muri_it_quechua.jsonl",
+   "filas": 5290,
+   "vacias": 0,
+   "dup_exactos": 677,
+   "licencia": "Apache-2.0 (ficha HF)",
+   "procedencia": "Wikipedia y CulturaX/OSCAR; preguntas generadas por instrucción inversa",
+   "variedad_declarada": "`que` sin distinguir",
+   "clase": "A (con reservas)",
+   "uso": "Notebook de limpieza/EDA y prueba técnica; no es corpus de la tesis",
+   "tokens": {
+    "min": 6,
+    "max": 168,
+    "media": 34.07,
+    "p50": 31,
+    "p90": 54,
+    "p95": 64,
+    "p99": 89
+   },
+   "tok_por_caracter": 0.407,
+   "tok_por_palabra": 3.29,
+   "letras_no_quechuas": 0.106,
+   "lineas_es_en": 0.138,
+   "vocabulario": 9308,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 937,
+    "hu_mas_vocal_antiguo": 70,
+    "w_oficial": 2401,
+    "qu_c_antiguo": 2021
+   },
+   "rasgos": {
+    "asp_glot": 1704,
+    "chka": 608,
+    "sha": 166
+   },
+   "variedad_heuristica": {
+    "quy?": 505,
+    "indeterminada": 3524,
+    "quz?": 1240,
+    "mixta?": 21
+   }
+  },
+  {
+   "fuente": "MURI-IT output",
+   "archivo": "muri_it_quechua.jsonl",
+   "filas": 5290,
+   "vacias": 0,
+   "dup_exactos": 0,
+   "licencia": "Apache-2.0 (ficha HF)",
+   "procedencia": "Wikipedia y CulturaX/OSCAR; preguntas generadas por instrucción inversa",
+   "variedad_declarada": "`que` sin distinguir",
+   "clase": "A (con reservas)",
+   "uso": "Notebook de limpieza/EDA y prueba técnica; no es corpus de la tesis",
+   "tokens": {
+    "min": 9,
+    "max": 7535,
+    "media": 167.18,
+    "p50": 103,
+    "p90": 320,
+    "p95": 417,
+    "p99": 905
+   },
+   "tok_por_caracter": 0.43,
+   "tok_por_palabra": 3.61,
+   "letras_no_quechuas": 0.088,
+   "lineas_es_en": 0.015,
+   "vocabulario": 40606,
+   "ortografia": {
+    "plural_cuna_antiguo": 11,
+    "plural_kuna_oficial": 14036,
+    "hu_mas_vocal_antiguo": 278,
+    "w_oficial": 13209,
+    "qu_c_antiguo": 8607
+   },
+   "rasgos": {
+    "asp_glot": 18329,
+    "chka": 584,
+    "sha": 22
+   },
+   "variedad_heuristica": {
+    "indeterminada": 1117,
+    "quz?": 4074,
+    "quy?": 99
+   }
+  },
+  {
+   "fuente": "Llamacha/Lectura-favorita-quechua-cusco-2019",
+   "archivo": "llamacha_por_fuente\\Lectura-favorita-quechua-cusco-2019.txt",
+   "filas": 1329,
+   "vacias": 331,
+   "dup_exactos": 91,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 61,
+    "media": 14.81,
+    "p50": 12,
+    "p90": 33,
+    "p95": 37,
+    "p99": 43
+   },
+   "tok_por_caracter": 0.436,
+   "tok_por_palabra": 4.02,
+   "letras_no_quechuas": 0.033,
+   "lineas_es_en": 0.015,
+   "vocabulario": 2006,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 76,
+    "hu_mas_vocal_antiguo": 1,
+    "w_oficial": 203,
+    "qu_c_antiguo": 58
+   },
+   "rasgos": {
+    "asp_glot": 420,
+    "chka": 70,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 641,
+    "quz?": 308,
+    "quy?": 49
+   }
+  },
+  {
+   "fuente": "Llamacha/acuerdo_nacional_2014",
+   "archivo": "llamacha_por_fuente\\acuerdo_nacional_2014.txt",
+   "filas": 1613,
+   "vacias": 249,
+   "dup_exactos": 305,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 0,
+    "max": 50,
+    "media": 26.41,
+    "p50": 33,
+    "p90": 43,
+    "p95": 45,
+    "p99": 47
+   },
+   "tok_por_caracter": 0.401,
+   "tok_por_palabra": 3.7,
+   "letras_no_quechuas": 0.076,
+   "lineas_es_en": 0.037,
+   "vocabulario": 3008,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 449,
+    "hu_mas_vocal_antiguo": 3,
+    "w_oficial": 339,
+    "qu_c_antiguo": 398
+   },
+   "rasgos": {
+    "asp_glot": 3,
+    "chka": 11,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 1350,
+    "quy?": 11,
+    "quz?": 3
+   }
+  },
+  {
+   "fuente": "Llamacha/amerindia_1999",
+   "archivo": "llamacha_por_fuente\\amerindia_1999.txt",
+   "filas": 1380,
+   "vacias": 120,
+   "dup_exactos": 70,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 70,
+    "media": 21.58,
+    "p50": 24,
+    "p90": 32,
+    "p95": 36,
+    "p99": 47
+   },
+   "tok_por_caracter": 0.359,
+   "tok_por_palabra": 2.83,
+   "letras_no_quechuas": 0.219,
+   "lineas_es_en": 0.352,
+   "vocabulario": 2703,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 28,
+    "hu_mas_vocal_antiguo": 18,
+    "w_oficial": 132,
+    "qu_c_antiguo": 1183
+   },
+   "rasgos": {
+    "asp_glot": 34,
+    "chka": 3,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 1230,
+    "quy?": 3,
+    "quz?": 27
+   }
+  },
+  {
+   "fuente": "Llamacha/camara_comercio_2008",
+   "archivo": "llamacha_por_fuente\\camara_comercio_2008.txt",
+   "filas": 390,
+   "vacias": 65,
+   "dup_exactos": 0,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 4,
+    "max": 191,
+    "media": 52.16,
+    "p50": 49,
+    "p90": 85,
+    "p95": 97,
+    "p99": 115
+   },
+   "tok_por_caracter": 0.402,
+   "tok_por_palabra": 3.98,
+   "letras_no_quechuas": 0.075,
+   "lineas_es_en": 0.012,
+   "vocabulario": 2136,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 71,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 244,
+    "qu_c_antiguo": 218
+   },
+   "rasgos": {
+    "asp_glot": 270,
+    "chka": 59,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 138,
+    "quy?": 18,
+    "quz?": 169
+   }
+  },
+  {
+   "fuente": "Llamacha/cc100-quechua",
+   "archivo": "llamacha_por_fuente\\cc100-quechua.txt",
+   "filas": 112851,
+   "vacias": 26601,
+   "dup_exactos": 17631,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 4,
+    "max": 3717,
+    "media": 38.35,
+    "p50": 23,
+    "p90": 78,
+    "p95": 109,
+    "p99": 234
+   },
+   "tok_por_caracter": 0.436,
+   "tok_por_palabra": 3.79,
+   "letras_no_quechuas": 0.053,
+   "lineas_es_en": 0.004,
+   "vocabulario": 111654,
+   "ortografia": {
+    "plural_cuna_antiguo": 10,
+    "plural_kuna_oficial": 28210,
+    "hu_mas_vocal_antiguo": 431,
+    "w_oficial": 46172,
+    "qu_c_antiguo": 20166
+   },
+   "rasgos": {
+    "asp_glot": 89858,
+    "chka": 3452,
+    "sha": 706
+   },
+   "variedad_heuristica": {
+    "quz?": 44013,
+    "indeterminada": 41037,
+    "quy?": 1198,
+    "mixta?": 2
+   }
+  },
+  {
+   "fuente": "Llamacha/cosude2009-2011",
+   "archivo": "llamacha_por_fuente\\cosude2009-2011.txt",
+   "filas": 538,
+   "vacias": 2,
+   "dup_exactos": 21,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 3,
+    "max": 162,
+    "media": 49.41,
+    "p50": 46,
+    "p90": 92,
+    "p95": 108,
+    "p99": 150
+   },
+   "tok_por_caracter": 0.421,
+   "tok_por_palabra": 4.13,
+   "letras_no_quechuas": 0.038,
+   "lineas_es_en": 0.006,
+   "vocabulario": 2777,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 237,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 428,
+    "qu_c_antiguo": 200
+   },
+   "rasgos": {
+    "asp_glot": 650,
+    "chka": 70,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 173,
+    "quz?": 347,
+    "quy?": 16
+   }
+  },
+  {
+   "fuente": "Llamacha/dw_2019",
+   "archivo": "llamacha_por_fuente\\dw_2019.txt",
+   "filas": 854,
+   "vacias": 0,
+   "dup_exactos": 11,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 149,
+    "media": 39.79,
+    "p50": 37,
+    "p90": 71,
+    "p95": 84,
+    "p99": 104
+   },
+   "tok_por_caracter": 0.408,
+   "tok_por_palabra": 3.83,
+   "letras_no_quechuas": 0.07,
+   "lineas_es_en": 0.015,
+   "vocabulario": 4216,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 157,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 652,
+    "qu_c_antiguo": 286
+   },
+   "rasgos": {
+    "asp_glot": 505,
+    "chka": 126,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "quz?": 355,
+    "indeterminada": 448,
+    "quy?": 51
+   }
+  },
+  {
+   "fuente": "Llamacha/focus_2007",
+   "archivo": "llamacha_por_fuente\\focus_2007.txt",
+   "filas": 220,
+   "vacias": 0,
+   "dup_exactos": 1,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 3,
+    "max": 130,
+    "media": 49.43,
+    "p50": 48,
+    "p90": 82,
+    "p95": 97,
+    "p99": 113
+   },
+   "tok_por_caracter": 0.418,
+   "tok_por_palabra": 4.08,
+   "letras_no_quechuas": 0.017,
+   "lineas_es_en": 0.023,
+   "vocabulario": 1372,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 108,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 146,
+    "qu_c_antiguo": 27
+   },
+   "rasgos": {
+    "asp_glot": 331,
+    "chka": 25,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 55,
+    "quz?": 158,
+    "quy?": 7
+   }
+  },
+  {
+   "fuente": "Llamacha/focus_2008",
+   "archivo": "llamacha_por_fuente\\focus_2008.txt",
+   "filas": 492,
+   "vacias": 249,
+   "dup_exactos": 0,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 135,
+    "media": 52.72,
+    "p50": 51,
+    "p90": 88,
+    "p95": 101,
+    "p99": 114
+   },
+   "tok_por_caracter": 0.432,
+   "tok_por_palabra": 4.25,
+   "letras_no_quechuas": 0.018,
+   "lineas_es_en": 0.004,
+   "vocabulario": 1637,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 83,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 135,
+    "qu_c_antiguo": 37
+   },
+   "rasgos": {
+    "asp_glot": 445,
+    "chka": 50,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "quz?": 188,
+    "indeterminada": 53,
+    "quy?": 2
+   }
+  },
+  {
+   "fuente": "Llamacha/fondo_monetario_internacional_2010",
+   "archivo": "llamacha_por_fuente\\fondo_monetario_internacional_2010.txt",
+   "filas": 498,
+   "vacias": 4,
+   "dup_exactos": 0,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 232,
+    "media": 68.47,
+    "p50": 63,
+    "p90": 123,
+    "p95": 141,
+    "p99": 171
+   },
+   "tok_por_caracter": 0.348,
+   "tok_por_palabra": 2.79,
+   "letras_no_quechuas": 0.191,
+   "lineas_es_en": 0.415,
+   "vocabulario": 4046,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 199,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 216,
+    "qu_c_antiguo": 1093
+   },
+   "rasgos": {
+    "asp_glot": 658,
+    "chka": 77,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 250,
+    "quz?": 239,
+    "quy?": 5
+   }
+  },
+  {
+   "fuente": "Llamacha/fundacion_aypanankuna_2008",
+   "archivo": "llamacha_por_fuente\\fundacion_aypanankuna_2008.txt",
+   "filas": 440,
+   "vacias": 0,
+   "dup_exactos": 3,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 4,
+    "max": 124,
+    "media": 43.7,
+    "p50": 39,
+    "p90": 77,
+    "p95": 87,
+    "p99": 115
+   },
+   "tok_por_caracter": 0.405,
+   "tok_por_palabra": 3.9,
+   "letras_no_quechuas": 0.079,
+   "lineas_es_en": 0.016,
+   "vocabulario": 2300,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 140,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 329,
+    "qu_c_antiguo": 364
+   },
+   "rasgos": {
+    "asp_glot": 344,
+    "chka": 31,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 220,
+    "quz?": 203,
+    "quy?": 17
+   }
+  },
+  {
+   "fuente": "Llamacha/gregorio_condori_mamani",
+   "archivo": "llamacha_por_fuente\\gregorio_condori_mamani.txt",
+   "filas": 185,
+   "vacias": 0,
+   "dup_exactos": 0,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 614,
+    "media": 86.41,
+    "p50": 37,
+    "p90": 215,
+    "p95": 349,
+    "p99": 468
+   },
+   "tok_por_caracter": 0.407,
+   "tok_por_palabra": 3.55,
+   "letras_no_quechuas": 0.078,
+   "lineas_es_en": 0.005,
+   "vocabulario": 2516,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 68,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 230,
+    "qu_c_antiguo": 173
+   },
+   "rasgos": {
+    "asp_glot": 478,
+    "chka": 0,
+    "sha": 41
+   },
+   "variedad_heuristica": {
+    "quz?": 120,
+    "indeterminada": 65
+   }
+  },
+  {
+   "fuente": "Llamacha/lecturas-favoritas-quechua-chanka-2019",
+   "archivo": "llamacha_por_fuente\\lecturas-favoritas-quechua-chanka-2019.txt",
+   "filas": 1321,
+   "vacias": 350,
+   "dup_exactos": 89,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 61,
+    "media": 14.37,
+    "p50": 12,
+    "p90": 32,
+    "p95": 36,
+    "p99": 41
+   },
+   "tok_por_caracter": 0.423,
+   "tok_por_palabra": 3.78,
+   "letras_no_quechuas": 0.04,
+   "lineas_es_en": 0.025,
+   "vocabulario": 2000,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 68,
+    "hu_mas_vocal_antiguo": 1,
+    "w_oficial": 174,
+    "qu_c_antiguo": 66
+   },
+   "rasgos": {
+    "asp_glot": 5,
+    "chka": 78,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 891,
+    "quz?": 5,
+    "quy?": 75
+   }
+  },
+  {
+   "fuente": "Llamacha/microsoft_2021",
+   "archivo": "llamacha_por_fuente\\microsoft_2021.txt",
+   "filas": 179,
+   "vacias": 44,
+   "dup_exactos": 37,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 695,
+    "media": 67.67,
+    "p50": 31,
+    "p90": 170,
+    "p95": 216,
+    "p99": 419
+   },
+   "tok_por_caracter": 0.387,
+   "tok_por_palabra": 3.59,
+   "letras_no_quechuas": 0.052,
+   "lineas_es_en": 0.0,
+   "vocabulario": 980,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 146,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 251,
+    "qu_c_antiguo": 39
+   },
+   "rasgos": {
+    "asp_glot": 40,
+    "chka": 33,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 94,
+    "quz?": 29,
+    "quy?": 12
+   }
+  },
+  {
+   "fuente": "Llamacha/nanotecnologia_2016",
+   "archivo": "llamacha_por_fuente\\nanotecnologia_2016.txt",
+   "filas": 606,
+   "vacias": 110,
+   "dup_exactos": 12,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 53,
+    "media": 14.81,
+    "p50": 14,
+    "p90": 26,
+    "p95": 29,
+    "p99": 40
+   },
+   "tok_por_caracter": 0.344,
+   "tok_por_palabra": 2.52,
+   "letras_no_quechuas": 0.227,
+   "lineas_es_en": 0.312,
+   "vocabulario": 1285,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 40,
+    "hu_mas_vocal_antiguo": 2,
+    "w_oficial": 31,
+    "qu_c_antiguo": 341
+   },
+   "rasgos": {
+    "asp_glot": 140,
+    "chka": 0,
+    "sha": 2
+   },
+   "variedad_heuristica": {
+    "indeterminada": 400,
+    "quz?": 96
+   }
+  },
+  {
+   "fuente": "Llamacha/normatividad_ana_2013",
+   "archivo": "llamacha_por_fuente\\normatividad_ana_2013.txt",
+   "filas": 5837,
+   "vacias": 772,
+   "dup_exactos": 467,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 33,
+    "media": 10.21,
+    "p50": 10,
+    "p90": 15,
+    "p95": 16,
+    "p99": 21
+   },
+   "tok_por_caracter": 0.319,
+   "tok_por_palabra": 2.3,
+   "letras_no_quechuas": 0.298,
+   "lineas_es_en": 0.372,
+   "vocabulario": 3830,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 156,
+    "hu_mas_vocal_antiguo": 1,
+    "w_oficial": 46,
+    "qu_c_antiguo": 3008
+   },
+   "rasgos": {
+    "asp_glot": 32,
+    "chka": 2,
+    "sha": 4
+   },
+   "variedad_heuristica": {
+    "indeterminada": 5028,
+    "quz?": 35,
+    "quy?": 2
+   }
+  },
+  {
+   "fuente": "Llamacha/oscar-quz",
+   "archivo": "llamacha_por_fuente\\oscar-quz.txt",
+   "filas": 491,
+   "vacias": 0,
+   "dup_exactos": 66,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 37,
+    "max": 422,
+    "media": 66.74,
+    "p50": 65,
+    "p90": 86,
+    "p95": 99,
+    "p99": 160
+   },
+   "tok_por_caracter": 0.424,
+   "tok_por_palabra": 3.42,
+   "letras_no_quechuas": 0.059,
+   "lineas_es_en": 0.006,
+   "vocabulario": 1837,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 155,
+    "hu_mas_vocal_antiguo": 16,
+    "w_oficial": 330,
+    "qu_c_antiguo": 201
+   },
+   "rasgos": {
+    "asp_glot": 264,
+    "chka": 48,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "quy?": 41,
+    "indeterminada": 301,
+    "quz?": 149
+   }
+  },
+  {
+   "fuente": "Llamacha/poder_jucial_peru",
+   "archivo": "llamacha_por_fuente\\poder_jucial_peru.txt",
+   "filas": 246,
+   "vacias": 13,
+   "dup_exactos": 0,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 3,
+    "max": 126,
+    "media": 42.5,
+    "p50": 33,
+    "p90": 86,
+    "p95": 95,
+    "p99": 106
+   },
+   "tok_por_caracter": 0.349,
+   "tok_por_palabra": 3.34,
+   "letras_no_quechuas": 0.145,
+   "lineas_es_en": 0.094,
+   "vocabulario": 1566,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 61,
+    "hu_mas_vocal_antiguo": 1,
+    "w_oficial": 87,
+    "qu_c_antiguo": 214
+   },
+   "rasgos": {
+    "asp_glot": 84,
+    "chka": 9,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 156,
+    "quz?": 70,
+    "quy?": 7
+   }
+  },
+  {
+   "fuente": "Llamacha/que_community_2017-sentences",
+   "archivo": "llamacha_por_fuente\\que_community_2017-sentences.txt",
+   "filas": 21139,
+   "vacias": 0,
+   "dup_exactos": 134,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 4,
+    "max": 136,
+    "media": 35.05,
+    "p50": 31,
+    "p90": 64,
+    "p95": 78,
+    "p99": 104
+   },
+   "tok_por_caracter": 0.438,
+   "tok_por_palabra": 3.79,
+   "letras_no_quechuas": 0.063,
+   "lineas_es_en": 0.025,
+   "vocabulario": 30666,
+   "ortografia": {
+    "plural_cuna_antiguo": 4,
+    "plural_kuna_oficial": 1734,
+    "hu_mas_vocal_antiguo": 101,
+    "w_oficial": 16447,
+    "qu_c_antiguo": 4307
+   },
+   "rasgos": {
+    "asp_glot": 12975,
+    "chka": 1319,
+    "sha": 10
+   },
+   "variedad_heuristica": {
+    "quz?": 8021,
+    "indeterminada": 12236,
+    "quy?": 882
+   }
+  },
+  {
+   "fuente": "Llamacha/tatoeba",
+   "archivo": "llamacha_por_fuente\\tatoeba.txt",
+   "filas": 428,
+   "vacias": 0,
+   "dup_exactos": 2,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 3,
+    "max": 108,
+    "media": 11.05,
+    "p50": 10,
+    "p90": 16,
+    "p95": 19,
+    "p99": 35
+   },
+   "tok_por_caracter": 0.438,
+   "tok_por_palabra": 3.64,
+   "letras_no_quechuas": 0.041,
+   "lineas_es_en": 0.0,
+   "vocabulario": 772,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 18,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 78,
+    "qu_c_antiguo": 14
+   },
+   "rasgos": {
+    "asp_glot": 22,
+    "chka": 7,
+    "sha": 3
+   },
+   "variedad_heuristica": {
+    "indeterminada": 397,
+    "quz?": 24,
+    "quy?": 7
+   }
+  },
+  {
+   "fuente": "Llamacha/tierra_vive_religion",
+   "archivo": "llamacha_por_fuente\\tierra_vive_religion.txt",
+   "filas": 21483,
+   "vacias": 1353,
+   "dup_exactos": 1885,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 116,
+    "media": 15.32,
+    "p50": 16,
+    "p90": 26,
+    "p95": 30,
+    "p99": 41
+   },
+   "tok_por_caracter": 0.345,
+   "tok_por_palabra": 2.19,
+   "letras_no_quechuas": 0.315,
+   "lineas_es_en": 0.475,
+   "vocabulario": 16333,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 272,
+    "hu_mas_vocal_antiguo": 35,
+    "w_oficial": 912,
+    "qu_c_antiguo": 16499
+   },
+   "rasgos": {
+    "asp_glot": 1672,
+    "chka": 0,
+    "sha": 3
+   },
+   "variedad_heuristica": {
+    "indeterminada": 18701,
+    "quz?": 1429
+   }
+  },
+  {
+   "fuente": "Llamacha/unesco_2020",
+   "archivo": "llamacha_por_fuente\\unesco_2020.txt",
+   "filas": 2612,
+   "vacias": 483,
+   "dup_exactos": 199,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 1,
+    "max": 83,
+    "media": 24.49,
+    "p50": 29,
+    "p90": 41,
+    "p95": 43,
+    "p99": 50
+   },
+   "tok_por_caracter": 0.392,
+   "tok_por_palabra": 3.66,
+   "letras_no_quechuas": 0.091,
+   "lineas_es_en": 0.012,
+   "vocabulario": 3951,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 640,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 509,
+    "qu_c_antiguo": 1089
+   },
+   "rasgos": {
+    "asp_glot": 129,
+    "chka": 196,
+    "sha": 2
+   },
+   "variedad_heuristica": {
+    "indeterminada": 1826,
+    "quy?": 182,
+    "quz?": 121
+   }
+  },
+  {
+   "fuente": "Llamacha/wikimedia",
+   "archivo": "llamacha_por_fuente\\wikimedia.txt",
+   "filas": 276,
+   "vacias": 0,
+   "dup_exactos": 3,
+   "licencia": "Apache-2.0 en HF; derechos de cada texto de origen sin documentar",
+   "procedencia": "Llamacha/monolingual-quechua-iic rev. db42e5b",
+   "variedad_declarada": "quechua sureño (declarado)",
+   "clase": "B",
+   "uso": "Apoyo léxico/ortográfico; las lecturas MINEDU 2019 (cusco/chanka) sirven de referencia de variedad",
+   "tokens": {
+    "min": 3,
+    "max": 351,
+    "media": 38.1,
+    "p50": 26,
+    "p90": 78,
+    "p95": 109,
+    "p99": 231
+   },
+   "tok_por_caracter": 0.411,
+   "tok_por_palabra": 4.09,
+   "letras_no_quechuas": 0.139,
+   "lineas_es_en": 0.069,
+   "vocabulario": 1423,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 70,
+    "hu_mas_vocal_antiguo": 1,
+    "w_oficial": 97,
+    "qu_c_antiguo": 143
+   },
+   "rasgos": {
+    "asp_glot": 105,
+    "chka": 15,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 206,
+    "quz?": 65,
+    "quy?": 5
+   }
+  },
+  {
+   "fuente": "AmericasNLP dev.quy",
+   "archivo": "americasnlp2025/.../dev.quy",
+   "filas": 996,
+   "vacias": 0,
+   "dup_exactos": 0,
+   "licencia": "No declarada",
+   "procedencia": "AmericasNLP dev = traducción de XNLI (99,5 % presente en AmericasNLI)",
+   "variedad_declarada": "quechua sureño estándar",
+   "clase": "B",
+   "uso": "Solo control de contaminación",
+   "tokens": {
+    "min": 5,
+    "max": 109,
+    "media": 25.73,
+    "p50": 22,
+    "p90": 44,
+    "p95": 57,
+    "p99": 77
+   },
+   "tok_por_caracter": 0.398,
+   "tok_por_palabra": 3.5,
+   "letras_no_quechuas": 0.06,
+   "lineas_es_en": 0.009,
+   "vocabulario": 3578,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 129,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 280,
+    "qu_c_antiguo": 227
+   },
+   "rasgos": {
+    "asp_glot": 21,
+    "chka": 199,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 797,
+    "quy?": 180,
+    "quz?": 19
+   }
+  },
+  {
+   "fuente": "AmericasNLP dict.quy",
+   "archivo": "americasnlp2025/.../dict.quy",
+   "filas": 9643,
+   "vacias": 0,
+   "dup_exactos": 3037,
+   "licencia": "No declarada",
+   "procedencia": "Diccionario MINEDU (quy) + dict_misc (D. Huarcaya)",
+   "variedad_declarada": "quy (declarado)",
+   "clase": "B",
+   "uso": "Léxico de apoyo",
+   "tokens": {
+    "min": 2,
+    "max": 91,
+    "media": 9.21,
+    "p50": 6,
+    "p90": 19,
+    "p95": 24,
+    "p99": 37
+   },
+   "tok_por_caracter": 0.457,
+   "tok_por_palabra": 3.94,
+   "letras_no_quechuas": 0.012,
+   "lineas_es_en": 0.001,
+   "vocabulario": 10246,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 291,
+    "hu_mas_vocal_antiguo": 7,
+    "w_oficial": 2236,
+    "qu_c_antiguo": 87
+   },
+   "rasgos": {
+    "asp_glot": 173,
+    "chka": 622,
+    "sha": 1
+   },
+   "variedad_heuristica": {
+    "indeterminada": 8878,
+    "quy?": 595,
+    "quz?": 170
+   }
+  },
+  {
+   "fuente": "AmericasNLP extra:Bolivian_constitution",
+   "archivo": "americasnlp2025/.../extra.tsv",
+   "filas": 2193,
+   "vacias": 0,
+   "dup_exactos": 2,
+   "licencia": "No declarada; la parte FLORES tiene CC BY-SA 4.0 y acceso restringido en su origen",
+   "procedencia": "De Gibert et al. (2023): constituciones, FLORES, OPUS, DUDH",
+   "variedad_declarada": "mixta por etiqueta (incluye quh boliviano)",
+   "clase": "B/D",
+   "uso": "Solo referencia; no entrenar con FLORES ni constituciones bolivianas",
+   "tokens": {
+    "min": 5,
+    "max": 273,
+    "media": 44.27,
+    "p50": 37,
+    "p90": 88,
+    "p95": 106,
+    "p99": 146
+   },
+   "tok_por_caracter": 0.398,
+   "tok_por_palabra": 3.8,
+   "letras_no_quechuas": 0.098,
+   "lineas_es_en": 0.008,
+   "vocabulario": 6057,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 437,
+    "hu_mas_vocal_antiguo": 1,
+    "w_oficial": 812,
+    "qu_c_antiguo": 1136
+   },
+   "rasgos": {
+    "asp_glot": 3494,
+    "chka": 0,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 421,
+    "quz?": 1772
+   }
+  },
+  {
+   "fuente": "AmericasNLP extra:Flores",
+   "archivo": "americasnlp2025/.../extra.tsv",
+   "filas": 2009,
+   "vacias": 0,
+   "dup_exactos": 0,
+   "licencia": "No declarada; la parte FLORES tiene CC BY-SA 4.0 y acceso restringido en su origen",
+   "procedencia": "De Gibert et al. (2023): constituciones, FLORES, OPUS, DUDH",
+   "variedad_declarada": "mixta por etiqueta (incluye quh boliviano)",
+   "clase": "B/D",
+   "uso": "Solo referencia; no entrenar con FLORES ni constituciones bolivianas",
+   "tokens": {
+    "min": 15,
+    "max": 169,
+    "media": 55.22,
+    "p50": 53,
+    "p90": 80,
+    "p95": 89,
+    "p99": 110
+   },
+   "tok_por_caracter": 0.404,
+   "tok_por_palabra": 3.62,
+   "letras_no_quechuas": 0.055,
+   "lineas_es_en": 0.006,
+   "vocabulario": 13830,
+   "ortografia": {
+    "plural_cuna_antiguo": 3,
+    "plural_kuna_oficial": 950,
+    "hu_mas_vocal_antiguo": 1,
+    "w_oficial": 1480,
+    "qu_c_antiguo": 873
+   },
+   "rasgos": {
+    "asp_glot": 228,
+    "chka": 428,
+    "sha": 7
+   },
+   "variedad_heuristica": {
+    "indeterminada": 1497,
+    "quz?": 189,
+    "quy?": 321,
+    "mixta?": 2
+   }
+  },
+  {
+   "fuente": "AmericasNLP extra:OPUS",
+   "archivo": "americasnlp2025/.../extra.tsv",
+   "filas": 718,
+   "vacias": 0,
+   "dup_exactos": 11,
+   "licencia": "No declarada; la parte FLORES tiene CC BY-SA 4.0 y acceso restringido en su origen",
+   "procedencia": "De Gibert et al. (2023): constituciones, FLORES, OPUS, DUDH",
+   "variedad_declarada": "mixta por etiqueta (incluye quh boliviano)",
+   "clase": "B/D",
+   "uso": "Solo referencia; no entrenar con FLORES ni constituciones bolivianas",
+   "tokens": {
+    "min": 1,
+    "max": 364,
+    "media": 24.29,
+    "p50": 14,
+    "p90": 55,
+    "p95": 71,
+    "p99": 116
+   },
+   "tok_por_caracter": 0.418,
+   "tok_por_palabra": 3.59,
+   "letras_no_quechuas": 0.056,
+   "lineas_es_en": 0.0,
+   "vocabulario": 2325,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 142,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 184,
+    "qu_c_antiguo": 90
+   },
+   "rasgos": {
+    "asp_glot": 205,
+    "chka": 53,
+    "sha": 2
+   },
+   "variedad_heuristica": {
+    "quz?": 139,
+    "indeterminada": 543,
+    "quy?": 36
+   }
+  },
+  {
+   "fuente": "AmericasNLP extra:Peruvian_constitution",
+   "archivo": "americasnlp2025/.../extra.tsv",
+   "filas": 1276,
+   "vacias": 0,
+   "dup_exactos": 70,
+   "licencia": "No declarada; la parte FLORES tiene CC BY-SA 4.0 y acceso restringido en su origen",
+   "procedencia": "De Gibert et al. (2023): constituciones, FLORES, OPUS, DUDH",
+   "variedad_declarada": "mixta por etiqueta (incluye quh boliviano)",
+   "clase": "B/D",
+   "uso": "Solo referencia; no entrenar con FLORES ni constituciones bolivianas",
+   "tokens": {
+    "min": 2,
+    "max": 252,
+    "media": 38.82,
+    "p50": 31,
+    "p90": 82,
+    "p95": 100,
+    "p99": 143
+   },
+   "tok_por_caracter": 0.425,
+   "tok_por_palabra": 3.83,
+   "letras_no_quechuas": 0.035,
+   "lineas_es_en": 0.003,
+   "vocabulario": 4006,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 294,
+    "hu_mas_vocal_antiguo": 2,
+    "w_oficial": 635,
+    "qu_c_antiguo": 110
+   },
+   "rasgos": {
+    "asp_glot": 1385,
+    "chka": 0,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 466,
+    "quz?": 810
+   }
+  },
+  {
+   "fuente": "AmericasNLP extra:udhr-quh",
+   "archivo": "americasnlp2025/.../extra.tsv",
+   "filas": 91,
+   "vacias": 11,
+   "dup_exactos": 0,
+   "licencia": "No declarada; la parte FLORES tiene CC BY-SA 4.0 y acceso restringido en su origen",
+   "procedencia": "De Gibert et al. (2023): constituciones, FLORES, OPUS, DUDH",
+   "variedad_declarada": "mixta por etiqueta (incluye quh boliviano)",
+   "clase": "B/D",
+   "uso": "Solo referencia; no entrenar con FLORES ni constituciones bolivianas",
+   "tokens": {
+    "min": 10,
+    "max": 189,
+    "media": 40.09,
+    "p50": 36,
+    "p90": 73,
+    "p95": 86,
+    "p99": 131
+   },
+   "tok_por_caracter": 0.439,
+   "tok_por_palabra": 4.04,
+   "letras_no_quechuas": 0.059,
+   "lineas_es_en": 0.0,
+   "vocabulario": 486,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 4,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 28,
+    "qu_c_antiguo": 13
+   },
+   "rasgos": {
+    "asp_glot": 35,
+    "chka": 0,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 55,
+    "quz?": 25
+   }
+  },
+  {
+   "fuente": "AmericasNLP extra:udhr-quy",
+   "archivo": "americasnlp2025/.../extra.tsv",
+   "filas": 91,
+   "vacias": 11,
+   "dup_exactos": 0,
+   "licencia": "No declarada; la parte FLORES tiene CC BY-SA 4.0 y acceso restringido en su origen",
+   "procedencia": "De Gibert et al. (2023): constituciones, FLORES, OPUS, DUDH",
+   "variedad_declarada": "mixta por etiqueta (incluye quh boliviano)",
+   "clase": "B/D",
+   "uso": "Solo referencia; no entrenar con FLORES ni constituciones bolivianas",
+   "tokens": {
+    "min": 10,
+    "max": 189,
+    "media": 40.09,
+    "p50": 36,
+    "p90": 73,
+    "p95": 86,
+    "p99": 131
+   },
+   "tok_por_caracter": 0.439,
+   "tok_por_palabra": 4.04,
+   "letras_no_quechuas": 0.059,
+   "lineas_es_en": 0.0,
+   "vocabulario": 486,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 4,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 28,
+    "qu_c_antiguo": 13
+   },
+   "rasgos": {
+    "asp_glot": 35,
+    "chka": 0,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 55,
+    "quz?": 25
+   }
+  },
+  {
+   "fuente": "AmericasNLP extra:udhr-quz",
+   "archivo": "americasnlp2025/.../extra.tsv",
+   "filas": 91,
+   "vacias": 11,
+   "dup_exactos": 0,
+   "licencia": "No declarada; la parte FLORES tiene CC BY-SA 4.0 y acceso restringido en su origen",
+   "procedencia": "De Gibert et al. (2023): constituciones, FLORES, OPUS, DUDH",
+   "variedad_declarada": "mixta por etiqueta (incluye quh boliviano)",
+   "clase": "B/D",
+   "uso": "Solo referencia; no entrenar con FLORES ni constituciones bolivianas",
+   "tokens": {
+    "min": 10,
+    "max": 189,
+    "media": 40.09,
+    "p50": 36,
+    "p90": 73,
+    "p95": 86,
+    "p99": 131
+   },
+   "tok_por_caracter": 0.439,
+   "tok_por_palabra": 4.04,
+   "letras_no_quechuas": 0.059,
+   "lineas_es_en": 0.0,
+   "vocabulario": 486,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 4,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 28,
+    "qu_c_antiguo": 13
+   },
+   "rasgos": {
+    "asp_glot": 35,
+    "chka": 0,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "indeterminada": 55,
+    "quz?": 25
+   }
+  },
+  {
+   "fuente": "AmericasNLI quy",
+   "archivo": "americas_nli_quy/quy/*.parquet",
+   "filas": 2986,
+   "vacias": 0,
+   "dup_exactos": 995,
+   "licencia": "CC BY-SA 4.0 (ficha HF)",
+   "procedencia": "nala-cub/americas_nli rev. 1f3f4fa; traducción de XNLI",
+   "variedad_declarada": "quy (declarado)",
+   "clase": "B",
+   "uso": "Control de contaminación",
+   "tokens": {
+    "min": 5,
+    "max": 109,
+    "media": 28.9,
+    "p50": 24,
+    "p90": 55,
+    "p95": 65,
+    "p99": 80
+   },
+   "tok_por_caracter": 0.405,
+   "tok_por_palabra": 3.51,
+   "letras_no_quechuas": 0.054,
+   "lineas_es_en": 0.008,
+   "vocabulario": 6034,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 348,
+    "hu_mas_vocal_antiguo": 0,
+    "w_oficial": 943,
+    "qu_c_antiguo": 627
+   },
+   "rasgos": {
+    "asp_glot": 55,
+    "chka": 620,
+    "sha": 0
+   },
+   "variedad_heuristica": {
+    "quy?": 551,
+    "indeterminada": 2384,
+    "quz?": 51
+   }
+  },
+  {
+   "fuente": "RosettIA chanka",
+   "archivo": "rosettia_chanka/clean_chanka/..._parallel_reviewed.parquet",
+   "filas": 1012,
+   "vacias": 0,
+   "dup_exactos": 17,
+   "licencia": "CC BY 4.0 (ficha HF); la fuente permite reproducir citando",
+   "procedencia": "Manual quechua chanka para la administración de justicia (2014); 79 % ya en dict.quy",
+   "variedad_declarada": "quy (declarado)",
+   "clase": "B",
+   "uso": "Léxico y fórmulas de saludo; dominio jurídico excluido del plan",
+   "tokens": {
+    "min": 2,
+    "max": 35,
+    "media": 11.43,
+    "p50": 11,
+    "p90": 18,
+    "p95": 20,
+    "p99": 27
+   },
+   "tok_por_caracter": 0.436,
+   "tok_por_palabra": 4.09,
+   "letras_no_quechuas": 0.04,
+   "lineas_es_en": 0.0,
+   "vocabulario": 1568,
+   "ortografia": {
+    "plural_cuna_antiguo": 0,
+    "plural_kuna_oficial": 35,
+    "hu_mas_vocal_antiguo": 7,
+    "w_oficial": 238,
+    "qu_c_antiguo": 73
+   },
+   "rasgos": {
+    "asp_glot": 4,
+    "chka": 104,
+    "sha": 1
+   },
+   "variedad_heuristica": {
+    "indeterminada": 905,
+    "quy?": 102,
+    "quz?": 5
+   }
+  }
+ ],
+ "archivos": {
+  "muri_it_quechua.jsonl": [
+   3534967,
+   "01766512362b42dafa60a35d1556d0b5851e667e4908390ff0d97e143f0358f0"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/dev.es": [
+   65632,
+   "a09f2c7d93bf2e3b9e9b18d71b279e5554c7cc02db6363f85abdbb231db04da5"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/dev.quy": [
+   65872,
+   "0a3af37e96e923e874a1239ce181864bc71ed743f5520c50daaf66111e1e57a0"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/dict.es": [
+   226252,
+   "abe24b4f79c4f0307729c717f8af4d96641a94324029ac9484de7348949ee854"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/dict.quy": [
+   206518,
+   "525f0c6db9094cf434df2169f685bc1b21d27c65e6d737e0c39b82bfadce737b"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/extra.tsv": [
+   1620009,
+   "36bfc27ce872124630a839ff4bad53b5750b4ee68efe75da700dc600c33f7a61"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/README.md": [
+   3651,
+   "f13c76618c6ff5d8d32cdaf89825cab7e9c0036ed6bb1fa2d7d5bf9d016e10dc"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/parallel_data/es-quy/dict_misc.quy-es.es": [
+   201884,
+   "046718eb637ebb72abdc0bfcab1d8059c624bd84c98163f9e7701bf281dec240"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/parallel_data/es-quy/dict_misc.quy-es.quy": [
+   184996,
+   "ffa68412ad3ab3d32b84f3460137b91c10e342f2125894c710253e81d5e5d513"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/parallel_data/es-quy/minedu.quy-es.es": [
+   24368,
+   "92b589ad2d995894cccdaf5878631729f1075a21f34dd38050c7a3e163c7b3f1"
+  ],
+  "americasnlp2025/ST1_MachineTranslation/data/quechua-spanish/parallel_data/es-quy/minedu.quy-es.quy": [
+   21521,
+   "be4379112e87bdfac9efac07919d1bc9faed434b66c00d21a37ed54f3efdf7c1"
+  ],
+  "americas_nli_quy/README.md": [
+   18220,
+   "a4aec189277a0a862b5410f384efb0c1346ab692b449d0eba3a4975ceb56563b"
+  ],
+  "americas_nli_quy/quy/test-00000-of-00001.parquet": [
+   40858,
+   "741df884950981010ec64e4826fb6a990d336ca0b1ccf936d8789dc1fd5fc474"
+  ],
+  "americas_nli_quy/quy/validation-00000-of-00001.parquet": [
+   44815,
+   "d8475ad23b027008dadba25a0b209a78e89994e8385e7eb1d9e76110f07b3c3f"
+  ],
+  "llamacha_por_fuente/.gitattributes": [
+   1174,
+   "40e650854e43f5d4a0efaa68f487161e1226e22bc5480bd0effa0a8dadb5b848"
+  ],
+  "llamacha_por_fuente/acuerdo_nacional_2014.txt": [
+   92157,
+   "56156c07d1cd4853d4d28ee0efe748a9d3ed89aaa9580dbc5b19cb4fffa62aba"
+  ],
+  "llamacha_por_fuente/amerindia_1999.txt": [
+   78422,
+   "1a01de4a9a44ba63b828df069d112da0cd93eaea0a9ab0d68535d0b63486c95a"
+  ],
+  "llamacha_por_fuente/camara_comercio_2008.txt": [
+   43339,
+   "845e223a539a36672339de53c1bc1454b767e2fde359783e3e9f711020e427b5"
+  ],
+  "llamacha_por_fuente/cc100-quechua.txt": [
+   7791169,
+   "838281ca6bce621dc9d70558267b6d7afa67e8fa92ecb1ca291e79f303267afd"
+  ],
+  "llamacha_por_fuente/cosude2009-2011.txt": [
+   65115,
+   "bff23bef72cd0c1e47df5c478cb091a4934de4374756c6e1343b92da2fcf157f"
+  ],
+  "llamacha_por_fuente/dw_2019.txt": [
+   86893,
+   "c608c8bbd27458ca87a89021b60956fd6f9dc14162b9e02fcc8dfc55ba5eb6ef"
+  ],
+  "llamacha_por_fuente/focus_2007.txt": [
+   26893,
+   "5fb3e06ce87dd267ba283fdd63c91e9a3ce880eec1ceb90f0ec8f01c6fa77d85"
+  ],
+  "llamacha_por_fuente/focus_2008.txt": [
+   30880,
+   "fded1c76c788e7adfccd663be3432af3464e8e9578c61dc80adc08a2a4b628df"
+  ],
+  "llamacha_por_fuente/fondo_monetario_internacional_2010.txt": [
+   100543,
+   "0c00681d3e4243a958b52a403c5f504f7927e157a834d4926aa5c1a9b3ee356d"
+  ],
+  "llamacha_por_fuente/fundacion_aypanankuna_2008.txt": [
+   49212,
+   "8c0f73051cc66d59b6553d53fd1d0afc86381f47b1f2594c42d01bb1a1f7369f"
+  ],
+  "llamacha_por_fuente/gregorio_condori_mamani.txt": [
+   40007,
+   "d7030f6f901dc292bd3837de4771b5017eae91faa053e8c3de72c8d5766a2457"
+  ],
+  "llamacha_por_fuente/Lectura-favorita-quechua-cusco-2019.txt": [
+   36238,
+   "24377b5336e11807b4ae902a80fa204fd574e00f973d883777dd608c8f1faf49"
+  ],
+  "llamacha_por_fuente/lecturas-favoritas-quechua-chanka-2019.txt": [
+   34819,
+   "e1126d25dc8795a4950ecaab61f707b68a8dc8a1e99a97c23a1661ce29c6c823"
+  ],
+  "llamacha_por_fuente/microsoft_2021.txt": [
+   24054,
+   "330db8978f2e21b606fbfff66ae27237c4d36e470e63711803867974e0e44b3f"
+  ],
+  "llamacha_por_fuente/nanotecnologia_2016.txt": [
+   22304,
+   "8f75b25479f639dd84be76573fe05761338af051cdf23ac8f919714a734d1421"
+  ],
+  "llamacha_por_fuente/normatividad_ana_2013.txt": [
+   170875,
+   "59586cd1be0840bc3bbfb13af53dbc20b9cdc74e5ff3593894b13c9287033eda"
+  ],
+  "llamacha_por_fuente/oscar-quz.txt": [
+   79141,
+   "5cacea01130c02d46653637e6bdb958714961b4ce644c75698aa8b34c5f6f241"
+  ],
+  "llamacha_por_fuente/poder_jucial_peru.txt": [
+   28948,
+   "1cccbf94fb5c4c4e6a07f8e31391b03e8487c439470bcc018ac7acd5ecd6934e"
+  ],
+  "llamacha_por_fuente/que_community_2017-sentences.txt": [
+   1732696,
+   "1e01bdd3f630032a0ad2dd967b445997f8d1ee8004d481e6798e77adad6b67d9"
+  ],
+  "llamacha_por_fuente/README.md": [
+   4676,
+   "2def8d758843b46a89659c7a16c8b8356c7f79ad8699efb489691d79490b29ff"
+  ],
+  "llamacha_por_fuente/tatoeba.txt": [
+   11307,
+   "da144cda96a7e37373bc1e0bc17b748a7ff671d8993dfd7d2c7bf5fc16bbc2a7"
+  ],
+  "llamacha_por_fuente/tierra_vive_religion.txt": [
+   936916,
+   "603ddbfb517b7e83043d474b5a0cc86706ae47fd872805bd673d353458c9c147"
+  ],
+  "llamacha_por_fuente/unesco_2020.txt": [
+   137662,
+   "52c69b882462e13481aa7f83ae2886f3882cdbcd76d7dca773b7f30d80c73a37"
+  ],
+  "llamacha_por_fuente/wikimedia.txt": [
+   28906,
+   "0cb96605fd4c05c873f3f42cc54c1d4fc52cc1022bff5453617ecacc5a59b0b7"
+  ],
+  "rosettia_chanka/.gitattributes": [
+   2567,
+   "71a003904f22e95f845e001bb67f81f06a3c6697bfc65c9cba0c8a9b09518982"
+  ],
+  "rosettia_chanka/README.md": [
+   7062,
+   "51eed5a645d29fcaed67eec7be18ca0591d1480bc3239311e8441eb63ac3320a"
+  ],
+  "rosettia_chanka/clean_chanka/manual_quechua_chanka_glossary_entries.parquet": [
+   29451,
+   "0bcb754c217948f2bcf70503af37709b5c9665a310d590072067370f640e5a37"
+  ],
+  "rosettia_chanka/clean_chanka/manual_quechua_chanka_glossary_simple_terms.parquet": [
+   13894,
+   "344a147874ff12f8b1f809b29b4938966592209e564035229820cff97f5e13a0"
+  ],
+  "rosettia_chanka/clean_chanka/manual_quechua_chanka_parallel_alternative_splits.parquet": [
+   19183,
+   "ca303c0e20440858691e05bb31da81937b7bdc0d3eca579bd75647b95706bda3"
+  ],
+  "rosettia_chanka/clean_chanka/manual_quechua_chanka_parallel_reviewed.parquet": [
+   86832,
+   "e14014d1f5f7b406c133ddb71a0cc7164b4ec2e8e352e73d339d465521f07060"
+  ],
+  "rosettia_chanka/clean_chanka/manual_quechua_chanka_parallel_training_ready_augmented.parquet": [
+   88858,
+   "39b9f21501f9f9de65b21a8b9111376497e155a2d465f6fca5ade38672e0b437"
+  ],
+  "rosettia_chanka/metadata/americasnlp_quechua_spanish.md": [
+   1915,
+   "0e9ebc9d590e803fb401e67ddc2f422af7d366f67d95851d655dcdcc232c15a3"
+  ],
+  "rosettia_chanka/metadata/americasnlp_quechua_spanish_preprocess_report.md": [
+   896,
+   "f69f35ef6839d411e98c964fd6ce3d108b07c428fa044890e029a05062147d2e"
+  ],
+  "rosettia_chanka/metadata/dataset_building.md": [
+   6283,
+   "8ae1ab04a7e0788507580deb95ace638652749bbad045f23af19538208446887"
+  ],
+  "rosettia_chanka/metadata/manual_quechua_chanka_administracion_justicia_2014.md": [
+   3656,
+   "973b914bbfbd0481dbde3428770a80d5963a747068ff2555cc65760bb6b5e1f8"
+  ],
+  "rosettia_chanka/metadata/manual_review_report.md": [
+   787,
+   "389061173551b9f14c98eebba42300d3e1fbb1e68bb636e0f8d75feeb8fee940"
+  ],
+  "rosettia_chanka/metadata/somosnlp_dirty_preprocess_report.md": [
+   748,
+   "e0866213caa4d462b3e3c8421782eea9e6626988525374c188d34c9ecb957861"
+  ],
+  "rosettia_chanka/metadata/somosnlp_spanish_to_quechua_dirty.md": [
+   2293,
+   "92b04de45f92deac553c7fb2fb56610f82f66c1585a0dceae2f3a6613861d8ea"
+  ],
+  "rosettia_chanka/metadata/source_inventory_chanka.md": [
+   11190,
+   "a9d11829e2c770eded1b5aec3aeafd90c2a6def4000474e16240d54a3f371b7e"
+  ]
+ }
+}

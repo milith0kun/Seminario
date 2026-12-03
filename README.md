@@ -1,40 +1,58 @@
-# Seminario de Investigación II — Plan de tesis
+# Efecto de QLoRA en la calidad de respuestas de un modelo de lenguaje compacto en quechua sureño
 
-## Entregables principales
+Plan de tesis, Seminario de Investigación II, UNSAAC. Este repositorio contiene el código para
+reproducir la limpieza y exploración de datos y un entrenamiento de **práctica** con QLoRA.
 
-- **Guía para estudiar y exponer:** `output/pdf/Guia_Estudio_Sustentacion_Plan_Tesis.pdf`, organizada por diapositiva con conceptos clave y preguntas probables.
-- **Plan de tesis en PDF:** `Plan de Tesis - Estructura/PlanTesis.pdf`.
-- **Fuente editable del plan:** `Plan de Tesis - Estructura/PlanTesis_Plantilla.tex`, con sus capítulos en `Plan de Tesis - Estructura/partes/`.
-- **Formato del plan:** maquetación APA 7 en español con tipografía Times equivalente, márgenes de 2.54 cm, doble espacio, sangría de primera línea, portada sin folio, numeración romana mayúscula desde el Resumen hasta antes de la Introducción (que reinicia en 1) y folio superior derecho, títulos a 12 pt, tablas y figura con rótulos APA, citas y referencias en `biblatex`/Biber y apéndices A–D; conserva la numeración institucional de capítulos.
-- **Introducción del plan de tesis:** es el Capítulo I y se organiza en planteamiento del problema (antecedentes, descripción, método propuesto y vacío), formulación del problema, propuesta, objetivos, hipótesis, justificación, alcances y organización. Las fuentes y la extracción de las diapositivas se conservan en `Plan de Tesis - Estructura/`.
-- **Diapositivas:** `diapositiva/index.html`; su PDF es `diapositiva/index.pdf`. La presentación tiene 16 diapositivas, está alineada con el plan vigente (QLoRA, sin RAG) y llega hasta Metodología.
-- **Código LaTeX comprimido:** `PlanTesis_Codigo_LaTeX.zip`, con el archivo maestro y las partes que generan el PDF, junto con bibliografía y logotipo. La fuente administrativa no integrada se conserva aparte.
-- **Dirección del repositorio:** `GitHub_URL.txt`.
-- **Carpeta para Classroom:** `output/Entrega_Classroom/`, con las diapositivas PDF, el plan PDF, el ZIP LaTeX y el TXT con la URL de GitHub.
+## Documento
 
-## Compilar el plan de tesis
+[`Plan de Tesis/PlanTesis.pdf`](Plan%20de%20Tesis/PlanTesis.pdf). El Capítulo IV (Experimentación) presenta la simulación.
+Se compila desde `Plan de Tesis/` con `latexmk -pdf PlanTesis.tex` (requiere Biber).
 
-Desde `Plan de Tesis - Estructura/`, ejecutar:
+## Contenido
+
+| Ruta | Qué es |
+|---|---|
+| `datasets/scripts/descargar_fuentes.py` | Descarga las fuentes con revisiones fijas |
+| `datasets/eda/Limpieza_Exploracion_MURI_IT.ipynb` | Limpieza y exploración, con resultados |
+| `datasets/tests/test_preetapa.py` | Pruebas de integridad de las salidas |
+| `datasets/scripts/entrenar_practica.py` | Entrenamiento QLoRA de práctica |
+| `entrenamiento_practica/Entrenamiento_QLoRA_paso_a_paso.ipynb` | La simulación explicada paso a paso |
+
+Los datos no se publican: varias fuentes tienen derechos pendientes. Se descargan desde su origen.
+
+## 1. Limpieza y exploración
+
+Requiere Python 3.11 e internet. Desde la raíz del repositorio:
 
 ```bash
-latexmk -pdf PlanTesis_Plantilla.tex
+pip install -r datasets/eda/requirements-eda.txt pytest
+python datasets/scripts/descargar_fuentes.py
+python -m nbconvert --to notebook --execute --inplace datasets/eda/Limpieza_Exploracion_MURI_IT.ipynb
 ```
 
-El proyecto usa `biblatex` con backend Biber y requiere LaTeX, Biber y los paquetes indicados en `partes/00preambulo.tex`.
+El cuaderno verifica la huella SHA-256 de los 54 archivos y se detiene si alguno cambió.
 
-## Contenido del plan
+## 2. Entrenamiento de práctica
 
-El documento desarrolla la portada, resumen e índices preliminares. El Capítulo I es Introducción y sigue el esquema solicitado; el Capítulo II reúne marco teórico y estado del arte, y el Capítulo III integra metodología (tipo aplicada, enfoque cuantitativo, nivel explicativo, diseño experimental computacional pareado), variables y operacionalización. El Capítulo IV, estudio de factibilidad, se conserva solo como esquema para una etapa posterior; los aspectos administrativos no forman parte de este avance.
+Requiere GPU NVIDIA (probado en GTX 1050 Ti de 4 GB) y haber ejecutado el paso 1.
 
-## Presentación
+```bash
+python -m venv .venv-qlora
+.venv-qlora/Scripts/python -m pip install -r datasets/scripts/requirements-qlora.txt --extra-index-url https://download.pytorch.org/whl/cu126
+.venv-qlora/Scripts/python -c "from huggingface_hub import snapshot_download as d; d('Qwen/Qwen2.5-0.5B-Instruct', revision='7ae557604adf67be50417f59c2c2f167def9a775', local_dir='modelos/Qwen2.5-0.5B-Instruct')"
+.venv-qlora/Scripts/python datasets/scripts/entrenar_practica.py Qwen2.5 comprension
+```
 
-`diapositiva/index.html` es la fuente de la diapositiva seleccionada. El PDF se exporta desde ese archivo y conserva el mismo orden y contenido; no se utiliza la presentación Beamer separada.
+## Resultado de la práctica y su alcance
 
-El repositorio se limita a estos entregables y a los archivos `README.md`, `AGENTS.md`, `.gitignore` y `.gitattributes` que los describen y mantienen ordenados. Las demás carpetas de trabajo quedan en el equipo local y no se publican.
+Prueba de 200 preguntas sobre lugares no usados al entrenar (`entrenamiento_practica/Qwen2.5_comprension/resumen.json`):
 
-## Criterios académicos
+| Condición | Aciertos |
+|---|---|
+| Modelo base | 3 % |
+| Modelo base con 4 ejemplos resueltos | 28,5 % |
+| Modelo con adaptador QLoRA | 99,5 % |
 
-- Mantener alineados el problema, objetivos, hipótesis y metodología.
-- Tratar QLoRA como una condición experimental sujeta a viabilidad técnica.
-- No anticipar resultados ni inventar datos, citas o referencias.
-- Identificar la procedencia, licencia, idioma y variedad de las fuentes lingüísticas.
+**No es un resultado de la tesis.** Los datos no están validados por hablantes, y una regla simple
+(copiar el nombre anterior a «suyupi» o «mama llaqtapi») acierta el 100 % de esa prueba. Muestra que
+el flujo de entrenamiento funciona, no que el modelo comprenda mejor el quechua.

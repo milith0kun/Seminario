@@ -1,0 +1,155 @@
+% =========================================================================
+% ÍNDICES PRELIMINARES, LISTADOS Y GLOSARIO
+% Orden: índice general, tablas, figuras, ecuaciones, anexos, abreviaturas,
+% símbolos y glosario. Las páginas de uso de cada término las genera
+% automáticamente el script tmp/paginas_terminos.py (partes/paginas_terminos.tex).
+% =========================================================================
+\input{partes/paginas_terminos}
+
+% Índice general
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice general}
+\tableofcontents
+
+% Índices de elementos del documento
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de tablas}
+\renewcommand{\listtablename}{Índice de tablas}
+\renewcommand{\tablename}{Tabla}
+\listoftables
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de figuras}
+\renewcommand{\listfigurename}{Índice de figuras}
+\listoffigures
+
+% Índice de ecuaciones con numeración y páginas obtenidas automáticamente
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de ecuaciones}
+\chapter*{Índice de ecuaciones}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}P{2.2cm}Lcc@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Número} & \textbf{Descripción} & \textbf{Ecuación} & \textbf{Página} \\
+\midrule
+Autoatención & Atención de producto escalar escalado en la arquitectura Transformer & (\ref{eq:autoatencion}) & \pageref{eq:autoatencion} \\
+LoRA & Descomposición de bajo rango de la actualización de pesos & (\ref{eq:descomposicion_lora}) & \pageref{eq:descomposicion_lora} \\
+Aceptabilidad & Proporción de respuestas aceptables por condición & (\ref{eq:proporcion_aceptabilidad}) & \pageref{eq:proporcion_aceptabilidad} \\
+Efecto & Diferencia pareada entre proporciones de aceptabilidad & (\ref{eq:efecto_adaptacion}) & \pageref{eq:efecto_adaptacion} \\
+Tamaño de muestra & Tamaño aproximado para la prueba de McNemar según pares discordantes & (\ref{eq:tamano-mcnemar}) & \pageref{eq:tamano-mcnemar} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Índice de anexos
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice de apéndices (anexos)}
+\chapter*{Índice de apéndices (anexos)}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}P{2.0cm}Lc@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Anexo} & \textbf{Contenido} & \textbf{Página} \\
+\midrule
+A & Matriz de consistencia alineada con problemas, objetivos, hipótesis y método & \pageref{anexo:matriz_consistencia} \\
+B & Ficha vacía para registrar condiciones y salidas de cada corrida & \pageref{anexo:ficha_tecnica} \\
+C & Rúbrica para valorar las respuestas breves en quechua sureño & \pageref{anexo:revision_linguistica} \\
+D & Plantilla de registro del corpus y de sus particiones & \pageref{anexo:banco_consultas} \\
+E & Plantilla de registro de búsqueda bibliográfica & \pageref{anexo:registro_busqueda} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Abreviaturas empleadas en el plan, con las páginas donde se usan
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Listado de abreviaturas}
+\chapter*{Listado de abreviaturas}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}P{2.3cm}LP{3.0cm}@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Abreviatura} & \textbf{Significado} & \textbf{Páginas} \\
+\midrule
+\hypertarget{abr:API}{\textbf{API}} & Interfaz de programación de aplicaciones. & \pgAPI \\
+\hypertarget{abr:BF16}{\textbf{BF16}} & Formato de punto flotante de 16 bits con exponente extendido (bfloat16). & \pgBFdieciseis \\
+\hypertarget{abr:CUDA}{\textbf{CUDA}} & Arquitectura unificada de dispositivos de cómputo de NVIDIA. & \pgCUDA \\
+\hypertarget{abr:FP16}{\textbf{FP16}} & Formato de punto flotante de 16 bits. & \pgFPdieciseis \\
+\hypertarget{abr:GPU}{\textbf{GPU}} & \textit{Graphics Processing Unit}; unidad de procesamiento gráfico. & \pgGPU \\
+\hypertarget{abr:LoRA}{\textbf{LoRA}} & \textit{Low-Rank Adaptation}; adaptación de bajo rango. & \pgLoRA \\
+\hypertarget{abr:NF4}{\textbf{NF4}} & \textit{4-bit NormalFloat}; formato de cuantización de cuatro bits utilizado en la configuración piloto propuesta. & \pgNFcuatro \\
+\hypertarget{abr:NLLB}{\textbf{NLLB}} & \textit{No Language Left Behind}; familia de modelos de traducción. & \pgNLLB \\
+\hypertarget{abr:OCR}{\textbf{OCR}} & Reconocimiento óptico de caracteres. & \pgOCR \\
+\hypertarget{abr:PEFT}{\textbf{PEFT}} & Ajuste fino eficiente en parámetros. & \pgPEFT \\
+\hypertarget{abr:PLN}{\textbf{PLN}} & Procesamiento del lenguaje natural. & \pgPLN \\
+\hypertarget{abr:QLoRA}{\textbf{QLoRA}} & \textit{Quantized Low-Rank Adaptation}; adaptación de bajo rango sobre un modelo base cuantizado. & \pgQLoRA \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Símbolos que aparecen en las ecuaciones y el análisis, con sus páginas de uso
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Listado de símbolos}
+\chapter*{Listado de símbolos}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}P{3.0cm}LP{2.4cm}@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Símbolo} & \textbf{Definición} & \textbf{Páginas} \\
+\midrule
+$Q$, $K$, $V$ & Representaciones de consulta, clave y valor en el mecanismo de atención. & \pgQKV \\
+$d_k$ & Dimensión de las representaciones de clave; factor de escala en la autoatención. & \pgDK \\
+$W_0$ & Matriz de pesos preentrenada que permanece congelada durante la adaptación LoRA. & \pgWcero \\
+$\Delta W$ & Actualización de los pesos representada mediante matrices de bajo rango. & \pgDW \\
+$A$, $B$ & Matrices entrenables que parametrizan la actualización de bajo rango. & \pgAB \\
+$r$ & Rango de las matrices $A$ y $B$. & \pgRango \\
+$\alpha$ & Factor de escala de la actualización LoRA. & \pgAlfa \\
+$c$ & Condición evaluada: A (modelo cuantizado sin adaptador) o B (con adaptador QLoRA). & \pgCond \\
+$N_c$ & Número de preguntas de prueba evaluadas en la condición $c$ para una variedad. & \pgNc \\
+$n_{\mathrm{aceptables},c}$ & Número de respuestas aceptables en la condición $c$. & \pgNacep \\
+$\widehat{p}_c$ & Proporción estimada de respuestas aceptables en la condición $c$. & \pgPhat \\
+$\widehat{\Delta p}$ & Diferencia entre las proporciones de respuestas aceptables de la condición B (QLoRA) y de la condición A (sin adaptador). & \pgDp \\
+$p_{01}$, $p_{10}$ & Probabilidades de pares discordantes: solo la condición B es aceptable ($p_{01}$) o solo la A ($p_{10}$). & \pgPdisc \\
+$n_{01}$, $n_{10}$ & Número observado de pares discordantes en cada sentido. & \pgNdisc \\
+$g$ & Grupo semántico de preguntas equivalentes, unidad de agrupamiento en el análisis inferencial. & \pgGrupoSim \\
+$H_0$, $H_1$ & Hipótesis nula y alternativa de la comparación principal. & \pgHip \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% Glosario (solo términos técnicos que no figuran en las abreviaturas)
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Glosario de términos}
+\chapter*{Glosario de términos}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{@{}P{3.9cm}LP{2.8cm}@{}}
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Término} & \textbf{Definición} & \textbf{Páginas} \\
+\midrule
+\textbf{Aceptabilidad global} & Clasificación binaria de una respuesta derivada de los umbrales definidos para pertinencia, corrección lingüística y adecuación a la variedad. & \pgAcept \\
+\textbf{Evaluación ciega} & Procedimiento en que quienes califican no conocen si cada respuesta proviene de la condición A o de la B. & \pgCiega \\
+\textbf{Grupo semántico} & Conjunto de preguntas equivalentes o estrechamente relacionadas que debe conservarse en una sola partición para reducir contaminación. & \pgGrupo \\
+\textbf{Modelo de lenguaje compacto} & Modelo definido operacionalmente para esta propuesta como uno con menos de mil millones de parámetros. & \pgCompacto \\
+\textbf{Variedad lingüística} & Forma lingüística identificada y delimitada en los datos; esta propuesta distingue quechua chanka y quechua collao. & \pgVariedad \\
+\bottomrule
+\end{tabularx}
+\end{table}

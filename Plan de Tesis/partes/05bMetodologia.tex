@@ -1,0 +1,542 @@
+\chapter{Metodología de la investigación}\label{metodologuxeda}
+
+\section{Enfoque, tipo y diseño de investigación}\label{enfoque-tipo-diseno-investigacion}
+
+\subsection{Enfoque de investigación}\label{enfoque-de-investigaciuxf3n}
+
+La investigación tendrá un enfoque cuantitativo.
+
+Se compararán resultados medibles de un sistema computacional y se utilizarán valoraciones humanas estructuradas para establecer indicadores de calidad.
+
+La revisión lingüística será necesaria para obtener mediciones válidas, pero no convertirá automáticamente la investigación en un estudio de enfoque mixto.
+
+\subsection{Tipo de investigación}\label{tipo-de-investigaciuxf3n}
+
+La investigación será \textbf{aplicada}. Su finalidad no es ampliar la teoría sobre el aprendizaje automático, sino resolver una necesidad práctica concreta: disponer de evidencia para decidir si adaptar mediante \hyperlink{abr:QLoRA}{QLoRA} un modelo de lenguaje compacto es una opción adecuada para generar respuestas breves a preguntas cotidianas en quechua sureño. El conocimiento obtenido se utilizará para esa decisión y para orientar el desarrollo posterior de tecnologías en esta lengua, con sus límites declarados.
+
+Esta clasificación se sustenta en la finalidad del estudio y en el uso previsto de sus resultados, y no en el lugar donde se recogen los datos. Responde al problema formulado, que pregunta en qué medida una intervención sobre el modelo modifica la calidad de sus respuestas, y es compatible con los tres objetivos específicos: construir el instrumento de evaluación, aplicar la intervención y evaluar su efecto.
+% PENDIENTE: fundamentar el tipo con la fuente metodológica indicada por la facultad o el manual de investigación de la UNSAAC.
+
+\subsection{Nivel o alcance de investigación}\label{alcance-de-investigaciuxf3n}
+
+El nivel será \textbf{explicativo}, con una interpretación causal limitada a la intervención realizada. Se determinará en qué medida cambia la calidad de las respuestas cuando la única modificación controlada es la adaptación del modelo mediante \hyperlink{abr:QLoRA}{QLoRA}, manteniendo iguales el modelo base y su representación cuantizada, las preguntas de prueba, las instrucciones y los parámetros de generación. El estudio no es solamente descriptivo, porque compara dos condiciones para atribuir la diferencia observada a esa intervención.
+
+No se pretende generalizar el resultado a todos los modelos compactos ni demostrar que \hyperlink{abr:QLoRA}{QLoRA} supera a otras técnicas de ajuste fino.
+
+\subsection{Diseño de investigación}\label{diseuxf1o-de-investigaciuxf3n}
+
+Se utilizará un \textbf{diseño experimental computacional de comparación pareada}, con un único modelo base y dos condiciones.
+
+El experimento utilizará el mismo modelo base y la misma representación cuantizada en ambas condiciones principales. En la condición A, el modelo cuantizado se utilizará sin el adaptador entrenado; en la condición B, se activará el adaptador obtenido mediante \hyperlink{abr:QLoRA}{QLoRA}. De esta manera, la diferencia principal se atribuirá al proceso de adaptación y no a una comparación entre representaciones numéricas distintas \parencite{Dettmers2023,Li2024LoftQ}. Formalmente, $A=Q(W_0)$ y $B=Q(W_0)+\Delta W$.
+
+Se preespecifica una condición secundaria A+: el mismo modelo cuantizado, sin adaptador y sin entrenamiento adicional, al que se le incluyen en la instrucción ejemplos de pares pregunta--respuesta tomados únicamente de la partición de entrenamiento (con la misma plantilla, los mismos parámetros de generación y las mismas preguntas de prueba). Su fin es estimar si indicar ejemplos al modelo basta para obtener respuestas aceptables, frente a adaptarlo. Dado que se espera una aceptabilidad muy baja en la condición A, la comparación B frente a A+ se interpretará como análisis descriptivo y no sustituirá al contraste principal A frente a B; si la aceptabilidad de A fuera cercana a cero, se informará explícitamente y se interpretará $\widehat{\Delta p}$ como el paso desde un modelo que no responde en la lengua, no como una mejora marginal.
+
+Si los recursos computacionales lo permiten, se incorporará además una condición del modelo en \hyperlink{abr:FP16}{FP16} sin adaptación, únicamente para estimar de forma descriptiva el efecto asociado a la cuantización. Se usará FP16 y no \hyperlink{abr:BF16}{BF16} porque el equipo de referencia (Sección~\ref{factibilidad-hardware-referencia}) tiene una \hyperlink{abr:GPU}{GPU} de arquitectura Pascal sin soporte nativo de BF16. Ninguna de estas condiciones secundarias formará parte del contraste principal.
+
+Las mismas preguntas de prueba serán utilizadas en ambas condiciones.
+
+No se aplicará aleatorización de participantes a grupos de tratamiento, puesto que las unidades experimentales son entradas lingüísticas procesadas por un sistema computacional.
+
+La aleatorización se utilizará para ocultar el origen de las respuestas durante su evaluación humana.
+
+El estudio estimará el efecto de la adaptación sobre este modelo y corpus específicos. Una sola ejecución de entrenamiento no permitirá estimar completamente la variabilidad asociada a diferentes semillas de entrenamiento.
+
+\input{partes/05VariablesOperacionalizacion}
+
+\section{Unidades de análisis y selección de consultas}\label{unidades-analisis-seleccion-consultas}
+
+\subsection{Unidad de análisis}\label{unidad-de-anuxe1lisis}
+
+La unidad principal de análisis será una pregunta de prueba y el par de respuestas producido para ella:
+
+\begin{itemize}
+\tightlist
+\item
+  Respuesta de la condición A (modelo cuantizado sin adaptador).
+\item
+  Respuesta de la condición B (con adaptador \hyperlink{abr:QLoRA}{QLoRA}).
+\end{itemize}
+
+Las puntuaciones emitidas por distintos evaluadores para una misma respuesta no serán tratadas como unidades independientes.
+
+\subsection{Población y muestra}\label{poblaciuxf3n-y-muestra}
+
+\subsubsection{Población de referencia}\label{poblaciuxf3n-de-referencia}
+
+La población conceptual estará formada por preguntas cotidianas de un solo turno, formuladas en quechua chanka o collao, cuya respuesta pueda expresarse brevemente y evaluarse sin recurrir a información externa.
+
+No existe un listado exhaustivo de esta población.
+
+\subsubsection{Muestreo}\label{muestreo}
+
+Se empleará un muestreo intencional, estratificado por variedad y dominio temático.
+
+Las conclusiones tendrán alcance limitado a la muestra y a las condiciones lingüísticas estudiadas.
+
+\subsubsection{Tamaño propuesto del corpus}\label{tamauxf1o-propuesto-del-corpus}
+
+Se distinguen dos magnitudes: el \emph{corpus de entrenamiento}, necesario para adaptar el modelo, y la \emph{muestra estadística de evaluación}, que es el conjunto de prueba con el que se contrastan las condiciones. Se mantiene como presupuesto preliminar una meta inicial de \textbf{680 pares de pregunta y respuesta validados}; la Tabla~\ref{tab:tamano-corpus} presenta su distribución propuesta por partición y variedad. El tamaño final del conjunto de prueba no se fijará por esta cifra, sino mediante el cálculo descrito más abajo.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Distribución propuesta de pares de pregunta y respuesta}
+\label{tab:tamano-corpus}
+\begin{tabularx}{0.78\textwidth}{@{}Lrrr@{}}
+\toprule
+\textbf{Partición} & \textbf{Chanka} & \textbf{Collao} & \textbf{Total} \\
+\midrule
+Piloto & 20 & 20 & 40 \\
+Entrenamiento & 200 & 200 & 400 \\
+Validación & 40 & 40 & 80 \\
+Prueba final & 80 & 80 & 160 \\
+\textbf{Total} & \textbf{340} & \textbf{340} & \textbf{680} \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Son metas de diseño; el piloto y la estimación de precisión o potencia determinarán el tamaño final. Las preguntas piloto se mantendrán separadas de las particiones de entrenamiento, validación y prueba.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\textbf{Estas cantidades son metas de diseño y no representan datos que ya se hayan obtenido.}
+
+La cantidad definitiva de preguntas de prueba deberá justificarse mediante una estimación de precisión o potencia estadística, utilizando información del piloto y una diferencia mínima de interés definida antes de la evaluación final.
+
+La prueba de McNemar depende fundamentalmente de los pares discordantes, y no solo del número total de preguntas \parencite{Lachin1992}. Sean $p_{01}=P(A=0,B=1)$ y $p_{10}=P(A=1,B=0)$, con $d=|p_{01}-p_{10}|$ y $f=p_{01}+p_{10}$. Una aproximación habitual para planificar diseños pareados es:
+\begin{equation}
+n=\frac{\left(z_{1-\alpha/2}\sqrt{f}+z_{1-\beta}\sqrt{f-d^{2}}\right)^{2}}{d^{2}}.
+\label{eq:tamano-mcnemar}
+\end{equation}
+Con $\alpha=0{,}05$ bilateral y potencia de 80\,\%, la Tabla~\ref{tab:potencia-mcnemar} muestra escenarios ilustrativos; no son estimaciones del estudio, pues los valores reales de discordancia provendrán del piloto.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Tamaño aproximado de muestra para la prueba de McNemar según supuestos ilustrativos}
+\label{tab:potencia-mcnemar}
+\begin{tabularx}{0.85\textwidth}{@{}Lrrr@{}}
+\toprule
+\textbf{Supuesto} & \textbf{Diferencia neta} & \textbf{Discordancia total} & \textbf{$n$ aprox.} \\
+\midrule
+$p_{01}=0{,}25$; $p_{10}=0{,}10$ & 15 pp & 35\,\% & 120 \\
+Diferencia de 10 pp & 10 pp & 30\,\% & 234 \\
+Diferencia de 5 pp & 5 pp & 25\,\% & 783 \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Cálculo propio con la Ecuación~\ref{eq:tamano-mcnemar}. pp = puntos porcentuales.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+La Ecuación~\ref{eq:tamano-mcnemar} es solo una referencia orientativa, porque supone observaciones independientes. El tamaño final de la prueba lo determinará una \emph{simulación que incorpore la estructura agrupada} (grupos semánticos con observaciones en chanka y collao) y la correlación intragrupo, bajo varios escenarios de discordancia, con el contraste principal descrito en la Sección~\ref{plan-de-anuxe1lisis-de-datos}. Antes de observar el conjunto final se fijará una \emph{diferencia mínima de interés}, por ejemplo de 10 o 15 puntos porcentuales de aceptabilidad; esto no anticipa el resultado, sino qué magnitud sería científicamente relevante.
+
+Con 20 preguntas por variedad, el piloto produce estimaciones muy inestables de $p_{01}$, $p_{10}$ y $f$, por lo que sus discordancias se usarán solo como un escenario dentro de un rango plausible, y se adoptará el tamaño suficiente en el escenario más exigente que sea viable. Con 80 preguntas por variedad solo se detectarían efectos relativamente grandes; 160 preguntas pueden bastar para un contraste global de unos 15 puntos porcentuales, pero no para análisis separados de chanka y collao. Si se desea afirmar un efecto en cada variedad, la potencia se calculará por variedad. Si el tamaño necesario excede las metas de la Tabla~\ref{tab:tamano-corpus}, se ampliará el corpus de prueba y se actualizará esa distribución; si no es alcanzable, el contraste se declarará exploratorio.
+
+\section{Recursos lingüísticos y procedencia de datos}\label{recursos-linguxfcuxedsticos-y-procedencia-de-datos}
+
+La Tabla~\ref{tab:recursos-linguisticos} resume las fuentes que se auditarán, su posible función y las restricciones que deben comprobarse antes de utilizarlas.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Recursos lingüísticos que se auditarán antes de su uso}
+\label{tab:recursos-linguisticos}
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}P{2.4cm}L P{2.8cm}@{}}
+\toprule
+\textbf{Recurso} & \textbf{Tipo de datos} & \textbf{Utilización prevista} & \textbf{Limitación} \\
+\midrule
+AmericasNLP 2025 \parencite{AsilloCongora2025} & Textos paralelos quechua--español & Apoyo lingüístico y revisión de vocabulario & No es un corpus de preguntas y respuestas. \\
+Manual de escritura quechua sureño \parencite{MINEDU2021} & Material normativo & Criterios de escritura & No constituye un conjunto de entrenamiento. \\
+Corpus Collao--español \parencite{Orcotoma2025} & Corpus paralelo preparado mediante reconocimiento óptico de caracteres (\hyperlink{abr:OCR}{OCR}\label{primera:OCR}) & Posible apoyo lingüístico & Disponibilidad, licencia e idoneidad por comprobar. \\
+Ejemplos elaborados y revisados para el estudio & Preguntas y respuestas monolingües & Entrenamiento, validación y evaluación & Deben crearse y validarse; todavía no son datos obtenidos. \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} No se tratarán automáticamente pares de traducción como ejemplos de generación de respuestas. Las fuentes se incorporarán solo después de verificar procedencia, variedad, licencia y compatibilidad con los objetivos.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+El corpus definitivo estará compuesto por ejemplos con procedencia documentada y validación lingüística. El diagnóstico preliminar de las fuentes públicas (Apéndice~\ref{anexo:diagnostico_datos}) confirma que ninguna contiene preguntas cotidianas validadas en chanka o collao, por lo que solo se emplearán como apoyo lingüístico.
+
+No se incorporarán automáticamente pares de traducción ni transcripciones de voz como si fueran ejemplos listos de entrenamiento para generación de respuestas.
+
+\section{Construcción del corpus}\label{construcciuxf3n-del-corpus}
+
+\subsection{Definición de dominios}\label{definiciuxf3n-de-dominios}
+
+Se establecerán inicialmente cinco dominios:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Saludos y relaciones sociales.
+\item
+  Actividades cotidianas.
+\item
+  Familia y convivencia.
+\item
+  Alimentos y actividades domésticas.
+\item
+  Situaciones comunes de la comunidad.
+\end{enumerate}
+
+Se excluirán preguntas cuya respuesta dependa de información privada, de hechos actuales o de conocimientos especializados.
+
+\subsection{Elaboración de ejemplos}\label{elaboraciuxf3n-de-ejemplos}
+
+Cada ejemplo contendrá:
+
+\begin{itemize}
+\tightlist
+\item
+  Identificador.
+\item
+  Pregunta.
+\item
+  Respuesta validada.
+\item
+  Variedad lingüística.
+\item
+  Dominio.
+\item
+  Intención comunicativa.
+\item
+  Fuente y procedencia (nativa, traducida o sintética).
+\item
+  Autor o responsable de revisión.
+\item
+  Estado de validación.
+\item
+  Grupo semántico.
+\item
+  Partición del corpus.
+  \item
+  Versión del corpus.
+\end{itemize}
+
+Se registrará la procedencia de cada ejemplo como nativa, traducida o sintética, pues la literatura muestra que los datos traducidos pueden introducir artefactos lingüísticos y culturales y que los textos escritos originalmente en la lengua son mejores puntos de partida \parencite{Koksal2025,Chen2024}. La validación será independiente de quien elaboró cada ejemplo y se versionará el corpus tras cada cambio.
+
+Las preguntas deberán presentar diversidad de estructuras y situaciones, evitando que el corpus se reduzca a repeticiones de una misma plantilla.
+
+\subsection{Validación lingüística}\label{validaciuxf3n-linguxfcuxedstica}
+
+Los ejemplos serán revisados por hablantes competentes en la variedad correspondiente.
+
+La revisión verificará:
+
+\begin{itemize}
+\tightlist
+\item
+  Comprensibilidad.
+\item
+  Pertinencia de la respuesta.
+\item
+  Corrección lingüística.
+\item
+  Adecuación a la variedad.
+\item
+  Ausencia de ambigüedad no controlada.
+\end{itemize}
+
+Se documentarán las correcciones y exclusiones.
+
+\subsection{Prevención de contaminación}\label{prevenciuxf3n-de-contaminaciuxf3n}
+
+La separación entre entrenamiento, validación y prueba se realizará por grupos semánticos. Un \emph{grupo semántico} reúne todas las preguntas, en una o en ambas variedades, que solicitan la misma información o responden a la misma intención comunicativa, incluidas las paráfrasis cercanas y las versiones chanka y collao de una misma pregunta. Quien elabora el ejemplo propone el grupo; un revisor lingüístico independiente lo valida antes de particionar, los desacuerdos se resuelven por consenso documentado y la asignación se congela y se versiona con el corpus.
+
+Preguntas equivalentes, paráfrasis cercanas o versiones de una misma pregunta en distintas variedades no podrán distribuirse entre entrenamiento y prueba.
+
+Cuando un mismo grupo semántico aparezca en chanka y en collao dentro del conjunto de prueba, las observaciones no serán independientes. Por ello, el grupo semántico se tratará como unidad de agrupamiento: el análisis global se acompañará de una estimación que tenga en cuenta esa dependencia (por ejemplo, con errores estándar agrupados por grupo semántico o remuestreo por grupo), y se informará la comparación sin agrupar solo como referencia.
+
+Se utilizarán procedimientos de detección de duplicados, incluida la deduplicación semántica, y revisión manual.
+
+Las preguntas de prueba no se emplearán para seleccionar hiperparámetros ni modificar la rúbrica.
+
+\subsection{Gestión de licencias}\label{gestiuxf3n-de-licencias}
+
+Antes de utilizar cada recurso se documentará su licencia, procedencia, restricciones de redistribución y posibles datos personales.
+
+Los ejemplos elaborados por participantes se utilizarán con autorización expresa.
+
+Los materiales que no permitan redistribución no se publicarán como parte del corpus abierto.
+
+\section{Modelo y entorno tecnológico}\label{modelo-y-entorno-tecnoluxf3gico}
+
+\subsection{Selección del modelo compacto}\label{modelo-candidato}
+
+El modelo definitivo se elegirá mediante un piloto técnico previo a congelar el protocolo, entre dos candidatos con menos de mil millones de parámetros: Qwen2.5-0.5B-Instruct, con aproximadamente 490 millones de parámetros \parencite{Qwen25Report2024,QwenCard2024}, y Qwen3-0.6B \parencite{Yang2025Qwen3,Qwen3Card2025}. Se elegirá \emph{un solo} modelo para el experimento; el otro candidato solo participa en el piloto.
+
+Qwen3-0.6B pertenece a una generación posterior y su documentación declara una cobertura multilingüe más amplia, pero esa declaración no equivale a evidencia de calidad en chanka o collao, por lo que no se presupone su superioridad. La regla es jerárquica y no una suma de puntajes, y se aplica en el orden de la Tabla~\ref{tab:seleccion-modelo}.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Reglas preespecificadas para seleccionar el modelo compacto}
+\label{tab:seleccion-modelo}
+\begin{tabularx}{\textwidth}{@{}P{0.5cm}P{3.3cm}P{5.2cm}L@{}}
+\toprule
+\textbf{N.°} & \textbf{Criterio} & \textbf{Regla preespecificada} & \textbf{Decisión} \\
+\midrule
+1 & Licencia y tamaño & Debe permitir adaptación y reproducibilidad, y tener menos de mil millones de parámetros & Excluye al candidato que no cumpla \\
+2 & Entrenamiento viable & Ciclo de entrenamiento \hyperlink{abr:QLoRA}{QLoRA} sin error, con memoria pico dentro del hardware disponible & Excluye al candidato que falle \\
+3 & Tokenización & Mediana de tokens por carácter en el corpus piloto, para chanka y para collao & Se prefiere la menor fragmentación, si la diferencia supera el umbral fijado antes del piloto \\
+4 & Funcionamiento básico & Porcentaje de salidas en quechua, sin corte ni repetición, en las preguntas del piloto & Se prefiere el mayor porcentaje, con el mismo criterio para ambos \\
+5 & Memoria y latencia & Memoria pico y mediana de latencia por respuesta & Desempate: menor memoria; la latencia es secundaria \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Los valores de cada candidato se medirán en el piloto; no se presentan resultados. El conjunto de prueba final nunca se usa para la selección. En Qwen3-0.6B se registrará si el modo de razonamiento (\emph{thinking}) está desactivado, condición obligatoria para obtener respuestas sin razonamiento visible.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Si ambos candidatos quedan prácticamente empatados tras los criterios 1 a 4, se elegirá el de menor consumo de memoria. No se presupone superioridad de ninguno de los candidatos en chanka o collao.
+
+Se registrará la revisión exacta del modelo descargado y de su tokenizador para garantizar reproducibilidad.
+
+\subsection{Evaluación preliminar de tokenización}\label{evaluaciuxf3n-preliminar-de-tokenizaciuxf3n}
+
+Antes de elegir el modelo y de realizar el ajuste fino se estudiará el comportamiento del tokenizador de cada candidato sobre ejemplos de ambas variedades, porque la tokenización puede afectar la adaptación en lenguas de pocos recursos \parencite{KumarDusek2026}.
+
+Se registrarán:
+
+\begin{itemize}
+\tightlist
+\item
+  Número de tokens por pregunta y por respuesta.
+\item
+  Relación entre tokens y caracteres.
+\item
+  Fragmentación por morfema y fragmentaciones excesivas.
+\item
+  Diferencias entre chanka y collao.
+\item
+  Errores de codificación o representación.
+\end{itemize}
+
+Esta evaluación no demostrará comprensión lingüística, pero permitirá identificar dificultades técnicas relevantes.
+
+\subsection{Técnica de adaptación}\label{tuxe9cnica-de-adaptaciuxf3n}
+
+Se empleará \hyperlink{abr:QLoRA}{QLoRA} como única técnica de ajuste fino \parencite{Dettmers2023}.
+
+El entrenamiento será supervisado, utilizando preguntas como entradas y respuestas validadas como salidas.
+
+Se aplicará la plantilla de conversación correspondiente al modelo seleccionado.
+
+La función de pérdida se calculará sobre los tokens de la respuesta, según las capacidades de la implementación utilizada.
+
+\section{Parámetros iniciales de entrenamiento}\label{paruxe1metros-iniciales-de-entrenamiento}
+
+La Tabla~\ref{tab:parametros-qlora} reúne los valores de configuración inicial propuestos para el piloto; no constituyen resultados experimentales.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Configuración inicial propuesta para el piloto de QLoRA}
+\label{tab:parametros-qlora}
+\begin{tabularx}{0.9\textwidth}{@{}P{5.1cm}L@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor inicial propuesto} \\
+\midrule
+Modelo & Qwen2.5-0.5B-Instruct o Qwen3-0.6B, según el piloto de selección \\
+Cuantización y tipo & 4 bits; \hyperlink{abr:NF4}{NF4}; doble cuantización y tipo de cómputo (\emph{compute dtype}) registrados \\
+Rango \hyperlink{abr:LoRA}{LoRA} ($r$) y escala ($\alpha$) & 8 y 16 \\
+Dropout & 0,05 \\
+Módulos iniciales & Punto de partida: \texttt{q\_proj} y \texttt{v\_proj}; se probará en validación un conjunto mayor de módulos \\
+Micro-lote y acumulación de gradientes & 1 y 8 \\
+Longitud máxima de secuencia & 256 tokens \\
+Épocas máximas & 3 \\
+Tasa de aprendizaje inicial & $2 \times 10^{-4}$ \\
+Semilla & Fijada y registrada \\
+Selección del modelo final & Pérdida y evaluación en validación \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Los valores son puntos de partida y no se afirma que $r=8$ y $\alpha=16$ sean óptimos; se congelarán tras la validación. No son resultados confirmados. Se ajustarán durante el piloto y se documentarán antes de evaluar el conjunto de prueba.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Se utilizarán técnicas de ahorro de memoria compatibles con el hardware, como \emph{gradient checkpointing} y optimizadores de menor consumo, cuando estén disponibles.
+
+La configuración de \hyperlink{abr:LoRA}{LoRA} afecta la capacidad y el costo, por lo que los módulos adaptados, el rango, $\alpha$, el dropout, \hyperlink{abr:NF4}{NF4} y el tipo de cómputo se documentarán junto con el resto de parámetros. Los valores definitivos deberán quedar registrados después del piloto.
+
+Para reproducibilidad se registrará además el modelo y su revisión exacta, el tokenizador, el \emph{commit} o \emph{hash} del código, las versiones de \texttt{bitsandbytes}, Transformers, ajuste fino eficiente en parámetros (\hyperlink{abr:PEFT}{PEFT}\label{primera:PEFT}), PyTorch y arquitectura unificada de dispositivos de cómputo (\hyperlink{abr:CUDA}{CUDA}\label{primera:CUDA}), la semilla, el tamaño de lote efectivo, el programador de la tasa de aprendizaje, el criterio de detención temprana y la memoria pico de la unidad de procesamiento gráfico (\hyperlink{abr:GPU}{GPU}).
+
+No se utilizará el conjunto de prueba para modificar esta configuración.
+
+\section{Condiciones de generación}\label{condiciones-de-generaciuxf3n}
+
+Para evitar que las diferencias se deban a configuraciones distintas, la Tabla~\ref{tab:condiciones-generacion} recoge los parámetros que se mantendrán iguales en ambas condiciones.
+
+\begin{table}[H]
+\centering
+\caption{Condiciones controladas de generación}
+\label{tab:condiciones-generacion}
+\begin{tabularx}{0.9\textwidth}{@{}P{5.0cm}L@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Configuración propuesta} \\
+\midrule
+Plantilla de instrucciones & Idéntica en ambas condiciones \\
+Preguntas de prueba & Las mismas para la condición A y la B \\
+Representación cuantizada del modelo base & La misma en ambas condiciones \\
+Decodificación y muestreo & Decodificación determinista; muestreo desactivado (temperatura y \emph{top-p} no aplican) \\
+Semilla & Fijada y registrada cuando aplique \\
+Máximo de tokens nuevos y tokens de parada & 64; los mismos en ambas condiciones \\
+Modo de razonamiento (\emph{thinking}) y plantilla de chat & Desactivado si el modelo lo admite; la misma plantilla en ambas condiciones \\
+Historial conversacional & Ninguno \\
+Recuperación documental & No se utilizará \\
+Ejemplos dentro del prompt de prueba & Ninguno \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+La instrucción indicará la variedad solicitada y pedirá una respuesta breve en quechua.
+
+Se utilizará la misma estructura de instrucción en ambas condiciones.
+
+Se conservarán las respuestas originales, incluidas aquellas que contengan errores, texto en español o ausencia de respuesta.
+
+\section{Prueba piloto de factibilidad}\label{prueba-piloto-de-factibilidad}
+
+Antes del experimento definitivo se realizará un piloto de factibilidad con 40 preguntas, 20 por variedad. Es adecuado para comprobar los aspectos siguientes, pero débil para estimar discordancias; el uso de sus resultados en el cálculo del tamaño muestral se describe en la Sección~\ref{tamauxf1o-propuesto-del-corpus}.
+
+Se comprobarán tres aspectos.
+
+\subsection{Factibilidad lingüística}\label{factibilidad-linguxfcuxedstica}
+
+Se verificará que las preguntas puedan ser interpretadas y evaluadas de manera consistente por hablantes competentes.
+
+\subsection{Factibilidad computacional}\label{factibilidad-computacional}
+
+Se comprobará que el modelo pueda cargarse, generar respuestas y ejecutar un ciclo breve de entrenamiento.
+
+Se registrará el consumo máximo de memoria.
+
+No se asumirá que una \hyperlink{abr:GPU}{GPU} de 4 GB es suficiente sin medición.
+
+Para estimar las discordancias $p_{01}$ y $p_{10}$ del piloto es necesario comparar las respuestas del modelo sin adaptador con las de un adaptador ya entrenado. Por ello se distinguirá un \emph{entrenamiento preliminar} del entrenamiento definitivo. El entrenamiento preliminar se realizará con el modelo seleccionado, una parte provisional de la partición de entrenamiento y la configuración inicial de la Tabla~\ref{tab:parametros-qlora}; las 40 preguntas del piloto no se usarán para entrenar y el conjunto de prueba final no se tocará.
+
+Con el adaptador preliminar se generarán las respuestas A y B del piloto, se evaluarán con la rúbrica preliminar y se estimarán las discordancias que sustentan el recálculo del tamaño muestral. El adaptador preliminar se descartará: el entrenamiento definitivo se repetirá con la configuración congelada y la partición de entrenamiento completa.
+
+\subsection{Factibilidad de evaluación}\label{factibilidad-de-evaluaciuxf3n}
+
+Se aplicará la rúbrica preliminar y se analizarán desacuerdos entre evaluadores.
+
+La rúbrica podrá modificarse después del piloto, pero deberá quedar congelada antes de la evaluación definitiva.
+
+\subsection{Criterios de continuidad}\label{criterios-de-continuidad}
+
+La ejecución definitiva requerirá:
+
+\begin{itemize}
+\tightlist
+\item
+  Corpus suficiente y validado para las dos variedades.
+\item
+  Disponibilidad de evaluadores competentes.
+\item
+  Ausencia de contaminación entre particiones.
+\item
+  Entrenamiento técnicamente ejecutable.
+\item
+  Rúbrica comprensible y aplicable.
+\item
+  Procedimiento de evaluación aprobado antes de generar los resultados finales.
+\end{itemize}
+
+Si alguna condición no se cumple, se revisará la factibilidad y se ajustará el protocolo antes de usar la prueba final. Sin una adaptación ejecutable y una evaluación válida, no se afirmará ni se contrastará inferencialmente un efecto de \hyperlink{abr:QLoRA}{QLoRA}.
+
+\section{Instrumento y evaluación humana}\label{instrumento-y-evaluaciuxf3n-humana}
+
+Se utilizará una rúbrica analítica con tres dimensiones: pertinencia, corrección lingüística y adecuación a la variedad. Cada dimensión se puntuará en una escala ordinal de 0 a 2, con descriptores conductuales para distinguir una respuesta insuficiente, parcialmente adecuada y adecuada. La regla para clasificar la aceptabilidad global se presenta en la Sección~\ref{criterio-de-aceptabilidad-global}.
+
+Cada respuesta será calificada de forma independiente por tres hablantes competentes de la variedad correspondiente cuando la disponibilidad lo permita, y como mínimo por dos. Antes de la evaluación final, los evaluadores chanka y collao revisarán los descriptores de la rúbrica con ejemplos del piloto, recibirán instrucciones y una guía comunes y, en su caso, una cualificación previa; después, la rúbrica se congelará.
+
+La evaluación será ciega respecto de la condición experimental: el evaluador no conocerá si una respuesta proviene de A o de B ni qué modelo se utilizó. La correspondencia entre identificadores neutrales y condiciones la custodiará una persona del equipo que no participe en la calificación, y no se entregará a los evaluadores ni al adjudicador hasta cerrar las etiquetas.
+
+Las respuestas se presentarán en orden aleatorio y las dos de una misma pregunta no aparecerán de forma contigua, para que cada salida se juzgue contra la rúbrica y no mediante una comparación implícita A/B. Los criterios, la formación de evaluadores y la presentación ciega se documentarán \parencite{VanDerLee2019,Amidei2019,Khashabi2022GENIE,Elangovan2024,Mei2026}.
+
+Cada evaluador producirá sus puntuaciones ordinales y una etiqueta individual de aceptabilidad aplicando la regla predefinida de la Sección~\ref{criterio-de-aceptabilidad-global}. Se conservarán todas las puntuaciones individuales y la concordancia se calculará sobre las valoraciones independientes, antes de cualquier procedimiento de resolución.
+
+La etiqueta binaria primaria de la respuesta será la decisión mayoritaria de los tres evaluadores. Un adjudicador adicional (uno por variedad como mínimo, que no haya calificado esa respuesta y desconozca la condición y las puntuaciones de los demás) se utilizará solamente cuando falte una valoración válida, cuando excepcionalmente se cuente con un número par de evaluadores y exista empate, o cuando se requiera analizar cualitativamente un desacuerdo; su intervención no sustituirá sistemáticamente la mayoría del panel inicial.
+
+Si solo se dispone de dos evaluadores en una variedad, los desacuerdos se resolverán con el adjudicador y se declarará esa limitación. Las dimensiones ordinales no se adjudican: para los análisis secundarios se usará la mediana de las puntuaciones independientes en cada dimensión. Todos los casos adjudicados y sus motivos se registrarán. Los hablantes no serán sustituidos por un modelo de lenguaje como evaluador \parencite{Hada2024,FuLiu2025,Dogruoz2026}. La disponibilidad de evaluadores y del adjudicador deberá confirmarse en el piloto.
+
+\section{Procedimiento de investigación}\label{procedimiento-de-investigaciuxf3n}
+
+El procedimiento se ejecutará en este orden:
+
+\begin{enumerate}
+\item Auditar las fuentes lingüísticas y registrar procedencia (nativa, traducida o sintética), licencia, restricciones de uso y variedad antes de incorporar cualquier material.
+\item Elaborar y revisar los pares de pregunta y respuesta; etiquetar variedad, dominio y grupo semántico, y separar los conjuntos evitando que paráfrasis o preguntas equivalentes queden en particiones diferentes.
+\item Mantener el piloto separado. Aplicarlo para comprobar factibilidad lingüística, técnica y de evaluación, y para seleccionar formalmente el modelo compacto entre Qwen2.5-0.5B-Instruct y Qwen3-0.6B con las reglas de la Tabla~\ref{tab:seleccion-modelo}, sin usar el conjunto de prueba y antes del entrenamiento preliminar; realizar un entrenamiento \hyperlink{abr:QLoRA}{QLoRA} preliminar con una parte de la partición de entrenamiento, generar las respuestas A y B del piloto con ese adaptador provisional y recalcular el tamaño de la muestra de prueba con las discordancias observadas; ajustar y congelar la rúbrica y los parámetros.
+\item Congelar el corpus (con su versión) y blindar el conjunto de prueba antes de cualquier evaluación final, para impedir decisiones posteriores a ver las respuestas.
+\item Descartar el adaptador preliminar y entrenar el adaptador definitivo del modelo seleccionado mediante \hyperlink{abr:QLoRA}{QLoRA} solo con la partición de entrenamiento completa. Utilizar validación para seleccionar la configuración final y registrar versiones, semilla, parámetros, duración y memoria.
+\item Congelar el modelo, la representación cuantizada, las instrucciones, la decodificación y los criterios. Para cada pregunta de prueba, generar una respuesta de la condición A (modelo cuantizado con adaptador desactivado) y otra de la condición B (con adaptador \hyperlink{abr:QLoRA}{QLoRA}) bajo las mismas condiciones.
+\item Asignar identificadores neutrales, ocultar la condición, aleatorizar el orden de evaluación y recopilar las puntuaciones independientes de los evaluadores.
+\item Obtener la etiqueta binaria final con la regla única de la Sección~\ref{instrumento-y-evaluaciuxf3n-humana}, estimar concordancia y analizar los resultados pareados, en conjunto y por variedad, con el contraste principal que respeta los grupos semánticos.
+\end{enumerate}
+
+La secuencia prevista se resume en la Figura~\ref{fig:flujo-metodologico}.
+
+\begin{figure}[H]
+\caption{Flujo metodológico propuesto para comparar las respuestas de las condiciones A (sin adaptador) y B (con adaptador QLoRA).}
+\label{fig:flujo-metodologico}
+\centering
+\begin{tikzpicture}[node distance=7mm]
+\node (fuentes) [tazul,text width=0.82\textwidth,font=\small] {Auditoría de fuentes (procedencia, licencia) y elaboración de preguntas y respuestas en chanka y collao};
+\node (particiones) [tverde,text width=0.82\textwidth,font=\small,below=of fuentes] {Validación lingüística y separación por grupos semánticos: entrenamiento, validación, prueba y piloto independiente};
+\node (seleccion) [tnaranja,text width=0.82\textwidth,font=\small,below=of particiones] {Piloto técnico: selección del modelo, entrenamiento \hyperlink{abr:QLoRA}{QLoRA} preliminar, estimación de discordancias y recálculo del tamaño de prueba; congelamiento del corpus y blindaje del conjunto de prueba};
+\node (ajuste) [tnaranja,text width=0.82\textwidth,font=\small,below=of seleccion] {Entrenamiento \hyperlink{abr:QLoRA}{QLoRA} definitivo con la partición de entrenamiento; selección de configuración con validación; condición A: mismo modelo cuantizado sin adaptador};
+\node (salidas) [tazul,text width=0.82\textwidth,font=\small,below=of ajuste] {Generación pareada A/B en las mismas preguntas de prueba, con instrucciones y parámetros controlados};
+\node (evaluacion) [tmorado,text width=0.82\textwidth,font=\small,below=of salidas] {Respuestas anonimizadas y aleatorizadas; calificación independiente con rúbrica por evaluadores de la variedad};
+\node (analisis) [tcentral,text width=0.82\textwidth,font=\small,below=of evaluacion] {Etiqueta final por regla única, análisis de concordancia y contraste pareado que respeta los grupos semánticos, por variedad};
+\draw[techa] (fuentes) -- (particiones);
+\draw[techa] (particiones) -- (seleccion);
+\draw[techa] (seleccion) -- (ajuste);
+\draw[techa] (ajuste) -- (salidas);
+\draw[techa] (salidas) -- (evaluacion);
+\draw[techa] (evaluacion) -- (analisis);
+\end{tikzpicture}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright\emph{Nota.} Elaboración propia.\par}
+\end{figure}
+
+\section{Plan de análisis de datos}\label{plan-de-anuxe1lisis-de-datos}
+
+El análisis principal utilizará la etiqueta binaria de aceptabilidad obtenida con la regla de la Sección~\ref{instrumento-y-evaluaciuxf3n-humana}. El resultado primario será $\Delta p=P(\text{aceptable}\mid\text{\hyperlink{abr:QLoRA}{QLoRA}})-P(\text{aceptable}\mid\text{original})$, que se informará siempre con su intervalo de confianza del 95\,\% y su valor de $p$, y no solo con este último, que por sí solo no indica la magnitud del efecto. Se calcularán además las proporciones de respuestas aceptables en cada condición, globalmente y por variedad.
+
+El análisis inferencial primario respetará la estructura de agrupamiento introducida por preguntas semánticamente equivalentes. Para cada grupo semántico $g$ se conservarán juntas todas sus observaciones en chanka y en collao.
+
+Bajo la hipótesis nula de ausencia de efecto de la condición, cada iteración de la prueba de permutación intercambiará \emph{conjuntamente} las etiquetas A y B de todas las observaciones pertenecientes al grupo $g$; no se permutarán independientemente sus miembros. El estadístico será la diferencia global de proporciones pareadas de respuestas aceptables, $\Delta p=P(B=1)-P(A=1)$. Se empleará la distribución exacta si el número de grupos lo permite y, de lo contrario, al menos 10\,000 permutaciones con semilla fijada y registrada.
+
+El intervalo de confianza del 95\,\% de $\Delta p$ se obtendrá mediante \emph{bootstrap} de grupos semánticos completos, de modo que cada remuestreo preserve las observaciones correlacionadas, con el mismo número mínimo de remuestreos. Este es el \emph{contraste principal} y se fija antes de observar los resultados finales.
+
+La prueba bilateral de McNemar, con la tabla de pares discordantes $n_{01}$ y $n_{10}$, se informará como análisis complementario a nivel de pares individuales; si el número de pares discordantes es bajo, se utilizará su versión exacta \parencite{McNemar1947}, con un intervalo de $\Delta p$ compatible con la prueba exacta \parencite{Fay2021}. Si la prueba agrupada y McNemar proporcionan conclusiones diferentes, el análisis agrupado preespecificado tendrá precedencia, porque se ajusta a la unidad de dependencia definida antes de observar los resultados finales, y la discrepancia se discutirá.
+
+El análisis primario será global, con la variedad preespecificada como estrato; los resultados de chanka y collao se acompañarán con estimaciones separadas. Contrastar formalmente que el efecto difiere entre variedades constituye una interacción y requeriría una muestra mayor, por lo que no es hipótesis primaria.
+
+Para las puntuaciones ordinales de cada dimensión (mediana de los evaluadores iniciales, sin adjudicación) se presentarán distribuciones y se aplicará, como análisis secundario exploratorio, la prueba de rangos con signo de Wilcoxon por pares \parencite{Wilcoxon1945}; se interpretará con cautela por el carácter ordinal de la escala y sus posibles empates. Los análisis por variedad se informarán por separado; si se realizan varios contrastes secundarios, se controlará el error por comparaciones múltiples con el procedimiento de Holm \parencite{Holm1979}.
+
+Se utilizará un nivel de significación bilateral de $\alpha=0{,}05$ para el contraste principal. Las medidas técnicas —duración del entrenamiento, número de parámetros entrenables, latencia y memoria máxima— se resumirán de forma descriptiva y no se usarán para afirmar una mejora de calidad.
+
+La concordancia entre evaluadores se estimará antes de adjudicar discrepancias. Con tres o más evaluadores se utilizará el $\alpha$ de Krippendorff ordinal para cada dimensión 0--2, que admite varios jueces y valores ausentes \parencite{Hayes2007}, y el $\alpha$ nominal o el $\kappa$ de Fleiss como análisis complementario de la aceptabilidad binaria \parencite{Fleiss1971}; con dos evaluadores se emplearán el kappa ponderado y el kappa de Cohen \parencite{Cohen1960,Cohen1968}.
+
+El coeficiente se elegirá según la escala, el número de evaluadores y el desequilibrio de categorías, y se acompañará de intervalos de confianza y del análisis de los patrones de desacuerdo \parencite{James2026}. Se reportarán los desacuerdos y el procedimiento de resolución; las puntuaciones de varios evaluadores no se tratarán como observaciones independientes.
+
+Como análisis de sensibilidad se repetirá el contraste principal con reglas alternativas de aceptabilidad (por ejemplo, exigir corrección lingüística de 2 puntos), con el análisis sin agrupar por grupo semántico y con las puntuaciones de cada evaluador por separado, para comprobar si la conclusión depende de una decisión particular del protocolo.
+
+Las dimensiones ordinales de 0 a 2 no se reducirán a binario: la aceptabilidad binaria es el resultado primario y las tres escalas se informan como resultados secundarios. Si el alcance lo permite, podrá emplearse un modelo ordinal mixto con la condición como efecto fijo y la pregunta y el evaluador como efectos de agrupamiento.
+
+La meta de 160 preguntas de prueba es provisional: el tamaño definitivo se determina según la Sección~\ref{tamauxf1o-propuesto-del-corpus}. Si no se alcanza precisión suficiente, los resultados se presentarán como exploratorios y se evitarán conclusiones de ausencia de efecto basadas únicamente en un valor de significación. Las métricas automáticas de similitud no sustituirán la evaluación humana ni serán el resultado principal.
+
+\section{Gestión de datos y consideraciones éticas}\label{gestiuxf3n-de-datos-y-consideraciones-uxe9ticas}
+
+Se mantendrá un registro de las fuentes, licencias, transformaciones, exclusiones, particiones, versiones del modelo y decisiones de análisis. Los archivos de evaluación conservarán identificadores seudónimos y las puntuaciones originales, además de las decisiones de adjudicación. Se establecerán copias de seguridad y acceso restringido a los datos de evaluación.
+
+No se recopilarán datos personales sensibles mediante las preguntas. Si se invita a hablantes o evaluadores a participar, se explicarán el propósito, el uso de sus aportes y las condiciones de almacenamiento, y se solicitará su consentimiento. Antes de iniciar esa participación se confirmará si corresponde revisión o autorización ética institucional. Solo se redistribuirán recursos cuya licencia lo permita; las fuentes restringidas se citarán y describirán sin publicar sus contenidos protegidos.

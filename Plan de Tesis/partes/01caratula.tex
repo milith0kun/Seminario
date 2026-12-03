@@ -1,0 +1,53 @@
+% Carátula del plan de tesis.
+% Replica la portada institucional de referencia (repositorio.unsaac.edu.pe):
+% todo en negrita y mayúsculas, escudo de 4,7 x 6,3 cm, título dentro de un
+% recuadro de esquinas redondeadas del ancho del texto y bloque de autoría
+% alineado a la izquierda en la mitad derecha. Las posiciones (en cm, medidas
+% desde el borde superior de la hoja A4) se tomaron del modelo y se fijan con
+% TikZ para que no dependan del interlineado del documento.
+\begin{titlepage}
+\thispagestyle{empty} % La portada no muestra folio.
+\begin{tikzpicture}[remember picture, overlay,
+    portada/.style={font=\bfseries\fontsize{12}{24}\selectfont, text=black,
+                    align=center, inner sep=0pt, text width=17cm},
+    autoria/.style={font=\fontsize{10}{20.4}\selectfont, text=black,
+                    align=left, inner sep=0pt, text width=9.6cm, anchor=north west}]
+  \coordinate (O) at (current page.north west);
+
+  % Institución (12 pt, negrita)
+  \node[portada] at ($(O)+(10.5,-2.75)$)
+    {UNIVERSIDAD NACIONAL DE SAN ANTONIO ABAD DEL CUSCO};
+  \node[portada, font=\bfseries\fontsize{12}{23.2}\selectfont] at ($(O)+(10.5,-4.24)$)
+    {FACULTAD DE INGENIERÍA ELÉCTRICA, ELECTRÓNICA,\\INFORMÁTICA Y MECÁNICA};
+  \node[portada] at ($(O)+(10.5,-6.16)$)
+    {ESCUELA PROFESIONAL DE INGENIERÍA INFORMÁTICA Y DE\\SISTEMAS};
+
+  % Escudo: el contenido visible mide 4,7 x 6,3 cm (el lienzo del PNG es cuadrado)
+  \node[inner sep=0pt] at ($(O)+(10.5,-10.48)$)
+    {\includegraphics[height=6.68cm]{imagenes/logo.png}};
+
+  % Tipo de documento y título dentro del recuadro
+  \node[portada] at ($(O)+(10.5,-14.44)$) {PLAN DE TESIS};
+  \node[portada, text width=13.9cm, font=\bfseries\fontsize{12}{18}\selectfont,
+        anchor=north] (titulo) at ($(O)+(10.5,-15.77)$)
+    {\textcolor{bpBlue}{EFECTO DE QLoRA}\\[-0.02cm]
+     \textcolor{bpGold!90!black}{EN LA CALIDAD DE RESPUESTAS}\\[-0.02cm]
+     \textcolor{bpRust}{DE UN MODELO DE LENGUAJE COMPACTO EN QUECHUA SUREÑO}};
+  % Recuadro: holgura de 0,45 cm arriba, 0,71 cm abajo y 1 cm a los lados (como el modelo)
+  \draw[line width=0.5pt, rounded corners=0.35cm]
+    ($(titulo.north west)+(-1cm,0.45cm)$) rectangle ($(titulo.south east)+(1cm,-0.71cm)$);
+  \coordinate (fondo) at ($(titulo.south)+(0,-0.71cm)$);
+
+  % Autoría (10 pt), con su posición relativa al recuadro
+  \node[autoria] (aut) at ($(fondo -| O)+(9.79,-0.67)$)
+    {{\bfseries PRESENTADO POR:}\\
+     Br. EDMIL JAMPIER SAIRE BUSTAMANTE\\[0.53cm]
+     {\bfseries PARA OPTAR AL TÍTULO PROFESIONAL DE}\\
+     {\bfseries INGENIERO INFORMÁTICO Y DE SISTEMAS}\\[0.53cm]
+     {\bfseries ASESOR:}\\
+     Por designar};
+
+  % Lugar y año
+  \node[portada] at ($(O)+(10.5,-26.47)$) {CUSCO - PERÚ\\2026};
+\end{tikzpicture}
+\end{titlepage}

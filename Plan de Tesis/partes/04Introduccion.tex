@@ -1,0 +1,36 @@
+\clearpage
+\chapter{Introducción}\label{introduccion}
+
+\section{Planteamiento del problema}\label{planteamiento-del-problema}
+
+\subsection{Antecedentes del problema}\label{antecedentes-del-problema}
+
+El procesamiento del lenguaje natural ha avanzado mediante modelos de lenguaje basados en la arquitectura Transformer. Sin embargo, las lenguas con menor presencia en los recursos digitales afrontan limitaciones en la cantidad, diversidad, procedencia y calidad de los datos disponibles. El quechua constituye un caso relevante: la investigación sobre su procesamiento computacional se ha concentrado sobre todo en la traducción automática, en recursos lingüísticos y, más recientemente, en la clasificación de variedades y en la adaptación eficiente de modelos \parencite{GarciaGilabert2024,QuispeCallanaupa2026,PostPalmer2026}. El capítulo II desarrolla estos antecedentes.
+
+El estudio se delimita al quechua sureño y distingue las variedades chanka o ayacuchana y collao o cusqueña. La escritura se contrastará con el \emph{Manual de escritura quechua sureño} del \textcite{MINEDU2021}, y la aceptabilidad de las respuestas requerirá la valoración de hablantes competentes. Los recursos existentes pueden apoyar la revisión lingüística, pero no se asumirán como un corpus validado y equilibrado de preguntas y respuestas para las dos variedades.
+
+\subsection{Descripción del problema}\label{descripcion-del-problema}
+
+El problema se presenta en el procesamiento del quechua sureño, en las variedades chanka y collao: se desconoce cuál es la calidad de las respuestas breves que un modelo de lenguaje compacto genera directamente en esa lengua y qué efecto produce adaptarlo mediante \hyperlink{abr:QLoRA}{QLoRA}. La traducción, que predomina en los antecedentes, transforma un texto entre lenguas, mientras que responder una pregunta exige interpretarla y producir una contestación pertinente; por eso sus resultados no sustituyen esa evidencia.
+
+Mientras esa evidencia no exista, quienes desarrollan recursos y tecnologías para el quechua, y los hablantes que podrían beneficiarse de ellas, carecen de un criterio documentado para decidir si adaptar un modelo compacto es una opción adecuada. Además, sin un conjunto de evaluación validado por hablantes competentes, los resultados de distintos modelos no pueden compararse con rigor entre las dos variedades.
+
+\subsection{Método propuesto}\label{tecnologia-metodo}
+
+La investigación propone estudiar un único modelo de lenguaje compacto, con menos de mil millones de parámetros, elegido entre Qwen2.5-0.5B-Instruct \parencite{Qwen25Report2024,QwenCard2024} y Qwen3-0.6B \parencite{Yang2025Qwen3,Qwen3Card2025}, y adaptarlo mediante \hyperlink{abr:QLoRA}{QLoRA} \parencite{Dettmers2023}. \hyperlink{abr:QLoRA}{QLoRA} se elige por sus restricciones de memoria y no por superioridad sobre otras técnicas, que no se compararán. La propuesta consiste en comparar el mismo modelo cuantizado sin adaptador y con el adaptador entrenado, mediante evaluación humana ciega; las especificaciones del diseño se presentan en el capítulo III.
+
+\subsection{Vacío de investigación}\label{vacio-investigacion}
+
+La evidencia publicada entre 2020 y noviembre de 2026 muestra avances relevantes en traducción automática de quechua, construcción de corpus, adaptación eficiente de modelos, clasificación de variedades, transformación morfosintáctica y evaluación de modelos en lenguas indígenas, pero se concentra en traducción, clasificación, reconocimiento de habla, comprensión del lenguaje o transformación textual, y no responde directamente a la pregunta experimental de este estudio.
+
+La búsqueda estructurada actualizada hasta el 10 de noviembre de 2026 no identificó un estudio que combine simultáneamente: (a) un modelo generativo compacto de menos de mil millones de parámetros; (b) adaptación supervisada mediante \hyperlink{abr:QLoRA}{QLoRA}; (c) generación monolingüe de respuestas breves a preguntas cotidianas; (d) evaluación diferenciada para las variedades chanka y collao; (e) comparación pareada del mismo modelo cuantizado con y sin adaptador; y (f) evaluación humana ciega con hablantes competentes.
+
+Por ello, la brecha no se atribuye a la novedad aislada de \hyperlink{abr:QLoRA}{QLoRA}, de los modelos de lenguaje o del procesamiento del quechua, ni a que la combinación de características sea inédita por sí misma. Se formula como una necesidad de evidencia: quienes deciden si conviene adaptar un modelo compacto para responder en quechua sureño no disponen de una evaluación con hablantes, por variedad, que indique cuándo la adaptación supervisada produce respuestas aceptables, ni si ofrece ventaja frente a alternativas más simples como indicar al modelo ejemplos en la instrucción (sin entrenarlo). Los modelos especializados en quechua que existen son de traducción, de mayor tamaño o de otro dominio (Sección~\ref{modelos-recursos-reutilizables}), por lo que no resuelven esa decisión.
+
+Esta formulación es una conclusión de la búsqueda realizada y no una afirmación absoluta de inexistencia; su sustento se desarrolla en la Sección~\ref{suxedntesis-del-estado-del-arte-y-brecha-de-investigaciuxf3n} y las consultas se documentan en el Apéndice~\ref{anexo:registro_busqueda}. La investigación se concentrará en preguntas cotidianas de un solo turno, de complejidad limitada y evaluables sin consultar información externa.
+
+\input{partes/04AspectosGenerales}
+
+\section{Organización de la tesis}\label{organizacion-de-la-tesis}
+
+El capítulo I presenta el planteamiento y la formulación del problema, la propuesta, los objetivos, la hipótesis, la justificación y los alcances. El capítulo II desarrolla los antecedentes, el marco teórico y la brecha de investigación. El capítulo III describe la metodología propuesta, incluidas las variables, la operacionalización y los procedimientos de evaluación. El capítulo IV presenta una simulación preliminar del flujo de adaptación y el capítulo V desarrolla el estudio de factibilidad técnica, económica y operativa. El plan incluye además las referencias y los apéndices; no presenta resultados del experimento de la tesis.

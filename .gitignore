@@ -1,104 +1,63 @@
-# LaTeX auxiliares generados en compilación
+# LaTeX
 *.aux
 *.bbl
+*.bcf
 *.blg
+*.fdb_latexmk
+*.fls
 *.lof
 *.log
 *.lot
-*.loa
 *.out
-*.toc
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-*.bcf
 *.run.xml
+*.synctex.gz
+*.toc
 
-# Archivos de respaldo
-*.bak
-*~
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Python / local environments
-.venv/
+# Python y sistema
 __pycache__/
 *.py[cod]
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
 .ipynb_checkpoints/
+.venv/
+.DS_Store
+Thumbs.db
 
-# Node / Next.js
-node_modules/
-.next/
-out/
-
-# Local ML caches and heavy artifacts
-.cache/
-hf_cache/
-wandb/
-mlruns/
-*.ckpt
-*.safetensors
-*.bin
-*.pt
-*.pth
-*.gguf
-*.onnx
-tesis-slm-quechua/modelos/base/*
-tesis-slm-quechua/modelos/gguf/*
-tesis-slm-quechua/modelos/adapters/*
-tesis-slm-quechua/models/base/*
-tesis-slm-quechua/models/gguf/*
-tesis-slm-quechua/models/adapters/*
-tesis-slm-quechua/datos/crudos/external/*
-
-# Gradle / Android / Flutter build artifacts
-.gradle/
-build/
-*.apk
-*.aab
-.flutter-plugins
-.flutter-plugins-dependencies
-.dart_tool/
-
-# External cloned repos
-repos-externos/
-
-# Modelos en la raíz
+# Modelos y cachés
 modelos/
+*.safetensors
+.cache/
 
-# Material de trabajo conservado localmente; el repositorio publica los entregables indicados en README.md
+# Material local que no se publica
 /.agent/
 /.agents/
 /.antigravity/
 /.claude/
-/.clinerules
-/.cursorrules
-/.windsurfrules
-/Plan de Tesis/
-/aplicacion_intro_plan_tesis/
 /CLAUDE.md
-/crear_acceso_directo.ps1
-/GUIA_ESTRUCTURACION_TITULO_TESIS.md
-/imagenes/
-/iniciar_emulador.bat
-/INSTRUCCIONES_PRODUCCION_EVALUACION_TESIS.md
-/Objetivos.pptx
-/Plan de Tesis - Estructura.rar
-/presentacion_objetivos/
-/presentacion_titulo/
-/PROMPT_COMPLETO_DATOS_RAG_ENTRENAMIENTO.md
-/Review del Plan de Tesis/
-/scratch/
-/skills-lock.json
-/tesis-slm-quechua/
-/Titulo de tesis.pdf
-/Plan de Tesis - Estructura/tmp/
-/Plan de Tesis - Estructura/tmp_review/
-/Plan de Tesis - Estructura/Aplicacion_Introduccion_Plan_Tesis/tmp/
+/RSL/
+/material_seminario/
+/referencias_pdf/
+/diapositiva_datos/
+/DIRECTIVA DE CONVALIDACION.pdf
+/Manual_Integral_Limpieza_EDA_Quechua_Tesis.pdf
+/Plan de Tesis/PlanTesis_titulo_3_colores.pdf
+/Plan de Tesis/README.md
 
+# Datos de terceros y derivados con texto: no se publican (derechos pendientes en varias fuentes)
+/datasets/descargados/
+/datasets/procesados/
+/datasets/banco_candidatos/
+/datasets/eda/informe/
+/datasets/eda/tablas/
+/datasets/eda/figuras/
+/datasets/eda/*.html
+/datasets/PROMPT_FASE_DATOS.md
+/entrenamiento_practica/*/adaptador/
+/entrenamiento_practica/*/practica_*.csv
+/entrenamiento_practica/*/prueba_A_B.csv
+/entrenamiento_practica/*/comparacion_A_B.csv
+/datasets/reportes/prueba_*.csv
+.venv-qlora/
 
+# Entregas y material local
+/Entrega_*/
+/Entrega_*.zip

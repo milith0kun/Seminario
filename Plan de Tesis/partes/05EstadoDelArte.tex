@@ -1,0 +1,75 @@
+\chapter{Marco teórico y estado del arte}\label{marco-teuxf3rico-y-estado-del-arte}
+
+\section{Antecedentes del procesamiento computacional del quechua}\label{antecedentes-relacionados-con-el-quechua}
+
+\subsection{Recursos monolingües y corpus lingüísticos}\label{recursos-monolingues-y-corpus}
+
+\textcite{Zevallos2022} introdujeron QuBERT, un corpus monolingüe grande y un modelo BERT para el quechua sureño, evaluado en reconocimiento de entidades y etiquetado gramatical; es un antecedente esencial sobre la viabilidad computacional y los recursos monolingües, aunque se trata de un modelo codificador. \textcite{Orcotoma2025} presentaron una metodología para digitalizar y preparar un corpus paralelo collao--español mediante reconocimiento óptico de caracteres, y muestran que construir recursos exige verificar su integridad, procedencia y autorización de uso.
+
+\subsection{Traducción automática y adaptación eficiente}\label{traduccion-automatica-y-adaptacion-eficiente}
+
+\textcite{GarciaGilabert2024} presentaron sistemas de traducción del español al quechua y al guaraní mediante adaptación de bajo rango (\hyperlink{abr:LoRA}{LoRA}), con un rendimiento competitivo sin ajustar todos los parámetros, y \textcite{Chen2024QueEn} propusieron QueEn, que combina recuperación de recursos lingüísticos y \hyperlink{abr:LoRA}{LoRA} para traducción quechua--inglés.
+
+\textcite{AsilloCongora2025} estudiaron la ampliación de datos paralelos mediante ejemplos sintéticos y el ajuste de mT5 para traducción quechua--español, y \textcite{Dhawan2026} analizaron el aumento sintético de corpus y el preprocesamiento específico, que incluye la normalización ortográfica; en esta tesis el control ortográfico será una medida de calidad de los datos y no su aporte central. \textcite{QuispeCallanaupa2026} reajustaron No Language Left Behind (\hyperlink{abr:NLLB}{NLLB}\label{primera:NLLB}-200) para traducción quechua--español (chanka y collao) con 21 926 pares tras depurar un conjunto inicial de 22 891, utilizando hardware de consumo (6,4 GB de memoria de \hyperlink{abr:GPU}{GPU}); ello respalda la plausibilidad de adaptar modelos con recursos limitados. Sin embargo, es un resumen de dos páginas sobre reentrenamiento completo, sin resultados separados por variedad, y sus propios autores informan que el desempeño cayó de BLEU 15,78 en validación a 8,9 en la prueba oficial y lo atribuyen a sobreajuste, lo que refuerza la necesidad de evaluar con datos independientes.
+
+\subsection{Variación dialectal y transformación lingüística}\label{variacion-dialectal-y-transformacion}
+
+\textcite{PostPalmer2026} desarrollaron un clasificador de 27 variedades quechuas y mostraron que la información dialectal puede modelarse computacionalmente, lo que respalda estratificar el estudio por variedad y no tratar el quechua sureño como una categoría homogénea. \textcite{PoccoOncevay2026} evaluaron modelos de lenguaje en una tarea de transformación morfosintáctica controlada en quechua collao y encontraron que el comportamiento depende de la complejidad lingüística y de las condiciones de entrada; por ello esta tesis no reclamará como novedad el hecho de generar texto en esa lengua. \textcite{KumarDusek2026} evaluaron la adaptación monolingüe modular de modelos preentrenados, con alrededor de 8,5 mil instancias de quechua, y hallaron beneficios del tratamiento del tokenizador en tareas de comprensión, lo que justifica conservar la evaluación preliminar de tokenización.
+
+\subsection{Recursos comunitarios y validación lingüística}\label{recursos-comunitarios-y-validacion-linguistica}
+
+\textcite{Huaman2026} publicaron recursos comunitarios para el quechua de Puno, con 66 horas de habla y 36 horas transcritas y validadas; no sustituyen a chanka o collao, pero ofrecen un antecedente metodológico sobre participación comunitaria, validación y documentación. \textcite{Mainzinger2026} evaluaron modelos de lenguaje en lenguas indígenas norteamericanas y documentaron errores lingüísticos y culturales frecuentes, lo que sustenta la valoración por hablantes de la comunidad.
+
+\subsection{Modelos y recursos reutilizables}\label{modelos-recursos-reutilizables}
+
+Antes de fijar la base entrenable se examinaron los sistemas disponibles para quechua sureño. \textcite{CostaJussa2022NLLB} liberaron \hyperlink{abr:NLLB}{NLLB}-200, un modelo de traducción que incluye quechua; es una referencia plausible de la ruta alternativa que traduce la pregunta, genera la respuesta en español y la traduce de vuelta, pero esa ruta exige traducción en ambos sentidos y acumula errores de cada etapa, por lo que se considera fuera del diseño principal. El modelo Rosettia Chanka 4B \parencite{RosettiaChanka4B2026} es un modelo de 4 mil millones de parámetros, de unos 9 GB, orientado a la traducción español--chanka con 841 pares de dominio jurídico y métricas autorreportadas sobre 158 ejemplos que también se usaron para elegir hiperparámetros; por su tamaño, su tarea y su dominio no es una base viable en este estudio y solo se cita como antecedente. Estos modelos son de traducción y no demuestran capacidad para responder preguntas cotidianas, de modo que su existencia no sustituye la evidencia que busca esta tesis. Tampoco se usarán conjuntos sin procedencia ni método de construcción documentados, como el de pares inglés--quechua publicado en Hugging Face sin ficha descriptiva. \textcite{Koksal2025} validaron MURI-IT con hablantes de 13 lenguas y señalaron deficiencias en lenguas de ortografía poco estandarizada o con dialectos regionales prominentes; el texto principal de ese trabajo no menciona el quechua entre las lenguas evaluadas, por lo que la calidad de los pares en quechua sureño debe verificarse con hablantes en esta investigación.
+
+\section{Generación e instrucciones en lenguas de bajos recursos}\label{instrucciones-y-generaciuxf3n-multilinguxfce}
+
+\textcite{Chen2024} mostraron que la procedencia de los datos de instrucciones, nativos o traducidos, influye en la evaluación de la generación multilingüe, y \textcite{Liu2025} que traducir hacia una lengua dominante no siempre es la mejor estrategia. \textcite{Koksal2025} propusieron obtener pares de instrucción y respuesta a partir de textos escritos originalmente en lenguas de pocos recursos, que son mejores puntos de partida que la traducción automática indiscriminada, cuyos datos pueden introducir artefactos lingüísticos y culturales. Por ello, en esta investigación los ejemplos deberán validarse en quechua y no bastará traducir automáticamente preguntas y respuestas desde el español.
+
+\textcite{Kew2024} mostraron que incluir pocas lenguas durante el ajuste por instrucciones puede inducir transferencia multilingüe, con mayor beneficio en tareas generativas, pero que depende de la exposición previa del modelo a cada lengua; el rendimiento en quechua dependerá del conocimiento real del modelo y no de que se declare multilingüe. \textcite{Corral2025} analizaron la construcción de un modelo instruido en euskera, que distingue la adaptación lingüística (preentrenamiento continuo) del ajuste por instrucciones; su lengua y escala de modelo difieren de las de este estudio.
+
+\section{Adaptación eficiente y cuantización}\label{adaptacion-eficiente-y-cuantizacion}
+
+\textcite{Hu2021LoRA} propusieron \hyperlink{abr:LoRA}{LoRA}, que mantiene congelados los parámetros principales de un modelo y representa la actualización mediante matrices de bajo rango. \textcite{Dettmers2023} presentaron \hyperlink{abr:QLoRA}{QLoRA}, que mantiene el modelo base cuantizado a 4 bits y propaga gradientes hacia adaptadores \hyperlink{abr:LoRA}{LoRA}, e introdujeron el formato de cuantización de cuatro bits NormalFloat (\hyperlink{abr:NF4}{NF4}), doble cuantización y optimizadores paginados para reducir memoria.
+
+El espacio de adaptación eficiente se ha diversificado. AdaLoRA reparte dinámicamente el presupuesto de rango entre matrices según su importancia \parencite{Zhang2023AdaLoRA}; VeRA comparte matrices aleatorias entre capas y aprende vectores de escala \parencite{Kopiczko2024VeRA}; DoRA descompone los pesos en magnitud y dirección \parencite{Liu2024DoRA}; y LoftQ aborda el error que aparece al combinar cuantización y \hyperlink{abr:LoRA}{LoRA} \parencite{Li2024LoftQ}. \textcite{Stackhouse2026} compararon técnicas de adaptación eficiente en traducción de lenguas indígenas de las Américas, con resultados similares entre varias de ellas.
+
+Estas técnicas no se compararán, pues ello cambiaría la pregunta científica. \hyperlink{abr:QLoRA}{QLoRA} se elige por restricciones de memoria y no por superioridad, y el hallazgo de LoftQ indica que la discrepancia de cuantización no puede ignorarse, por lo que ambas condiciones compartirán la misma representación cuantizada del modelo base.
+
+\section{Evaluación humana de respuestas generadas}\label{evaluacion-humana-de-generacion-textual}
+
+\textcite{VanDerLee2019} recomendaron definir criterios claros, documentar a los evaluadores y reportar los procedimientos de evaluación humana, y \textcite{Amidei2019} analizaron el uso de escalas de valoración. \textcite{Khashabi2022GENIE} mostraron que pequeñas decisiones de interfaz y procedimiento afectan la reproducibilidad. El marco ConSiDERS \parencite{Elangovan2024} propone seis áreas de diseño, recomienda separar criterios complejos en juicios más simples y usar mecanismos de cualificación, y \textcite{Mei2026} encontraron que instrucciones, entrenamiento, cualificación y manejo de desacuerdos siguen reportándose de forma insuficiente. Para la concordancia, el $\alpha$ de Krippendorff es adecuado con varios evaluadores, escalas ordinales y datos faltantes \parencite{Hayes2007}, y el coeficiente debe elegirse según la escala, el número de evaluadores y el desequilibrio de categorías \parencite{James2026}.
+
+No se sustituirá a los hablantes por un modelo de lenguaje como juez: se han documentado sesgos sistemáticos en esos evaluadores \parencite{Hada2024}, baja consistencia entre jueces automáticos en varias lenguas \parencite{FuLiu2025} y, en lenguas de bajos recursos, resultados inconsistentes y dependencia de un solo juez \parencite{Dogruoz2026}. Estos trabajos sustentan una rúbrica con descriptores explícitos, evaluación ciega y análisis del acuerdo entre evaluadores.
+
+\section{Resultados de los antecedentes y su aporte al estudio}\label{comparacion-antecedentes}
+
+La Tabla~\ref{tab:comparacion-antecedentes} resume resultados de cinco estudios y lo que cada uno aporta al diseño. Las cifras no son comparables entre sí ni con esta tesis, porque difieren las tareas, los modelos, los datos y las métricas; chrF++ es una métrica automática de coincidencia de caracteres y palabras usada en traducción.
+
+{\singlespacing
+\begin{xltabular}{\textwidth}{@{}P{2.7cm}LLL@{}}
+\caption{Resultados reportados por antecedentes y su aporte al diseño}\label{tab:comparacion-antecedentes}\\
+\toprule
+\textbf{Estudio} & \textbf{Tarea, modelo y datos} & \textbf{Resultado reportado} & \textbf{Qué se toma} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Estudio} & \textbf{Tarea, modelo y datos} & \textbf{Resultado reportado} & \textbf{Qué se toma} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textcite{GarciaGilabert2024} & Traducción español--quechua con NLLB-200 de 1,3 mil millones; 132\,884 pares español--quechua filtrados, además de otras direcciones. \hyperlink{abr:LoRA}{LoRA} con rango 256, $\alpha=512$, 10 épocas. & 38,21 chrF++ en prueba (español a quechua) con LoRA; primer lugar de la tarea compartida. & LoRA puede ser competitivo; se parte de un modelo y un volumen de datos mucho mayores que los de esta tesis. \\
+\addlinespace
+\textcite{KumarDusek2026} & Adaptación monolingüe de modelos tipo BERT en gaélico escocés, irlandés y quechua (8,5 mil instancias). Tareas de comprensión, no de generación. & Congelar las representaciones de entrada superó al ajuste completo en el relleno de palabras; en gaélico escocés también superó a LoRA (rango 64). & Un rango bajo puede limitar el aprendizaje; conviene revisar la tokenización y el rango en validación. \\
+\addlinespace
+\textcite{Stackhouse2026} & Traducción de 13 lenguas indígenas al español con NLLB-200 de 600 millones; entre 357 y 125\,008 oraciones por lengua (quechua: 125\,008). & En prueba, ajuste completo 25,12 y OFT 25,06 chrF++, sin diferencia significativa ($p=0{,}43$). LoRA perdió 2,57 puntos de desarrollo a prueba. & El resultado de validación no basta: se requiere un conjunto de prueba independiente. \\
+\addlinespace
+\textcite{Koksal2025} & Construcción de MURI-IT (pares de instrucción y respuesta en 200 lenguas); hablantes de 13 lenguas evaluaron 100 pares cada uno. & Promedios en una escala de 0 a 1: alineación 0,75 y corrección de la respuesta 0,83. El quechua no figura entre las lenguas evaluadas. & Los pares en quechua de MURI-IT requieren validación propia; sirven solo como candidatos. \\
+\addlinespace
+\textcite{Dettmers2023} & Ajuste de modelos cuantizados a 4 bits (LLaMA y T5), principalmente en inglés. & En modelos de 7 y 13 mil millones, un dropout de 0,05 fue útil; el rango no se relacionó con el desempeño cuando se adaptaron todas las capas. & Se mantiene el dropout 0,05 como punto de partida; al adaptar solo algunos módulos, el rango y los módulos deben validarse. \\
+\addlinespace
+\end{xltabular}\par}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright\emph{Nota.} Elaboración propia a partir de las publicaciones citadas.\par}

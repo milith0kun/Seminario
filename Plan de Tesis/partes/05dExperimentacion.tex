@@ -1,0 +1,99 @@
+% =========================================================================
+% CAPÍTULO IV: EXPERIMENTACIÓN (simulación preliminar de práctica)
+% Cifras tomadas de entrenamiento_practica/Qwen2.5_comprension/
+% =========================================================================
+\clearpage
+\chapter{Experimentación}
+\label{chap:experimentacion}
+
+\section{Propósito y alcance}
+
+Este capítulo presenta una simulación preliminar del flujo de adaptación mediante QLoRA descrito en el Capítulo~III. Su propósito es comprobar que los datos pueden tokenizarse, que el modelo cuantizado puede entrenarse en el equipo disponible y que las condiciones sin adaptador y con adaptador pueden compararse sobre las mismas preguntas. No constituye el experimento de la tesis ni contrasta su hipótesis: los datos no han sido validados por hablantes, la tarea es distinta de la planteada y no se aplicó la rúbrica de evaluación humana.
+
+\section{Entorno de ejecución}
+
+La simulación se ejecutó en una GPU NVIDIA GTX 1050 Ti de 4~GB, con Python~3.11, PyTorch~2.14.1 (CUDA~12.6), Transformers~5.24.1, PEFT~0.22.0 y bitsandbytes~0.50.2. El modelo base fue Qwen2.5-0.5B-Instruct. El código y las instrucciones de reproducción están en \url{https://github.com/milith0kun/Seminario}.
+
+\section{Datos y tarea}
+
+A partir de MURI-IT, filtrado de forma automática, se obtuvieron 917 descripciones utilizables de lugares. Cada ejemplo reúne un texto en quechua sobre un lugar y una pregunta por su país o por su región; la respuesta está contenida en el texto. Las dos preguntas son plantillas sin validar. Cada lugar aporta dos preguntas y pertenece a un solo conjunto (Tabla~\ref{tab:exp-datos}). Las secuencias tienen una mediana de 123 \textit{tokens} y un máximo de 161.
+
+\begin{table}[H]
+\centering
+\caption{Partición de los datos de la simulación}\label{tab:exp-datos}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Conjunto} & \textbf{Lugares} & \textbf{Preguntas}\\
+\midrule
+Entrenamiento & 300 & 600\\
+Validación & 30 & 60\\
+Prueba & 100 & 200\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Configuración del entrenamiento}
+
+El modelo se cargó en 4~bits (NF4 con doble cuantización) y se añadieron matrices LoRA en las proyecciones \texttt{q\_proj} y \texttt{v\_proj}. Se entrenaron 540\,672 parámetros de 494\,573\,440, es decir, el 0,11\,\%. La Tabla~\ref{tab:exp-config} resume la configuración.
+
+\begin{table}[H]
+\centering
+\caption{Configuración de la simulación}\label{tab:exp-config}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor}\\
+\midrule
+Rango $r$ y factor $\alpha$ & 8 y 16\\
+\textit{Dropout} LoRA & 0,05\\
+Micro-lote y acumulación & 1 y 8\\
+Tasa de aprendizaje & $2\times10^{-4}$\\
+Épocas & 3\\
+Longitud máxima y \textit{tokens} generados & 256 y 64\\
+Generación & Determinista (\textit{greedy})\\
+Semilla & 20261117\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resultados}
+
+La ejecución tardó 46,3 minutos y alcanzó un máximo de 1,26~GB de memoria de GPU. La pérdida de validación descendió de 1,5315 antes de entrenar a 0,0153 en la primera época y después casi no cambió (Tabla~\ref{tab:exp-perdida}).
+
+\begin{table}[H]
+\centering
+\caption{Pérdida por época}\label{tab:exp-perdida}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+\textbf{Época} & \textbf{Entrenamiento} & \textbf{Validación}\\
+\midrule
+0 & --- & 1,5315\\
+1 & 0,1685 & 0,0153\\
+2 & 0,0035 & 0,0216\\
+3 & 0,0012 & 0,0150\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En la prueba, una respuesta se contó como acierto si nombraba el lugar pedido, no nombraba el otro y tenía como máximo 12 palabras. La Tabla~\ref{tab:exp-resultados} compara el modelo cuantizado sin adaptador (A), el mismo modelo con cuatro ejemplos resueltos en la instrucción (A+) y con el adaptador (B).
+
+\begin{table}[H]
+\centering
+\caption{Resultados sobre 200 preguntas de prueba}\label{tab:exp-resultados}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Indicador} & \textbf{A} & \textbf{A+} & \textbf{B}\\
+\midrule
+Aciertos (\%) & 3,0 & 28,5 & 99,5\\
+Aciertos en país (\%) & 2,0 & 6,0 & 100,0\\
+Aciertos en región (\%) & 4,0 & 51,0 & 99,0\\
+chrF++ & 25,75 & 40,72 & 99,66\\
+Respuestas cortadas & 71 & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+La diferencia B$-$A fue de 96,5 puntos porcentuales (IC\,95\,\%: 94,0 a 98,5) y B$-$A+ de 71,0 puntos (IC\,95\,\%: 65,5 a 76,5), con remuestreo agrupado por lugar.
+
+\section{Interpretación y limitaciones}
+
+El resultado muestra que el flujo completo es ejecutable en el equipo disponible y que el adaptador aprendió la tarea propuesta. Sin embargo, la tarea es mecánica: una regla sin modelo, que copia el nombre anterior a \textit{suyupi} (región) o a \textit{mama llaqtapi} (país), acierta las 200 preguntas, porque las respuestas se generaron con esa misma regla. En consecuencia, el 99,5\,\% no indica una mejor comprensión del quechua ni permite anticipar el efecto de QLoRA sobre preguntas cotidianas. Para el experimento definitivo se requieren un corpus validado por hablantes, con identificación de variedad y sin respuestas obtenibles por simple copia, y la evaluación humana descrita en el Capítulo~III.

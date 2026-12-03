@@ -1,0 +1,11 @@
+{
+  "fecha": "2026-12-02T21:49:07-05:00",
+  "commit": "5824ea3b2bc78fc50c40db64a54aa9ba35b57f73",
+  "cambios_sin_confirmar": true,
+  "semilla": 20261117,
+  "version_reglas": "2026-11-19.1",
+  "python": "3.11.9",
+  "plataforma": "Windows-10-10.0.26300-SP0",
+  "sha256_constructor": "fbca4a0a405540d30a67dd59d123a27f8cb30a900aa5424ead525190962b39d2",
+  "sha256_notebook_al_iniciar": "b8391e3004adf5d46cc9bce5e060999aa7969b281dc0c8e03e4ede59334a411f"
+}

@@ -1,0 +1,287 @@
+% =========================================================================
+% APÉNDICES: INSTRUMENTOS Y FORMATOS PROPUESTOS (SIN DATOS DE RESULTADOS)
+% =========================================================================
+\clearpage
+\phantomsection
+\appendix
+\renewcommand{\chaptername}{Apéndice}
+
+\chapter{Matriz de consistencia}
+\label{anexo:matriz_consistencia}
+
+La Tabla~\ref{tab:anexo-matriz-consistencia} integra el problema, los objetivos, la hipótesis, el indicador principal y el método previsto para comprobar su correspondencia.
+
+{\singlespacing
+\begin{xltabular}{\textwidth}{@{}P{2.15cm}P{3.45cm}P{3.45cm}L@{}}
+\caption{Matriz de consistencia de la investigación}\label{tab:anexo-matriz-consistencia}\\
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Componente} & \textbf{Problema} & \textbf{Objetivo} & \textbf{Hipótesis, indicador y método} \\
+\midrule
+\endfirsthead
+\toprule
+\rowcolor{tcAzul!12}
+\textbf{Componente} & \textbf{Problema} & \textbf{Objetivo} & \textbf{Hipótesis, indicador y método} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+General & ¿En qué medida \vind{la adaptación mediante \hyperlink{abr:QLoRA}{QLoRA}} modifica \vdep{la calidad de las respuestas breves a preguntas cotidianas} \vctx{de un modelo de lenguaje compacto en quechua sureño}? & Determinar en qué medida \vind{la adaptación mediante \hyperlink{abr:QLoRA}{QLoRA}} modifica \vdep{la calidad de las respuestas breves a preguntas cotidianas} \vctx{de un modelo de lenguaje compacto en quechua sureño}. & $H_1$: existe diferencia en la \vdep{proporción de respuestas aceptables}; $H_0$: no existe diferencia. Indicador principal: aceptabilidad (mayoría de tres evaluadores). Comparación pareada con las mismas preguntas. \\
+\addlinespace
+Específico 1 & ¿Cómo construir \vctx{un corpus de preguntas y respuestas breves cotidianas en quechua sureño}, validado por hablantes competentes, con las variedades chanka y collao identificadas y con particiones de entrenamiento, validación y prueba separadas? & Construir \vctx{un corpus de preguntas y respuestas breves cotidianas en quechua sureño}, validado por hablantes competentes, con las variedades chanka y collao identificadas y con particiones de entrenamiento, validación y prueba separadas. & Método: auditoría de fuentes, revisión lingüística y separación por grupos semánticos. Producto previsto: corpus documentado y particiones. \\
+\addlinespace
+Específico 2 & ¿Cómo \vind{adaptar mediante \hyperlink{abr:QLoRA}{QLoRA}} \vctx{un único modelo de lenguaje compacto} para generar \vdep{respuestas breves a preguntas cotidianas en quechua sureño}, dentro de las restricciones computacionales disponibles? & \vind{Adaptar mediante \hyperlink{abr:QLoRA}{QLoRA}} \vctx{un único modelo de lenguaje compacto} para generar \vdep{respuestas breves a preguntas cotidianas en quechua sureño}, dentro de las restricciones computacionales disponibles. & Método: prueba piloto y ajuste supervisado con \hyperlink{abr:QLoRA}{QLoRA} solo si el entrenamiento es viable. Producto previsto: registro del piloto y configuración. \\
+\addlinespace
+Específico 3 & ¿En qué medida difiere \vdep{la aceptabilidad de las respuestas} \vctx{del mismo modelo} \vind{antes y después de la adaptación mediante \hyperlink{abr:QLoRA}{QLoRA}}, según la evaluación humana, en las variedades chanka y collao? & Evaluar en qué medida difiere \vdep{la aceptabilidad de las respuestas} \vctx{del mismo modelo} \vind{antes y después de la adaptación mediante \hyperlink{abr:QLoRA}{QLoRA}}, según la evaluación humana, en las variedades chanka y collao. & Indicador principal: aceptabilidad; dimensiones secundarias: pertinencia, corrección lingüística y adecuación a la variedad. Método: evaluación ciega y análisis pareado. \\
+\end{xltabular}\par}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright \textit{Nota.} \hyperlink{abr:QLoRA}{QLoRA}, el tamaño del corpus, el equipo de evaluación y los parámetros son propuestas sujetas al piloto y a la disponibilidad comprobada. No se reportan datos ni resultados experimentales en esta matriz.\par}
+
+\clearpage
+\chapter{Ficha técnica de registro experimental}
+\label{anexo:ficha_tecnica}
+
+La Tabla~\ref{tab:ficha-tecnica} ofrece campos en blanco para documentar cada corrida, sus condiciones, las respuestas generadas y las observaciones técnicas.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Ficha vacía para registrar una corrida experimental}
+\label{tab:ficha-tecnica}
+\begin{tabularx}{\textwidth}{@{}P{4.0cm}L@{}}
+\toprule
+\textbf{Campo} & \textbf{Registro al ejecutar} \\
+\midrule
+Identificador de corrida & \rule{0pt}{2.4ex} \hfill \\
+Fecha y responsable & \rule{0pt}{2.4ex} \hfill \\
+Condición & A (cuantizado sin adaptador) / B (con adaptador \hyperlink{abr:QLoRA}{QLoRA}) / secundaria \hyperlink{abr:BF16}{BF16}--\hyperlink{abr:FP16}{FP16} \\
+Modelo y revisión exacta & \rule{0pt}{2.4ex} \hfill \\
+Cuantización (tipo, doble cuantización, \emph{compute dtype}) y versiones de software & \rule{0pt}{2.4ex} \hfill \\
+Variedad y pregunta de prueba & Chanka / collao; identificador de pregunta: \rule{2.4cm}{0.4pt} \\
+Instrucción y parámetros de generación & \rule{0pt}{2.4ex} \hfill \\
+Versión del adaptador y parámetros de entrenamiento (módulos, $r$, $\alpha$, dropout, semilla) & Completar solo en la condición adaptada \\
+Respuesta generada & \rule{0pt}{2.4ex} \hfill \\
+Latencia y memoria máxima & Registrar valores observados y unidad \\
+Puntuaciones por criterio y evaluador seudónimo & Pertinencia / corrección / variedad; conservar cada valoración \\
+Adjudicación y observaciones & Registrar discrepancias, decisión y cualquier error técnico \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Formato en blanco. No contiene mediciones, salidas ni resultados previamente obtenidos.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\clearpage
+\chapter{Rúbrica de evaluación de respuestas}
+\label{anexo:revision_linguistica}
+
+La Tabla~\ref{tab:rubrica-respuestas} presenta los descriptores propuestos para las tres dimensiones de calidad y la regla preliminar de aceptabilidad, que se validará durante el piloto.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Rúbrica propuesta para evaluar respuestas breves en quechua sureño}
+\label{tab:rubrica-respuestas}
+\begin{tabularx}{\textwidth}{@{}P{2.7cm}LLL@{}}
+\toprule
+\textbf{Dimensión} & \textbf{0: insuficiente} & \textbf{1: parcialmente adecuada} & \textbf{2: adecuada} \\
+\midrule
+Pertinencia & No responde a la pregunta o contradice su intención. & Responde parcialmente o incluye información irrelevante importante que dificulta identificar la contestación. & Responde directamente a la intención de la pregunta. \\
+\addlinespace
+Corrección lingüística & Los errores impiden comprender la respuesta en la variedad indicada. & Es comprensible, pero con errores perceptibles que requieren corrección. & Es natural y comprensible, sin errores importantes según el criterio acordado con hablantes. \\
+\addlinespace
+Adecuación a la variedad & Presenta rasgos incompatibles con la variedad solicitada o una mezcla que afecta su identidad. & La forma es aceptable, pero con rasgos dudosos o mixtos que requieren revisión. & Es compatible claramente con la variedad solicitada, admitiendo variantes documentadas. \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Se clasifica como aceptable una respuesta con pertinencia = 2, corrección lingüística $\geq 1$ y adecuación a la variedad $\geq 1$. Una respuesta que no contesta la pregunta no es aceptable. Los descriptores se revisarán con los evaluadores chanka y collao durante el piloto y se congelarán, junto con la rúbrica, antes de la evaluación final \parencite{Elangovan2024}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\clearpage
+\chapter{Plantilla de registro del corpus}
+\label{anexo:banco_consultas}
+
+La Tabla~\ref{tab:plantilla-corpus} reúne los campos necesarios para identificar cada ejemplo, documentar su procedencia y registrar su variedad, revisión y partición.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Campos propuestos para documentar los pares de pregunta y respuesta}
+\label{tab:plantilla-corpus}
+\begin{tabularx}{\textwidth}{@{}P{4.3cm}P{3.8cm}L@{}}
+\toprule
+\textbf{Campo} & \textbf{Valor por completar} & \textbf{Uso en el estudio} \\
+\midrule
+Identificador & \rule{0pt}{2.4ex} & Seguimiento sin usar nombres personales. \\
+Pregunta & \rule{0pt}{2.4ex} & Entrada idéntica para las dos condiciones de prueba. \\
+Respuesta de referencia & \rule{0pt}{2.4ex} & Orienta la validación del ejemplo; no reemplaza la evaluación humana del modelo. \\
+Variedad & Chanka / collao & Estratificación, asignación de evaluadores y presentación de resultados. \\
+Dominio e intención & \rule{0pt}{2.4ex} & Descripción temática y comunicativa. \\
+Fuente, licencia y procedencia & \rule{0pt}{2.4ex} & Auditoría de permisos y trazabilidad. \\
+Revisión lingüística & \rule{0pt}{2.4ex} & Responsable seudónimo, estado y observaciones de validación. \\
+Grupo semántico y partición & Entrenamiento / validación / prueba / piloto & Evita que paráfrasis o preguntas equivalentes se distribuyan entre conjuntos. \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Plantilla vacía. Los ejemplos se incorporarán solo después de validar su variedad, respuesta, procedencia y permiso de uso.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\clearpage
+\chapter{Registro de búsqueda bibliográfica}
+\label{anexo:registro_busqueda}
+
+La Tabla~\ref{tab:registro-busqueda} registra las consultas efectivamente realizadas el 10-11-2026 para sustentar el estado del arte y la brecha de investigación, con su resultado.
+
+{\singlespacing
+\begin{xltabular}{\textwidth}{@{}P{2.6cm}P{3.6cm}P{1.9cm}P{1.8cm}L@{}}
+\caption{Registro de búsquedas bibliográficas}\label{tab:registro-busqueda}\\
+\toprule
+\textbf{Fuente o base} & \textbf{Cadena de búsqueda} & \textbf{Fecha de consulta} & \textbf{Resultados} & \textbf{Criterios de inclusión y exclusión aplicados} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Fuente o base} & \textbf{Cadena de búsqueda} & \textbf{Fecha de consulta} & \textbf{Resultados} & \textbf{Criterios de inclusión y exclusión aplicados} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+arXiv (interfaz de programación de aplicaciones, \hyperlink{abr:API}{API}\label{primera:API} pública) & \texttt{all:Quechua} & 10-11-2026 & 27 & Se revisaron los 27 títulos. Ninguno trata respuestas monolingües con adaptación \hyperlink{abr:QLoRA}{QLoRA}. Se incorporó QueEn (traducción con \hyperlink{abr:LoRA}{LoRA}) y se confirmaron los trabajos ya citados; el resto es de reconocimiento de habla, síntesis de voz, grafos de conocimiento u otros temas. \\
+arXiv & \texttt{abs:Quechua AND abs:QLoRA} & 10-11-2026 & 0 & Sin resultados. \\
+arXiv & \texttt{abs:\textquotedbl{}Southern Quechua\textquotedbl{}} & 10-11-2026 & 2 & Revisados; ninguno es generación de respuestas con \hyperlink{abr:QLoRA}{QLoRA}. \\
+arXiv & \texttt{abs:Quechua AND (abs:chatbot OR abs:\textquotedbl{}question answering\textquotedbl{} OR abs:\textquotedbl{}instruction tuning\textquotedbl{} OR abs:\textquotedbl{}language model\textquotedbl{})} & 10-11-2026 & 6 & Revisados; Kumar y Dušek (ya citado), QueEn (incorporado), segmentación multilingüe, traducción con recuperación, expresividad cultural y moderación. Ninguno coincide con la combinación completa. \\
+arXiv & \texttt{abs:Quechua AND (abs:Chanka OR abs:Ayacucho OR abs:Collao OR abs:Cusco)} & 10-11-2026 & 1 & Revisado; no cumple los criterios. \\
+arXiv & \texttt{abs:Quechua AND abs:\textquotedbl{}human evaluation\textquotedbl{}} & 10-11-2026 & 1 & Revisado; no cumple los criterios. \\
+arXiv & \texttt{abs:\textquotedbl{}parameter-efficient\textquotedbl{} AND abs:\textquotedbl{}indigenous languages\textquotedbl{}} & 10-11-2026 & 2 & Revisados; sin estudio de generación monolingüe en quechua. \\
+ACL Anthology (volúmenes de AmericasNLP) & Revisión por títulos de los volúmenes 2024, 2025 y 2026 (el buscador del sitio requiere JavaScript y no pudo consultarse) & 10-11-2026 & 28 (2024); 16 (2025); 27 (2026) & Coinciden con quechua, diálogo, instrucciones o \hyperlink{abr:LoRA}{LoRA}: 2026, tres (clasificación de variedades, transformación morfosintáctica y recursos comunitarios); 2025, uno sin relación con quechua; 2024, ninguno por título y dos por resumen (BSC, ya citado). \\
+Repositorios de modelos (Hugging Face) & Fichas de Qwen2.5-0.5B-Instruct y Qwen3-0.6B & 10-11-2026 & 2 & Ambos con licencia Apache-2.0; 24 y 28 capas; Qwen3 declara más de 100 lenguas y modo de razonamiento activado por defecto. \\
+Semantic Scholar & Consultas sobre quechua, \hyperlink{abr:QLoRA}{QLoRA} y respuestas & 10-11-2026 & No disponible & La \hyperlink{abr:API}{API} respondió con límite de tasa (HTTP 429); no se obtuvieron resultados y no se usa como fuente. \\
+OpenReview & No se realizó una búsqueda & --- & --- & Los métodos de adaptación eficiente se localizaron por referencia directa desde los trabajos citados. \\
+Scopus / Web of Science & No ejecutada & --- & --- & No se afirma una búsqueda exhaustiva en estas bases. \\
+\end{xltabular}\par}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright \textit{Nota.} Búsqueda no exhaustiva ni sistemática registrada. Los conteos son los devueltos por cada fuente en la fecha indicada; la búsqueda se repetirá antes de la versión final.\par}
+
+\clearpage
+\chapter{Diagnóstico preliminar de fuentes de datos}
+\label{anexo:diagnostico_datos}
+
+Este apéndice resume la auditoría y el análisis exploratorio de las fuentes públicas realizados en la preetapa de datos, que corresponde al primer paso del procedimiento (Sección~\ref{procedimiento-de-investigaciuxf3n}). \textbf{No es un resultado del experimento}: no se entrenó, adaptó ni evaluó ningún modelo, y los tokenizadores de los candidatos se usaron solo para contar tokens de textos existentes. El procedimiento es reproducible mediante el cuaderno \texttt{datasets/eda/Limpieza\_Exploracion\_MURI\_IT.ipynb}, ejecutado el 19-11-2026. Las alertas y las clasificaciones de dominio y de variedad son heurísticas automáticas y no sustituyen la revisión de hablantes competentes.
+
+\section{Fuentes auditadas}
+
+La Tabla~\ref{tab:diag-fuentes} resume las fuentes descargadas y su función. Ninguna contiene preguntas cotidianas validadas en chanka o collao.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Fuentes públicas auditadas en la preetapa de datos}
+\label{tab:diag-fuentes}
+\begin{tabularx}{\textwidth}{@{}P{3.4cm}LP{1.7cm}P{1.6cm}P{2.6cm}@{}}
+\toprule
+\textbf{Fuente} & \textbf{Tipo de datos} & \textbf{Registros} & \textbf{Licencia} & \textbf{Decisión} \\
+\midrule
+MURI-IT, quechua \parencite{Koksal2025} & Pares de pregunta y respuesta; preguntas generadas automáticamente, sin variedad declarada & 5\,290 pares & Apache-2.0 & Candidata con reservas \\
+Corpus monolingüe Llamacha \parencite{Zevallos2022} & Texto monolingüe de 23 orígenes (web, noticias, religión, lecturas escolares del MINEDU) & 175\,408 líneas & Apache-2.0 & Apoyo lingüístico \\
+AmericasNLP 2025 \parencite{AsilloCongora2025} & Frases paralelas de desarrollo, diccionario y textos adicionales & 17\,108 líneas & No declarada & Apoyo lingüístico \\
+AmericasNLI \parencite{Ebrahimi2022} & Frases traducidas al chanka & 1\,493 pares & CC BY-SA 4.0 & Control de contaminación \\
+RosettIA \parencite{EspinosaQuezada2026}, derivado de \textcite{ArditoVega2014} & Frases paralelas en chanka del ámbito judicial & 1\,012 pares & CC BY 4.0 & Apoyo léxico \\
+JW300 y corpus derivados; datos sintéticos & Texto religioso y retrotraducción automática & --- & No declarada o restrictiva & Descartados \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} También se descartó un corpus con licencia que prohíbe obras derivadas y no se descargó un conjunto de evaluación de acceso restringido. El registro de procedencia, versión, licencia y suma de verificación de cada archivo acompaña al cuaderno.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\section{Limpieza controlada}
+
+Se distinguieron tres tipos de intervención: correcciones técnicas seguras (normalización Unicode, apóstrofo, caracteres de control, espacios y restos de formato), alertas de riesgo con una justificación individual y aspectos reservados a la revisión humana (variedad, pertinencia y naturalidad). Solo se excluyeron los registros vacíos y los duplicados exactos; los textos originales se conservaron junto con un registro de cada cambio.
+
+De los 5\,290 pares de MURI-IT no se excluyó ninguno, por lo que los 5\,290 quedan como candidatos pendientes de revisión; de ellos, 628 (11,9\,\%) no presentan ninguna alerta. La Tabla~\ref{tab:diag-alertas} muestra las alertas más frecuentes. En las fuentes auxiliares, de 196\,514 líneas se excluyeron 56\,243, en su mayoría líneas vacías o repetidas dentro de su fuente.
+
+\begin{table}[H]
+\centering
+\begin{threeparttable}
+\caption{Alertas más frecuentes entre los candidatos de MURI-IT}
+\label{tab:diag-alertas}
+\begin{tabularx}{0.85\textwidth}{@{}Lrr@{}}
+\toprule
+\textbf{Alerta} & \textbf{Candidatos} & \textbf{\%} \\
+\midrule
+Restos web o marcado & 3\,393 & 64,1 \\
+Respuesta de referencia de más de 64 tokens & 2\,467 & 46,6 \\
+La pregunta menciona un número ausente en la respuesta & 1\,016 & 19,2 \\
+Respuesta casi duplicada de otra (similitud $\geq 0{,}8$) & 996 & 18,8 \\
+Pregunta o respuesta con indicios de español o inglés & 761 & 14,4 \\
+Pregunta repetida como plantilla & 592 & 11,2 \\
+Conversación completa de más de 256 tokens & 181 & 3,4 \\
+\bottomrule
+\end{tabularx}
+\begin{tablenotes}
+\item \textit{Nota.} Porcentajes sobre 5\,290 candidatos vigentes. Un candidato puede tener varias alertas. Las alertas no excluyen candidatos: orientan la revisión de hablantes.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[H]
+\caption{Flujo de registros y frecuencia de cada alerta en los candidatos de MURI-IT.}
+\label{fig:diag-embudo}
+\centering
+\includegraphics[width=\textwidth]{imagenes/diagnostico/5B_embudo_y_alertas.png}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright\emph{Nota.} A la izquierda, registros en cada etapa; a la derecha, frecuencia independiente de cada alerta, que no implica exclusión. Elaboración propia.\par}
+\end{figure}
+
+\section{Duplicados y solapamiento entre fuentes}
+
+Las fuentes se solapan: el 99,5\,\% de las frases de desarrollo de AmericasNLP aparece en AmericasNLI, el 77,7\,\% de RosettIA en el diccionario de AmericasNLP y el 39,1\,\% de las respuestas de MURI-IT en el texto web de Llamacha (Figura~\ref{fig:diag-solapamiento}). En total, 7\,637 textos figuran en más de una fuente; se conservaron todas sus procedencias. En MURI-IT se propusieron 4\,267 grupos semánticos provisionales, y 60 de ellos están repartidos entre las particiones originales del conjunto, lo que indica una posible fuga entre particiones, aún sin confirmar.
+
+\begin{figure}[H]
+\caption{Solapamiento exacto de textos entre las fuentes auditadas.}
+\label{fig:diag-solapamiento}
+\centering
+\includegraphics[width=0.92\textwidth]{imagenes/diagnostico/5E_matriz_solapamiento.png}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright\emph{Nota.} Cada celda indica el porcentaje de los textos únicos de la fuente de la fila que aparece de forma idéntica en la fuente de la columna. Elaboración propia.\par}
+\end{figure}
+
+\section{Adecuación a los objetivos de la tesis}
+
+Según una clasificación automática por palabras clave, el 86\,\% de los candidatos de MURI-IT tiene contenido enciclopédico, principalmente geográfico, y solo 254 (4,8\,\%) contienen vocabulario de los cinco dominios cotidianos de la Sección~\ref{definiciuxf3n-de-dominios} (Figura~\ref{fig:diag-adecuacion}). Ningún candidato indica su variedad. Frente a la meta de 680 pares validados (Tabla~\ref{tab:tamano-corpus}), hay cero pares validados.
+
+\begin{figure}[H]
+\caption{Dominio, intención comunicativa, tipo de contenido y extensión propuestos para los candidatos de MURI-IT.}
+\label{fig:diag-adecuacion}
+\centering
+\includegraphics[width=\textwidth]{imagenes/diagnostico/5D_adecuacion.png}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright\emph{Nota.} Clasificaciones automáticas por palabras clave, sujetas a confirmación por hablantes. En rojo, los dominios cotidianos del plan. Elaboración propia.\par}
+\end{figure}
+
+\section{Tokenización preliminar}
+
+Los tokenizadores de Qwen2.5-0.5B-Instruct y de Qwen3-0.6B produjeron exactamente los mismos tokens en todas las preguntas y respuestas candidatas: una mediana de 30 tokens por pregunta y de 63 por respuesta, con 3,56 tokens por palabra. Solo difiere la sobrecarga de la plantilla de conversación, de 53 y 57 tokens respectivamente: sin una instrucción de sistema, la plantilla de Qwen2.5 inserta una predeterminada en inglés, y la de Qwen3 con el razonamiento desactivado añade un bloque de razonamiento vacío. El 46,6\,\% de las respuestas de referencia supera los 64 tokens; esta cifra no anticipa la longitud de las respuestas que generará el modelo (Figura~\ref{fig:diag-tokenizacion}).
+
+En lecturas escolares del MINEDU del mismo género, el 24,5\,\% de las palabras chanka y el 29,0\,\% de las collao se fragmentan en cinco o más tokens, una diferencia de magnitud trivial (correlación biserial de rangos de 0,07). Con una sola fuente collao documentada, la diferencia no puede atribuirse solo al tokenizador, y no se midió la segmentación morfológica por falta de una referencia validada. Entre las variables exploradas, la relación más fuerte es la de la longitud media de las palabras con los tokens por palabra ($\rho=0{,}79$; 0,72 con un candidato por grupo semántico).
+
+\begin{figure}[H]
+\caption{Tokens de las respuestas de referencia, de la conversación completa y sobrecarga de la plantilla.}
+\label{fig:diag-tokenizacion}
+\centering
+\includegraphics[width=\textwidth]{imagenes/diagnostico/5F_tokenizacion.png}
+{\fontsize{10}{12}\selectfont\singlespacing\raggedright\emph{Nota.} Las líneas discontinuas marcan los límites de 64 tokens nuevos y de 256 tokens de secuencia de la Tabla~\ref{tab:parametros-qlora}. Elaboración propia.\par}
+\end{figure}
+
+\section{Implicaciones para el plan}
+
+\begin{itemize}
+\tightlist
+\item El corpus de preguntas cotidianas debe elaborarse y validarse con hablantes: las fuentes públicas solo sirven de apoyo lingüístico, como establece la Tabla~\ref{tab:recursos-linguisticos}.
+\item Las particiones deben formarse por grupo semántico y sin reutilizar las de MURI-IT, porque presentan una posible fuga entre particiones.
+\item Antes de combinar fuentes, se deben eliminar los textos repetidos entre ellas.
+\item Si ambos candidatos segmentan igual los datos del piloto, el criterio de tokenización de la Tabla~\ref{tab:seleccion-modelo} no los distinguirá y la decisión recaerá en los criterios siguientes.
+\item Las respuestas de referencia deben ser breves y compatibles con el límite de 64 tokens nuevos, y la instrucción de sistema debe ser explícita e idéntica en las condiciones A y B, para que no actúe la instrucción predeterminada de la plantilla.
+\end{itemize}
+
+Los candidatos quedaron en un banco con una plantilla de revisión para hablantes; ninguno está aprobado.

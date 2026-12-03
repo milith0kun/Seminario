@@ -1,0 +1,36 @@
+{
+  "prueba": {
+    "pares": 21,
+    "A": {
+      "perdida": 5.2124,
+      "chrF++": 13.27,
+      "cortadas": 6,
+      "copian_la_pregunta": 0
+    },
+    "B": {
+      "perdida": 3.3281,
+      "chrF++": 26.0,
+      "cortadas": 0,
+      "copian_la_pregunta": 0
+    }
+  },
+  "aviso": "Practica con datos sin validar; no es resultado de tesis",
+  "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "ejemplos_train": 572,
+  "ejemplos_validacion": 34,
+  "semilla": 20261117,
+  "epocas": 3,
+  "acumulacion": 8,
+  "tasa": 0.0002,
+  "modulos": [
+    "q_proj",
+    "v_proj"
+  ],
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "instruccion_sistema": "Responde en quechua sureño, con una o dos oraciones breves y pertinentes a la pregunta. No inventes datos personales.",
+  "minutos": 23.5,
+  "vram_pico_gb": 1.32
+}

@@ -1,0 +1,69 @@
+{
+  "prueba": {
+    "pares": 200,
+    "A": {
+      "chrF++": 25.75,
+      "cortadas": 71,
+      "perdida": 1.3749,
+      "aciertos %": 3.0,
+      "aciertos país %": 2.0,
+      "aciertos región %": 4.0,
+      "nombra los dos lugares": 58
+    },
+    "A+": {
+      "chrF++": 40.72,
+      "cortadas": 1,
+      "aciertos %": 28.5,
+      "aciertos país %": 6.0,
+      "aciertos región %": 51.0,
+      "nombra los dos lugares": 0
+    },
+    "B": {
+      "chrF++": 99.66,
+      "cortadas": 0,
+      "perdida": 0.0039,
+      "aciertos %": 99.5,
+      "aciertos país %": 100.0,
+      "aciertos región %": 99.0,
+      "nombra los dos lugares": 0
+    },
+    "sin_modelo": {
+      "elegir al azar uno de los dos lugares del texto %": 50.0,
+      "responder siempre el nombre más frecuente %": 35.0
+    },
+    "B menos A": {
+      "puntos": 96.5,
+      "IC95": [
+        94.0,
+        98.5
+      ]
+    },
+    "B menos A+": {
+      "puntos": 71.0,
+      "IC95": [
+        65.5,
+        76.5
+      ]
+    }
+  },
+  "aviso": "Practica con datos sin validar; no es resultado de tesis",
+  "estrategia": "comprension",
+  "modelo": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "ejemplos_train": 600,
+  "ejemplos_validacion": 60,
+  "semilla": 20261117,
+  "epocas": 3,
+  "acumulacion": 8,
+  "tasa": 0.0002,
+  "modulos": [
+    "q_proj",
+    "v_proj"
+  ],
+  "r": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "instruccion_sistema": "Responde en quechua sureño, con una o dos oraciones breves y pertinentes a la pregunta. No inventes datos personales.",
+  "minutos": 46.3,
+  "vram_pico_gb": 1.26
+}
